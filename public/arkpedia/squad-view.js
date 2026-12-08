@@ -54,6 +54,9 @@ export const TEXT = {
   sameOperator: (name, other) => `${name} is another form of ${other}. Only one of them can join.`,
   limitNote: limit => `This stage allows ${limit} operators, including support.`,
   chooseOne: 'Choose an operator to enter battle.',
+  outfit: 'Outfit',
+  defaultOutfit: 'Default',
+  details: 'Details',
 };
 
 export const CLASS_ORDER = ['PIONEER', 'WARRIOR', 'TANK', 'SNIPER', 'CASTER', 'MEDIC', 'SUPPORT', 'SPECIAL'];
@@ -134,7 +137,14 @@ export function buildHeadingHtml(op, { icon, className, chosen, support, canSupp
     <div class="build-title"><h3>${escape(op.name)}</h3><p class="build-meta"><span class="build-stars">${stars(op.rarity)}</span> ${escape(className ?? '')}</p></div></div>
   <div class="build-actions"><button type="button" id="toggle" class="${chosen ? '' : 'primary'}">${chosen ? TEXT.remove : support ? TEXT.moveToSquad : TEXT.add}</button>${
     support ? `<button type="button" id="as-support">${TEXT.removeSupportButton}</button>`
-      : canSupport ? `<button type="button" id="as-support">${TEXT.asSupport}</button>` : ''}</div>`;
+      : canSupport ? `<button type="button" id="as-support">${TEXT.asSupport}</button>` : ''}<button type="button" id="details" aria-haspopup="dialog">${TEXT.details}</button></div>`;
+}
+
+/** Outfit choice; `skins` lists { variant, name }. An empty value is the default outfit. */
+export function skinPickerHtml(skins, selected) {
+  if (!skins.length) return '';
+  return `<label class="skin-select">${TEXT.outfit}<select id="skin"><option value="">${TEXT.defaultOutfit}</option>${skins.map(skin =>
+    `<option value="${escape(skin.variant)}" ${skin.variant === selected ? 'selected' : ''}>${escape(skin.name)}</option>`).join('')}</select></label>`;
 }
 
 /** Skill choice as icons. Each entry: { id, label, name, icon, selected, locked }; locked carries the unlock note. */

@@ -9,7 +9,8 @@ import {
 } from "/shared/arkpedia/loadout.js";
 import { maxedSupport } from "/shared/arkpedia/squad.js";
 import { SAVED_SQUAD_KEY, joinError, operatorSlotCount, parseSavedSquad, rosterMatches, rosterOrder, serializeSquad, squadSlots } from "/shared/arkpedia/squad-setup.js";
-import { CLASS_ORDER, TEXT, boardHtml, buildHeadingHtml, editorHtml, rosterHtml, rosterState, skillPickerHtml } from "./squad-view.js";
+import { CLASS_ORDER, TEXT, boardHtml, buildHeadingHtml, editorHtml, rosterHtml, rosterState, skillPickerHtml, skinPickerHtml } from "./squad-view.js";
+import { openOperatorPage } from "./operator-page.js";
 import { fitStorySquad, queueStorySquad, readStorySquad } from "./story-squad.js";
 import { briefingMap, fieldNotes, escapeHtml as escape, missionDirectory, missionPicker } from "./mission-picker.js";
 import { absoluteRangeKeys } from "/sim/targeting.js";
@@ -18,6 +19,7 @@ import { swipeFacing } from "/shared/arkpedia/placement.js";
 import { skillHud, skillSourceFor, ammunitionHud } from "/shared/arkpedia/skill-hud.js";
 import { battleHud } from "/shared/arkpedia/battle-hud.js";
 import { interfaceAssetUrl } from "/shared/arkpedia/interface-assets.js";
+import { modelEntry } from "/shared/arkpedia/model-entry.js";
 import { requiresLandscape } from "/shared/arkpedia/viewport.js";
 import { flowingShapeDeck, FlowingShapeCopyInteraction } from './muelsyse-copy.js';
 import { summonUnitId } from "/shared/arkpedia/summons.js";
@@ -126,9 +128,9 @@ const supportPortrait = (op) => {
   return `data:image/svg+xml,${encodeURIComponent(svg)}`;
 };
 const icon = (op) => op.supportOnly ? supportPortrait(op) :
-  interfaceAssetUrl(data,"arkpedia/arkpedia-image-assets",`${rarityFolder(op)}-star-icons/${operatorAssetName(op.name)} - Base.webp`);
+  interfaceAssetUrl(data,"arkpedia/arkpedia-image-assets",skinFor(op.id)?.icon ?? `${rarityFolder(op)}-star-icons/${operatorAssetName(op.name)} - Base.webp`);
 const artwork = (op) => op.supportOnly ? supportPortrait(op) :
-  interfaceAssetUrl(data,"arkpedia/arkpedia-skin-assets",`${rarityFolder(op)}-star-skins/${operatorAssetName(op.name)} - Base.webp`);
+  interfaceAssetUrl(data,"arkpedia/arkpedia-skin-assets",skinFor(op.id)?.portrait ?? `${rarityFolder(op)}-star-skins/${operatorAssetName(op.name)} - Base.webp`);
 const summonIcon = id => {
   const avatar = data.tokens?.[id]?.avatar;
   if (typeof avatar === 'string' && (avatar.startsWith('https://') ||
@@ -176,6 +178,28 @@ function skillIconOf(op, skill) {
   if (skill?.assetIcon) return imageAsset(skill.assetIcon);
   const file = skillIconFile(op.name, skill?.levels[0]?.name);
   return file ? imageAsset(`skill-icons/${file}`) : null;
+}
+// Outfits are visual only (portrait, icon, battle chibi), remembered per operator in this browser.
+const SKINS_KEY = 'arkpedia.skins.v1';
+const chosenSkins = (() => { try { return JSON.parse(localStorage.getItem(SKINS_KEY)) ?? {}; } catch { return {}; } })();
+let skinCatalogue = null, skinRequest = null;
+function loadSkins() {
+  return skinRequest ??= fetch('/data/arkpedia-skins.json').then(r => r.ok ? r.json() : null).catch(() => null)
+    .then(catalogue => skinCatalogue = catalogue?.schemaVersion === 1 ? catalogue : null);
+}
+function skinFor(id) {
+  return skinCatalogue?.operators?.[id]?.find(skin => skin.variant === chosenSkins[id]) ?? null;
+}
+function setSkin(id, variant) {
+  if (variant) chosenSkins[id] = variant; else delete chosenSkins[id];
+  try { localStorage.setItem(SKINS_KEY, JSON.stringify(chosenSkins)); } catch { /* private mode: keep for this visit */ }
+}
+// Battle models are read by their default keys, so an outfit replaces those records for this battle.
+function applySkins(ids) {
+  for (const id of ids) {
+    const skin = skinFor(id);
+    if (skin) for (const facing of ['front', 'back']) data.sd.models[`operator/${id}/default/${facing}`] = structuredClone(skin.models[facing]);
+  }
 }
 function skillChoices(op, selectedId, unlocked) {
   return op.skills.map((skill, index) => {
@@ -390,9 +414,34 @@ function filterRoster() {
     chip.setAttribute('aria-pressed', String(chip.dataset.profession ? rosterFilter.professions.has(chip.dataset.profession)
       : chip.dataset.rarity ? rosterFilter.rarities.has(Number(chip.dataset.rarity)) : rosterFilter.inSquad));
 }
+function showOperatorPage(op, build) {
+  const art = skinCatalogue?.art?.[op.id]
+    ?? [{ name: 'Base', portrait: `${rarityFolder(op)}-star-skins/${operatorAssetName(op.name)} - Base.webp`, icon: null, outfit: null }];
+  try {
+    openOperatorPage({ op, build, data, art, outfit: skinFor(op.id)?.variant ?? null,
+      classIcon: classIcon(op), className: classNames[op.profession] ?? op.profession,
+      imageUrl: imageAsset, skinUrl: path => interfaceAssetUrl(data, "arkpedia/arkpedia-skin-assets", path),
+      skillIcon: skill => skillIconOf(op, skill), rangeHtml: rangeDiagram, loadPixi,
+      async modelFor(variant, facing) {
+        const key = `operator/${op.id}/default/${facing}`, outfit = variant && skinCatalogue?.operators?.[op.id]?.find(skin => skin.variant === variant);
+        // ensureModels restores the default record a previous battle's outfit may have replaced.
+        if (!outfit) await operatorLibrary.ensureModels([op.id]);
+        const record = outfit ? outfit.models[facing] : data.sd.models[key];
+        if (!record) throw Error(`No ${facing} model for ${op.name}`);
+        return modelEntry({ ...data.sd, models: { [key]: record } }, key);
+      },
+      onOutfit(variant) {
+        setSkin(op.id, variant);
+        document.querySelector(`[data-cell="${CSS.escape(op.id)}"] .roster-item img`)?.setAttribute("src", icon(op));
+        renderPrep();
+      } });
+  } catch (error) { prepMessage(error.message); }
+}
 let prepRevision = 0;
 async function renderPrep() {
   const revision = ++prepRevision;
+  // Draw now; redraw once outfits are known so icons and the outfit picker follow the saved choice.
+  if (!skinRequest) loadSkins().then(catalogue => { if (catalogue) renderPrep(); });
   const ids = [...chosen, ...(supportId ? [supportId] : [])];
   const strip = document.querySelector('#squad-strip');
   const held = strip.contains(document.activeElement) ? document.activeElement.dataset : null;
@@ -456,7 +505,7 @@ async function renderPrep() {
     available = availableSkills(op, b.elite, b.level),
     skill = op.skills.find(entry => entry.id === b.skillId)?.levels[b.skillRank - 1];
   document.querySelector("#build").innerHTML =
-    `${buildHeadingHtml(op, { icon: icon(op), className: classNames[op.profession], chosen: chosen.has(editing), support: isSupport, canSupport: true })}${op.sourceChannel === 'cn' ? `<p class="help">CN source · ${escape(op.sourceName)} · Original Chinese skill text</p>` : ''}${isSupport ? '' : `${skillPickerHtml(skillChoices(op, b.skillId, available), '#skillId')}<div class="build-form">
+    `${buildHeadingHtml(op, { icon: icon(op), className: classNames[op.profession], chosen: chosen.has(editing), support: isSupport, canSupport: true })}${op.sourceChannel === 'cn' ? `<p class="help">CN source · ${escape(op.sourceName)} · Original Chinese skill text</p>` : ''}${skinPickerHtml(skinCatalogue?.operators?.[op.id] ?? [], chosenSkins[op.id])}${isSupport ? '' : `${skillPickerHtml(skillChoices(op, b.skillId, available), '#skillId')}<div class="build-form">
  <label>Elite<select id="elite" ${op.phases.length === 1 ? "disabled" : ""}>${op.phases.map((p, elite) => `<option value="${elite}" ${b.elite === elite ? "selected" : ""}>E${elite}</option>`).join("")}</select></label>
  <label>Level<input id="level" type="number" min="1" max="${op.phases[b.elite].maxLevel}" value="${b.level}"></label>
  <label class="sr-only">Skill<select id="skillId" ${available.length < 2 ? "disabled" : ""}>${available.length ? available.map((entry) => `<option value="${entry.id}" ${entry.id === b.skillId ? "selected" : ""}>S${op.skills.indexOf(entry) + 1} · ${escape(entry.levels[0].name)}</option>`).join("") : '<option value="">No skill</option>'}</select></label>
@@ -465,6 +514,13 @@ async function renderPrep() {
  <label>Trust %<input id="trust" type="number" min="0" max="200" value="${b.trust}"></label></div><p class="help" style="margin-top:12px">${skill ? `${escape(skill.name)} · ${skill.skillType === "MANUAL" ? "Manual activation" : skill.skillType === "AUTO" ? "Auto activation" : "Passive"}` : "This operator has no skills."}</p>`}`;
   document.querySelector("#toggle").onclick = () => chosen.has(editing) ? removeMember(editing) : addOperator(editing);
   document.querySelector("#as-support").onclick = () => setSupport(isSupport ? "" : editing);
+  document.querySelector("#skin")?.addEventListener("change", (e) => {
+    setSkin(op.id, e.target.value);
+    document.querySelector(`[data-cell="${CSS.escape(op.id)}"] .roster-item img`)?.setAttribute("src", icon(op));
+    renderPrep();
+  });
+  document.querySelector("#details").onclick = () =>
+    showOperatorPage(op, isSupport ? maxedSupport({ id: op.id, skillId: supportSkills[op.id] }, catalogue) : b);
   for (const field of isSupport ? [] : ["elite", "level", "skillId", "skillRank", "potential", "trust"])
     document.querySelector("#" + field).onchange = (e) => {
       const previous = { ...b },
@@ -491,7 +547,8 @@ async function renderPrep() {
   if (focusId && document.activeElement?.id !== focusId) document.getElementById(focusId)?.focus({ preventScroll: true });
 }
 let rendererModule;
-async function loadRenderer() {
+let pixiReady;
+function loadPixi() {
   async function script(src) {
     await new Promise((resolve, reject) => {
       const element = document.createElement('script');
@@ -500,11 +557,15 @@ async function loadRenderer() {
       document.head.append(element);
     });
   }
-  rendererModule ??= (async () => {
+  pixiReady ??= (async () => {
     if (!globalThis.PIXI) await script('/vendor/pixi.min.js');
     if (!globalThis.PIXI.spine) await script('/vendor/pixi-spine.js');
-    return (await import('./renderer.js')).StageRenderer;
-  })().catch(error => { rendererModule = null; throw error; });
+  })().catch(error => { pixiReady = null; throw error; });
+  return pixiReady;
+}
+async function loadRenderer() {
+  rendererModule ??= loadPixi().then(() => import('./renderer.js')).then(module => module.StageRenderer)
+    .catch(error => { rendererModule = null; throw error; });
   return rendererModule;
 }
 function needsRotation() {
@@ -537,7 +598,7 @@ async function start() {
     };
     if (data.stage.mode) selection.modeRules = validateStageModeRules(data.stage, Object.fromEntries(
       [...document.querySelectorAll('[data-mode-rule]')].map(input => [input.dataset.modeRule, input.value === '' ? NaN : Number(input.value)])));
-    const battleIds = await operatorLibrary.prepareBattle(selection);
+    const [battleIds] = await Promise.all([operatorLibrary.prepareBattle(selection), loadSkins()]);
     const [operators, enemies, devices] = await Promise.all([prepareRegularOperatorRuntime(battleIds), prepareRegularEnemyRuntime(data.enemies), prepareRegularDeviceRuntime(data.stage)]);
     operatorRuntime = operators; enemyRuntime = enemies.runtime; deviceRuntime = devices;
     data.enemies = enemies.records;
@@ -579,6 +640,7 @@ async function start() {
     workspace.querySelector("#battle-settings p").after(renderer.artStatus);
     const loadingRenderer = renderer;
     const modelsReady = operatorLibrary.ensureModels(battleIds).then(() => {
+      applySkins(battleIds);
       if (!loadingRenderer.destroyed) return loadingRenderer.preload(battleIds, () => {});
     });
     // Story battles stream chibis behind visible markers. Archived reviews
