@@ -1,0 +1,3707 @@
+{
+ "code": "13-6",
+ "name": "In the Name of Example",
+ "description": "We make miracles.",
+ "battle": {
+  "max_life": 3,
+  "unit_limit": 8,
+  "initial_dp": 10,
+  "max_dp": 99,
+  "dp_per_second": 1,
+  "dp_recovery_interval_seconds": 1,
+  "max_play_time": -1
+ },
+ "mapTags": [],
+ "mapTagSource": null,
+ "geometry": {
+  "slug": "13-6",
+  "rows": 7,
+  "cols": 10,
+  "tileLegend": [
+   {
+    "key": "tile_forbidden",
+    "height": "high",
+    "walkable": false,
+    "deployable": "none",
+    "flyable": true
+   },
+   {
+    "key": "tile_telin",
+    "height": "low",
+    "walkable": true,
+    "deployable": "none",
+    "flyable": true
+   },
+   {
+    "key": "tile_floor",
+    "height": "low",
+    "walkable": true,
+    "deployable": "none",
+    "flyable": true
+   },
+   {
+    "key": "tile_telout",
+    "height": "low",
+    "walkable": true,
+    "deployable": "none",
+    "flyable": true
+   },
+   {
+    "key": "tile_road",
+    "height": "low",
+    "walkable": true,
+    "deployable": "melee",
+    "flyable": true
+   },
+   {
+    "key": "tile_wall",
+    "height": "high",
+    "walkable": false,
+    "deployable": "ranged",
+    "flyable": true
+   },
+   {
+    "key": "tile_start",
+    "height": "low",
+    "walkable": true,
+    "deployable": "none",
+    "flyable": true
+   },
+   {
+    "key": "tile_end",
+    "height": "low",
+    "walkable": true,
+    "deployable": "none",
+    "flyable": true
+   }
+  ],
+  "tileGrid": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    2,
+    0,
+    3,
+    2,
+    4,
+    4,
+    4,
+    4,
+    0
+   ],
+   [
+    0,
+    2,
+    0,
+    0,
+    0,
+    5,
+    5,
+    5,
+    4,
+    0
+   ],
+   [
+    0,
+    6,
+    0,
+    6,
+    2,
+    4,
+    4,
+    4,
+    7,
+    0
+   ],
+   [
+    0,
+    4,
+    0,
+    0,
+    0,
+    5,
+    5,
+    5,
+    4,
+    0
+   ],
+   [
+    1,
+    4,
+    0,
+    6,
+    2,
+    2,
+    2,
+    4,
+    4,
+    3
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "routes": [
+   {
+    "motion": "walk",
+    "start": {
+     "row": 3,
+     "col": 1
+    },
+    "end": {
+     "row": 3,
+     "col": 8
+    },
+    "checkpoints": [
+     {
+      "type": "move",
+      "position": {
+       "row": 4,
+       "col": 1
+      }
+     },
+     {
+      "type": "move",
+      "position": {
+       "row": 5,
+       "col": 1
+      }
+     },
+     {
+      "type": "move",
+      "position": {
+       "row": 5,
+       "col": 0
+      }
+     },
+     {
+      "type": "appear_at_pos",
+      "position": {
+       "row": 5,
+       "col": 9
+      }
+     },
+     {
+      "type": "move",
+      "position": {
+       "row": 5,
+       "col": 8
+      }
+     }
+    ],
+    "waits": [
+     {
+      "type": "wait_for_seconds",
+      "after_checkpoint": 0,
+      "seconds": 3
+     },
+     {
+      "type": "wait_for_seconds",
+      "after_checkpoint": 2,
+      "seconds": 3
+     }
+    ]
+   },
+   {
+    "motion": "walk",
+    "start": {
+     "row": 3,
+     "col": 3
+    },
+    "end": {
+     "row": 3,
+     "col": 8
+    },
+    "checkpoints": [
+     {
+      "type": "move",
+      "position": {
+       "row": 3,
+       "col": 4
+      }
+     }
+    ],
+    "waits": [
+     {
+      "type": "wait_for_seconds",
+      "after_checkpoint": 0,
+      "seconds": 8
+     }
+    ]
+   },
+   {
+    "motion": "walk",
+    "start": {
+     "row": 5,
+     "col": 3
+    },
+    "end": {
+     "row": 3,
+     "col": 8
+    },
+    "checkpoints": [
+     {
+      "type": "move",
+      "position": {
+       "row": 5,
+       "col": 4
+      }
+     },
+     {
+      "type": "move",
+      "position": {
+       "row": 5,
+       "col": 8
+      }
+     }
+    ],
+    "waits": [
+     {
+      "type": "wait_for_seconds",
+      "after_checkpoint": 0,
+      "seconds": 3
+     }
+    ]
+   },
+   {
+    "motion": "walk",
+    "start": {
+     "row": 5,
+     "col": 3
+    },
+    "end": {
+     "row": 3,
+     "col": 8
+    },
+    "checkpoints": [
+     {
+      "type": "move",
+      "position": {
+       "row": 5,
+       "col": 4
+      }
+     },
+     {
+      "type": "move",
+      "position": {
+       "row": 5,
+       "col": 8
+      }
+     }
+    ],
+    "waits": []
+   },
+   {
+    "motion": "walk",
+    "start": {
+     "row": 3,
+     "col": 3
+    },
+    "end": {
+     "row": 3,
+     "col": 8
+    },
+    "checkpoints": [
+     {
+      "type": "move",
+      "position": {
+       "row": 3,
+       "col": 4
+      }
+     }
+    ],
+    "waits": []
+   },
+   {
+    "motion": "walk",
+    "start": {
+     "row": 3,
+     "col": 1
+    },
+    "end": {
+     "row": 3,
+     "col": 8
+    },
+    "checkpoints": [
+     {
+      "type": "move",
+      "position": {
+       "row": 4,
+       "col": 1
+      }
+     },
+     {
+      "type": "move",
+      "position": {
+       "row": 5,
+       "col": 1
+      }
+     },
+     {
+      "type": "move",
+      "position": {
+       "row": 5,
+       "col": 0
+      }
+     },
+     {
+      "type": "appear_at_pos",
+      "position": {
+       "row": 5,
+       "col": 9
+      }
+     },
+     {
+      "type": "move",
+      "position": {
+       "row": 5,
+       "col": 8
+      }
+     }
+    ],
+    "waits": [
+     {
+      "type": "wait_for_seconds",
+      "after_checkpoint": 0,
+      "seconds": 10
+     },
+     {
+      "type": "wait_for_seconds",
+      "after_checkpoint": 2,
+      "seconds": 3
+     }
+    ]
+   },
+   {
+    "motion": "walk",
+    "start": {
+     "row": 3,
+     "col": 1
+    },
+    "end": {
+     "row": 3,
+     "col": 8
+    },
+    "checkpoints": [
+     {
+      "type": "move",
+      "position": {
+       "row": 4,
+       "col": 1
+      }
+     },
+     {
+      "type": "move",
+      "position": {
+       "row": 5,
+       "col": 1
+      }
+     },
+     {
+      "type": "move",
+      "position": {
+       "row": 5,
+       "col": 0
+      }
+     },
+     {
+      "type": "appear_at_pos",
+      "position": {
+       "row": 5,
+       "col": 9
+      }
+     },
+     {
+      "type": "move",
+      "position": {
+       "row": 5,
+       "col": 8
+      }
+     }
+    ],
+    "waits": [
+     {
+      "type": "wait_for_seconds",
+      "after_checkpoint": 2,
+      "seconds": 3
+     }
+    ]
+   },
+   {
+    "motion": "walk",
+    "start": {
+     "row": 5,
+     "col": 3
+    },
+    "end": {
+     "row": 3,
+     "col": 8
+    },
+    "checkpoints": [
+     {
+      "type": "move",
+      "position": {
+       "row": 5,
+       "col": 4
+      }
+     },
+     {
+      "type": "move",
+      "position": {
+       "row": 5,
+       "col": 8
+      }
+     }
+    ],
+    "waits": [
+     {
+      "type": "wait_for_seconds",
+      "after_checkpoint": 0,
+      "seconds": 2
+     }
+    ]
+   },
+   {
+    "motion": "walk",
+    "start": {
+     "row": 5,
+     "col": 3
+    },
+    "end": {
+     "row": 3,
+     "col": 8
+    },
+    "checkpoints": [
+     {
+      "type": "move",
+      "position": {
+       "row": 5,
+       "col": 4
+      }
+     },
+     {
+      "type": "move",
+      "position": {
+       "row": 5,
+       "col": 8
+      }
+     }
+    ],
+    "waits": [
+     {
+      "type": "wait_for_seconds",
+      "after_checkpoint": 0,
+      "seconds": 4
+     }
+    ]
+   },
+   {
+    "motion": "walk",
+    "start": {
+     "row": 5,
+     "col": 3
+    },
+    "end": {
+     "row": 3,
+     "col": 8
+    },
+    "checkpoints": [
+     {
+      "type": "move",
+      "position": {
+       "row": 5,
+       "col": 4
+      }
+     },
+     {
+      "type": "move",
+      "position": {
+       "row": 5,
+       "col": 8
+      }
+     }
+    ],
+    "waits": [
+     {
+      "type": "wait_for_seconds",
+      "after_checkpoint": 0,
+      "seconds": 7
+     }
+    ]
+   },
+   {
+    "motion": "walk",
+    "start": {
+     "row": 5,
+     "col": 3
+    },
+    "end": {
+     "row": 3,
+     "col": 8
+    },
+    "checkpoints": [
+     {
+      "type": "move",
+      "position": {
+       "row": 5,
+       "col": 4
+      }
+     },
+     {
+      "type": "move",
+      "position": {
+       "row": 5,
+       "col": 8
+      }
+     }
+    ],
+    "waits": [
+     {
+      "type": "wait_for_seconds",
+      "after_checkpoint": 0,
+      "seconds": 8
+     }
+    ]
+   },
+   {
+    "motion": "walk",
+    "start": {
+     "row": 3,
+     "col": 1
+    },
+    "end": {
+     "row": 3,
+     "col": 8
+    },
+    "checkpoints": [
+     {
+      "type": "move",
+      "position": {
+       "row": 2,
+       "col": 1
+      }
+     },
+     {
+      "type": "move",
+      "position": {
+       "row": 1,
+       "col": 1
+      }
+     },
+     {
+      "type": "move",
+      "position": {
+       "row": 1,
+       "col": 0
+      }
+     },
+     {
+      "type": "appear_at_pos",
+      "position": {
+       "row": 1,
+       "col": 3
+      }
+     },
+     {
+      "type": "move",
+      "position": {
+       "row": 1,
+       "col": 8
+      }
+     }
+    ],
+    "waits": [
+     {
+      "type": "wait_for_seconds",
+      "after_checkpoint": 0,
+      "seconds": 3
+     },
+     {
+      "type": "wait_for_seconds",
+      "after_checkpoint": 2,
+      "seconds": 3
+     }
+    ]
+   },
+   {
+    "motion": "walk",
+    "start": {
+     "row": 3,
+     "col": 1
+    },
+    "end": {
+     "row": 3,
+     "col": 8
+    },
+    "checkpoints": [
+     {
+      "type": "move",
+      "position": {
+       "row": 2,
+       "col": 1
+      }
+     },
+     {
+      "type": "move",
+      "position": {
+       "row": 1,
+       "col": 1
+      }
+     },
+     {
+      "type": "move",
+      "position": {
+       "row": 1,
+       "col": 0
+      }
+     },
+     {
+      "type": "appear_at_pos",
+      "position": {
+       "row": 1,
+       "col": 3
+      }
+     },
+     {
+      "type": "move",
+      "position": {
+       "row": 1,
+       "col": 8
+      }
+     }
+    ],
+    "waits": [
+     {
+      "type": "wait_for_seconds",
+      "after_checkpoint": 2,
+      "seconds": 3
+     }
+    ]
+   },
+   {
+    "motion": "walk",
+    "start": {
+     "row": 3,
+     "col": 1
+    },
+    "end": {
+     "row": 3,
+     "col": 8
+    },
+    "checkpoints": [
+     {
+      "type": "move",
+      "position": {
+       "row": 5,
+       "col": 1
+      }
+     },
+     {
+      "type": "move",
+      "position": {
+       "row": 5,
+       "col": 0
+      }
+     },
+     {
+      "type": "appear_at_pos",
+      "position": {
+       "row": 5,
+       "col": 9
+      }
+     },
+     {
+      "type": "move",
+      "position": {
+       "row": 5,
+       "col": 8
+      }
+     }
+    ],
+    "waits": [
+     {
+      "type": "wait_for_seconds",
+      "after_checkpoint": 0,
+      "seconds": 10
+     },
+     {
+      "type": "wait_for_seconds",
+      "after_checkpoint": 1,
+      "seconds": 3
+     }
+    ]
+   },
+   {
+    "motion": "walk",
+    "start": {
+     "row": 3,
+     "col": 1
+    },
+    "end": {
+     "row": 3,
+     "col": 8
+    },
+    "checkpoints": [
+     {
+      "type": "move",
+      "position": {
+       "row": 4,
+       "col": 1
+      }
+     },
+     {
+      "type": "move",
+      "position": {
+       "row": 5,
+       "col": 1
+      }
+     },
+     {
+      "type": "move",
+      "position": {
+       "row": 5,
+       "col": 0
+      }
+     },
+     {
+      "type": "appear_at_pos",
+      "position": {
+       "row": 5,
+       "col": 9
+      }
+     },
+     {
+      "type": "move",
+      "position": {
+       "row": 5,
+       "col": 8
+      }
+     }
+    ],
+    "waits": [
+     {
+      "type": "wait_for_seconds",
+      "after_checkpoint": 0,
+      "seconds": 16
+     },
+     {
+      "type": "wait_for_seconds",
+      "after_checkpoint": 2,
+      "seconds": 3
+     }
+    ]
+   },
+   {
+    "motion": "walk",
+    "start": {
+     "row": 3,
+     "col": 1
+    },
+    "end": {
+     "row": 3,
+     "col": 8
+    },
+    "checkpoints": [
+     {
+      "type": "move",
+      "position": {
+       "row": 4,
+       "col": 1
+      }
+     },
+     {
+      "type": "move",
+      "position": {
+       "row": 5,
+       "col": 0
+      }
+     },
+     {
+      "type": "appear_at_pos",
+      "position": {
+       "row": 5,
+       "col": 9
+      }
+     },
+     {
+      "type": "move",
+      "position": {
+       "row": 5,
+       "col": 8
+      }
+     }
+    ],
+    "waits": [
+     {
+      "type": "wait_for_seconds",
+      "after_checkpoint": 0,
+      "seconds": 25
+     },
+     {
+      "type": "wait_for_seconds",
+      "after_checkpoint": 1,
+      "seconds": 3
+     }
+    ]
+   },
+   {
+    "motion": "walk",
+    "start": {
+     "row": 3,
+     "col": 1
+    },
+    "end": {
+     "row": 3,
+     "col": 8
+    },
+    "checkpoints": [
+     {
+      "type": "move",
+      "position": {
+       "row": 2,
+       "col": 1
+      }
+     },
+     {
+      "type": "move",
+      "position": {
+       "row": 1,
+       "col": 1
+      }
+     },
+     {
+      "type": "move",
+      "position": {
+       "row": 1,
+       "col": 0
+      }
+     },
+     {
+      "type": "appear_at_pos",
+      "position": {
+       "row": 1,
+       "col": 3
+      }
+     },
+     {
+      "type": "move",
+      "position": {
+       "row": 1,
+       "col": 8
+      }
+     }
+    ],
+    "waits": [
+     {
+      "type": "wait_for_seconds",
+      "after_checkpoint": 0,
+      "seconds": 27
+     },
+     {
+      "type": "wait_for_seconds",
+      "after_checkpoint": 2,
+      "seconds": 3
+     }
+    ]
+   },
+   {
+    "motion": "walk",
+    "start": {
+     "row": 3,
+     "col": 1
+    },
+    "end": {
+     "row": 3,
+     "col": 8
+    },
+    "checkpoints": [
+     {
+      "type": "move",
+      "position": {
+       "row": 1,
+       "col": 1
+      }
+     },
+     {
+      "type": "move",
+      "position": {
+       "row": 1,
+       "col": 0
+      }
+     },
+     {
+      "type": "appear_at_pos",
+      "position": {
+       "row": 1,
+       "col": 3
+      }
+     },
+     {
+      "type": "move",
+      "position": {
+       "row": 1,
+       "col": 8
+      }
+     }
+    ],
+    "waits": [
+     {
+      "type": "wait_for_seconds",
+      "after_checkpoint": 0,
+      "seconds": 20
+     },
+     {
+      "type": "wait_for_seconds",
+      "after_checkpoint": 1,
+      "seconds": 3
+     }
+    ]
+   },
+   {
+    "motion": "walk",
+    "start": {
+     "row": 5,
+     "col": 3
+    },
+    "end": {
+     "row": 3,
+     "col": 8
+    },
+    "checkpoints": [
+     {
+      "type": "move",
+      "position": {
+       "row": 5,
+       "col": 4
+      }
+     },
+     {
+      "type": "move",
+      "position": {
+       "row": 5,
+       "col": 8
+      }
+     }
+    ],
+    "waits": [
+     {
+      "type": "wait_for_seconds",
+      "after_checkpoint": 0,
+      "seconds": 5
+     }
+    ]
+   },
+   {
+    "motion": "walk",
+    "start": {
+     "row": 5,
+     "col": 3
+    },
+    "end": {
+     "row": 3,
+     "col": 8
+    },
+    "checkpoints": [
+     {
+      "type": "move",
+      "position": {
+       "row": 5,
+       "col": 4
+      }
+     },
+     {
+      "type": "move",
+      "position": {
+       "row": 5,
+       "col": 8
+      }
+     }
+    ],
+    "waits": [
+     {
+      "type": "wait_for_seconds",
+      "after_checkpoint": 0,
+      "seconds": 10
+     }
+    ]
+   },
+   {
+    "motion": "walk",
+    "start": {
+     "row": 5,
+     "col": 3
+    },
+    "end": {
+     "row": 3,
+     "col": 8
+    },
+    "checkpoints": [
+     {
+      "type": "move",
+      "position": {
+       "row": 5,
+       "col": 4
+      }
+     },
+     {
+      "type": "move",
+      "position": {
+       "row": 5,
+       "col": 8
+      }
+     }
+    ],
+    "waits": [
+     {
+      "type": "wait_for_seconds",
+      "after_checkpoint": 0,
+      "seconds": 12
+     }
+    ]
+   }
+  ],
+  "waves": [
+   {
+    "index": 0,
+    "duration": 175,
+    "pre_delay": 0,
+    "post_delay": 0,
+    "max_wait_for_next_wave": null,
+    "spawns": [
+     {
+      "enemy": "Bloodborn Spawn",
+      "enemy_id": "enemy_1360_dfello",
+      "count": 1,
+      "time": 3,
+      "route": 0,
+      "fragment": 0
+     },
+     {
+      "enemy": "Bloodborn Spawn",
+      "enemy_id": "enemy_1360_dfello",
+      "count": 1,
+      "time": 6,
+      "route": 1,
+      "fragment": 1
+     },
+     {
+      "enemy": "Touch of the Sanguinarch",
+      "enemy_id": "enemy_1220_dzoms",
+      "count": 1,
+      "time": 13,
+      "route": 2,
+      "fragment": 1
+     },
+     {
+      "enemy": "Touch of the Sanguinarch",
+      "enemy_id": "enemy_1220_dzoms",
+      "count": 1,
+      "time": 28,
+      "route": 3,
+      "fragment": 1
+     },
+     {
+      "enemy": "Bloodborn Spawn",
+      "enemy_id": "enemy_1360_dfello",
+      "count": 1,
+      "time": 38,
+      "route": 4,
+      "fragment": 1
+     },
+     {
+      "enemy": "Bloodborn Spawn",
+      "enemy_id": "enemy_1360_dfello",
+      "count": 1,
+      "time": 41,
+      "route": 4,
+      "fragment": 1
+     },
+     {
+      "enemy": "Bloodborn Spawn",
+      "enemy_id": "enemy_1360_dfello",
+      "count": 1,
+      "time": 49,
+      "route": 5,
+      "fragment": 2
+     },
+     {
+      "enemy": "Bloodborn Spawn",
+      "enemy_id": "enemy_1360_dfello",
+      "count": 1,
+      "time": 61,
+      "route": 6,
+      "fragment": 2
+     },
+     {
+      "enemy": "Touch of the Sanguinarch",
+      "enemy_id": "enemy_1220_dzoms",
+      "count": 1,
+      "time": 54,
+      "route": 7,
+      "fragment": 2
+     },
+     {
+      "enemy": "Touch of the Sanguinarch",
+      "enemy_id": "enemy_1220_dzoms",
+      "count": 1,
+      "time": 55,
+      "route": 8,
+      "fragment": 2
+     },
+     {
+      "enemy": "Touch of the Sanguinarch",
+      "enemy_id": "enemy_1220_dzoms",
+      "count": 1,
+      "time": 56,
+      "route": 9,
+      "fragment": 2
+     },
+     {
+      "enemy": "Touch of the Sanguinarch",
+      "enemy_id": "enemy_1220_dzoms",
+      "count": 1,
+      "time": 57,
+      "route": 10,
+      "fragment": 2
+     },
+     {
+      "enemy": "Sarkaz Heirbearer Bombardier",
+      "enemy_id": "enemy_1361_dthrow",
+      "count": 1,
+      "time": 91,
+      "route": 11,
+      "fragment": 3
+     },
+     {
+      "enemy": "Bloodborn Spawn",
+      "enemy_id": "enemy_1360_dfello",
+      "count": 1,
+      "time": 94,
+      "route": 4,
+      "fragment": 4
+     },
+     {
+      "enemy": "Bloodborn Spawn",
+      "enemy_id": "enemy_1360_dfello",
+      "count": 1,
+      "time": 101,
+      "route": 4,
+      "fragment": 4
+     },
+     {
+      "enemy": "Bloodborn Spawn",
+      "enemy_id": "enemy_1360_dfello",
+      "count": 1,
+      "time": 109,
+      "route": 4,
+      "fragment": 4
+     },
+     {
+      "enemy": "Sarkaz Heirbearer Bombardier",
+      "enemy_id": "enemy_1361_dthrow",
+      "count": 1,
+      "time": 111,
+      "route": 12,
+      "fragment": 4
+     },
+     {
+      "enemy": "Bloodborn Spawn",
+      "enemy_id": "enemy_1360_dfello",
+      "count": 1,
+      "time": 139,
+      "route": 13,
+      "fragment": 5
+     },
+     {
+      "enemy": "Bloodborn Spawn",
+      "enemy_id": "enemy_1360_dfello",
+      "count": 1,
+      "time": 139,
+      "route": 14,
+      "fragment": 5
+     },
+     {
+      "enemy": "Bloodborn Spawn",
+      "enemy_id": "enemy_1360_dfello",
+      "count": 1,
+      "time": 139,
+      "route": 15,
+      "fragment": 5
+     },
+     {
+      "enemy": "Sarkaz Heirbearer Bombardier",
+      "enemy_id": "enemy_1361_dthrow",
+      "count": 1,
+      "time": 139,
+      "route": 16,
+      "fragment": 5
+     },
+     {
+      "enemy": "Sarkaz Heirbearer Bombardier",
+      "enemy_id": "enemy_1361_dthrow",
+      "count": 1,
+      "time": 139,
+      "route": 17,
+      "fragment": 5
+     },
+     {
+      "enemy": "Touch of the Sanguinarch",
+      "enemy_id": "enemy_1220_dzoms",
+      "count": 1,
+      "time": 142,
+      "route": 2,
+      "fragment": 6
+     },
+     {
+      "enemy": "Touch of the Sanguinarch",
+      "enemy_id": "enemy_1220_dzoms",
+      "count": 1,
+      "time": 142,
+      "route": 18,
+      "fragment": 6
+     },
+     {
+      "enemy": "Touch of the Sanguinarch",
+      "enemy_id": "enemy_1220_dzoms",
+      "count": 1,
+      "time": 142,
+      "route": 10,
+      "fragment": 6
+     },
+     {
+      "enemy": "Touch of the Sanguinarch",
+      "enemy_id": "enemy_1220_dzoms",
+      "count": 1,
+      "time": 142,
+      "route": 19,
+      "fragment": 6
+     },
+     {
+      "enemy": "Touch of the Sanguinarch",
+      "enemy_id": "enemy_1220_dzoms",
+      "count": 1,
+      "time": 142,
+      "route": 20,
+      "fragment": 6
+     },
+     {
+      "enemy": "Bloodborn Spawn",
+      "enemy_id": "enemy_1360_dfello",
+      "count": 2,
+      "time": 162,
+      "interval": 12,
+      "route": 4,
+      "fragment": 7
+     },
+     {
+      "enemy": "Bloodborn Spawn",
+      "enemy_id": "enemy_1360_dfello",
+      "count": 2,
+      "time": 163,
+      "interval": 12,
+      "route": 4,
+      "fragment": 7
+     }
+    ]
+   }
+  ],
+  "spawnTiles": [
+   {
+    "key": "tile_start",
+    "row": 3,
+    "col": 1,
+    "routes": [
+     0,
+     5,
+     6,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17
+    ]
+   },
+   {
+    "key": "tile_start",
+    "row": 3,
+    "col": 3,
+    "routes": [
+     1,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4
+    ]
+   },
+   {
+    "key": "tile_start",
+    "row": 5,
+    "col": 3,
+    "routes": [
+     2,
+     3,
+     7,
+     8,
+     9,
+     10,
+     2,
+     18,
+     10,
+     19,
+     20
+    ]
+   }
+  ],
+  "objectiveTiles": [
+   {
+    "key": "tile_end",
+    "row": 3,
+    "col": 8,
+    "routes": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     4,
+     4,
+     4,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     2,
+     18,
+     10,
+     19,
+     20,
+     4,
+     4
+    ]
+   }
+  ],
+  "enemyConfigurations": [
+   {
+    "enemy_id": "enemy_1220_dzoms",
+    "slug": "touch_of_the_sanguinarch",
+    "name": "Touch of the Sanguinarch",
+    "database_level": 0
+   },
+   {
+    "enemy_id": "enemy_1360_dfello",
+    "slug": "bloodborn_spawn",
+    "name": "Bloodborn Spawn",
+    "database_level": 0,
+    "overrides": {
+     "atk": 120
+    }
+   },
+   {
+    "enemy_id": "enemy_1361_dthrow",
+    "slug": "sarkaz_heirbearer_bombardier",
+    "name": "Sarkaz Heirbearer Bombardier",
+    "database_level": 0
+   },
+   {
+    "enemy_id": "enemy_1367_dseed",
+    "slug": "blood_amber",
+    "name": "Blood Amber",
+    "database_level": 0
+   }
+  ],
+  "suppliedUnits": {
+   "fixed_squad": [],
+   "deployable_tokens": []
+  },
+  "hasConditionalSpawns": false
+ },
+ "pathing": {
+  "schemaVersion": 1,
+  "producer": "Arkpedia stage browser / buildPlaybackPaths",
+  "stage": "13-6",
+  "geometryHash": "c702dc661de1bbf49a5e0fe118216b51c0af09b0c7483060885f283162bd3288",
+  "moveScale": 0.65,
+  "paths": {
+   "0": {
+    "points": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      9,
+      5
+     ],
+     [
+      8,
+      5
+     ],
+     [
+      8,
+      4
+     ],
+     [
+      8,
+      3
+     ]
+    ],
+    "distances": [
+     0,
+     1,
+     2,
+     3,
+     3,
+     4,
+     5,
+     6
+    ],
+    "length": 6,
+    "breaks": [
+     4
+    ],
+    "flying": false,
+    "holds": [
+     {
+      "at": 1,
+      "seconds": 3,
+      "point": [
+       1,
+       4
+      ],
+      "tunnel": false
+     },
+     {
+      "at": 3,
+      "seconds": 3,
+      "point": [
+       0,
+       5
+      ],
+      "tunnel": true
+     }
+    ],
+    "nodes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      9,
+      5
+     ],
+     [
+      8,
+      5
+     ],
+     [
+      8,
+      3
+     ]
+    ]
+   },
+   "1": {
+    "points": [
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      6,
+      3
+     ],
+     [
+      7,
+      3
+     ],
+     [
+      8,
+      3
+     ]
+    ],
+    "distances": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "length": 5,
+    "breaks": [],
+    "flying": false,
+    "holds": [
+     {
+      "at": 1,
+      "seconds": 8,
+      "point": [
+       4,
+       3
+      ],
+      "tunnel": false
+     }
+    ],
+    "nodes": [
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      8,
+      3
+     ]
+    ]
+   },
+   "2": {
+    "points": [
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      5,
+      5
+     ],
+     [
+      6,
+      5
+     ],
+     [
+      7,
+      5
+     ],
+     [
+      8,
+      5
+     ],
+     [
+      8,
+      4
+     ],
+     [
+      8,
+      3
+     ]
+    ],
+    "distances": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "length": 7,
+    "breaks": [],
+    "flying": false,
+    "holds": [
+     {
+      "at": 1,
+      "seconds": 3,
+      "point": [
+       4,
+       5
+      ],
+      "tunnel": false
+     }
+    ],
+    "nodes": [
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      8,
+      5
+     ],
+     [
+      8,
+      3
+     ]
+    ]
+   },
+   "3": {
+    "points": [
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      5,
+      5
+     ],
+     [
+      6,
+      5
+     ],
+     [
+      7,
+      5
+     ],
+     [
+      8,
+      5
+     ],
+     [
+      8,
+      4
+     ],
+     [
+      8,
+      3
+     ]
+    ],
+    "distances": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "length": 7,
+    "breaks": [],
+    "flying": false,
+    "holds": [],
+    "nodes": [
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      8,
+      5
+     ],
+     [
+      8,
+      3
+     ]
+    ]
+   },
+   "4": {
+    "points": [
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      6,
+      3
+     ],
+     [
+      7,
+      3
+     ],
+     [
+      8,
+      3
+     ]
+    ],
+    "distances": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "length": 5,
+    "breaks": [],
+    "flying": false,
+    "holds": [],
+    "nodes": [
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      8,
+      3
+     ]
+    ]
+   },
+   "5": {
+    "points": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      9,
+      5
+     ],
+     [
+      8,
+      5
+     ],
+     [
+      8,
+      4
+     ],
+     [
+      8,
+      3
+     ]
+    ],
+    "distances": [
+     0,
+     1,
+     2,
+     3,
+     3,
+     4,
+     5,
+     6
+    ],
+    "length": 6,
+    "breaks": [
+     4
+    ],
+    "flying": false,
+    "holds": [
+     {
+      "at": 1,
+      "seconds": 10,
+      "point": [
+       1,
+       4
+      ],
+      "tunnel": false
+     },
+     {
+      "at": 3,
+      "seconds": 3,
+      "point": [
+       0,
+       5
+      ],
+      "tunnel": true
+     }
+    ],
+    "nodes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      9,
+      5
+     ],
+     [
+      8,
+      5
+     ],
+     [
+      8,
+      3
+     ]
+    ]
+   },
+   "6": {
+    "points": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      9,
+      5
+     ],
+     [
+      8,
+      5
+     ],
+     [
+      8,
+      4
+     ],
+     [
+      8,
+      3
+     ]
+    ],
+    "distances": [
+     0,
+     1,
+     2,
+     3,
+     3,
+     4,
+     5,
+     6
+    ],
+    "length": 6,
+    "breaks": [
+     4
+    ],
+    "flying": false,
+    "holds": [
+     {
+      "at": 3,
+      "seconds": 3,
+      "point": [
+       0,
+       5
+      ],
+      "tunnel": true
+     }
+    ],
+    "nodes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      9,
+      5
+     ],
+     [
+      8,
+      5
+     ],
+     [
+      8,
+      3
+     ]
+    ]
+   },
+   "7": {
+    "points": [
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      5,
+      5
+     ],
+     [
+      6,
+      5
+     ],
+     [
+      7,
+      5
+     ],
+     [
+      8,
+      5
+     ],
+     [
+      8,
+      4
+     ],
+     [
+      8,
+      3
+     ]
+    ],
+    "distances": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "length": 7,
+    "breaks": [],
+    "flying": false,
+    "holds": [
+     {
+      "at": 1,
+      "seconds": 2,
+      "point": [
+       4,
+       5
+      ],
+      "tunnel": false
+     }
+    ],
+    "nodes": [
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      8,
+      5
+     ],
+     [
+      8,
+      3
+     ]
+    ]
+   },
+   "8": {
+    "points": [
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      5,
+      5
+     ],
+     [
+      6,
+      5
+     ],
+     [
+      7,
+      5
+     ],
+     [
+      8,
+      5
+     ],
+     [
+      8,
+      4
+     ],
+     [
+      8,
+      3
+     ]
+    ],
+    "distances": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "length": 7,
+    "breaks": [],
+    "flying": false,
+    "holds": [
+     {
+      "at": 1,
+      "seconds": 4,
+      "point": [
+       4,
+       5
+      ],
+      "tunnel": false
+     }
+    ],
+    "nodes": [
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      8,
+      5
+     ],
+     [
+      8,
+      3
+     ]
+    ]
+   },
+   "9": {
+    "points": [
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      5,
+      5
+     ],
+     [
+      6,
+      5
+     ],
+     [
+      7,
+      5
+     ],
+     [
+      8,
+      5
+     ],
+     [
+      8,
+      4
+     ],
+     [
+      8,
+      3
+     ]
+    ],
+    "distances": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "length": 7,
+    "breaks": [],
+    "flying": false,
+    "holds": [
+     {
+      "at": 1,
+      "seconds": 7,
+      "point": [
+       4,
+       5
+      ],
+      "tunnel": false
+     }
+    ],
+    "nodes": [
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      8,
+      5
+     ],
+     [
+      8,
+      3
+     ]
+    ]
+   },
+   "10": {
+    "points": [
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      5,
+      5
+     ],
+     [
+      6,
+      5
+     ],
+     [
+      7,
+      5
+     ],
+     [
+      8,
+      5
+     ],
+     [
+      8,
+      4
+     ],
+     [
+      8,
+      3
+     ]
+    ],
+    "distances": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "length": 7,
+    "breaks": [],
+    "flying": false,
+    "holds": [
+     {
+      "at": 1,
+      "seconds": 8,
+      "point": [
+       4,
+       5
+      ],
+      "tunnel": false
+     }
+    ],
+    "nodes": [
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      8,
+      5
+     ],
+     [
+      8,
+      3
+     ]
+    ]
+   },
+   "11": {
+    "points": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      6,
+      1
+     ],
+     [
+      7,
+      1
+     ],
+     [
+      8,
+      1
+     ],
+     [
+      8,
+      2
+     ],
+     [
+      8,
+      3
+     ]
+    ],
+    "distances": [
+     0,
+     1,
+     2,
+     3,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "length": 10,
+    "breaks": [
+     4
+    ],
+    "flying": false,
+    "holds": [
+     {
+      "at": 1,
+      "seconds": 3,
+      "point": [
+       1,
+       2
+      ],
+      "tunnel": false
+     },
+     {
+      "at": 3,
+      "seconds": 3,
+      "point": [
+       0,
+       1
+      ],
+      "tunnel": true
+     }
+    ],
+    "nodes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      8,
+      1
+     ],
+     [
+      8,
+      3
+     ]
+    ]
+   },
+   "12": {
+    "points": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      6,
+      1
+     ],
+     [
+      7,
+      1
+     ],
+     [
+      8,
+      1
+     ],
+     [
+      8,
+      2
+     ],
+     [
+      8,
+      3
+     ]
+    ],
+    "distances": [
+     0,
+     1,
+     2,
+     3,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "length": 10,
+    "breaks": [
+     4
+    ],
+    "flying": false,
+    "holds": [
+     {
+      "at": 3,
+      "seconds": 3,
+      "point": [
+       0,
+       1
+      ],
+      "tunnel": true
+     }
+    ],
+    "nodes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      8,
+      1
+     ],
+     [
+      8,
+      3
+     ]
+    ]
+   },
+   "13": {
+    "points": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      9,
+      5
+     ],
+     [
+      8,
+      5
+     ],
+     [
+      8,
+      4
+     ],
+     [
+      8,
+      3
+     ]
+    ],
+    "distances": [
+     0,
+     1,
+     2,
+     3,
+     3,
+     4,
+     5,
+     6
+    ],
+    "length": 6,
+    "breaks": [
+     4
+    ],
+    "flying": false,
+    "holds": [
+     {
+      "at": 2,
+      "seconds": 10,
+      "point": [
+       1,
+       5
+      ],
+      "tunnel": false
+     },
+     {
+      "at": 3,
+      "seconds": 3,
+      "point": [
+       0,
+       5
+      ],
+      "tunnel": true
+     }
+    ],
+    "nodes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      9,
+      5
+     ],
+     [
+      8,
+      5
+     ],
+     [
+      8,
+      3
+     ]
+    ]
+   },
+   "14": {
+    "points": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      9,
+      5
+     ],
+     [
+      8,
+      5
+     ],
+     [
+      8,
+      4
+     ],
+     [
+      8,
+      3
+     ]
+    ],
+    "distances": [
+     0,
+     1,
+     2,
+     3,
+     3,
+     4,
+     5,
+     6
+    ],
+    "length": 6,
+    "breaks": [
+     4
+    ],
+    "flying": false,
+    "holds": [
+     {
+      "at": 1,
+      "seconds": 16,
+      "point": [
+       1,
+       4
+      ],
+      "tunnel": false
+     },
+     {
+      "at": 3,
+      "seconds": 3,
+      "point": [
+       0,
+       5
+      ],
+      "tunnel": true
+     }
+    ],
+    "nodes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      9,
+      5
+     ],
+     [
+      8,
+      5
+     ],
+     [
+      8,
+      3
+     ]
+    ]
+   },
+   "15": {
+    "points": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      9,
+      5
+     ],
+     [
+      8,
+      5
+     ],
+     [
+      8,
+      4
+     ],
+     [
+      8,
+      3
+     ]
+    ],
+    "distances": [
+     0,
+     1,
+     2,
+     3,
+     3,
+     4,
+     5,
+     6
+    ],
+    "length": 6,
+    "breaks": [
+     4
+    ],
+    "flying": false,
+    "holds": [
+     {
+      "at": 1,
+      "seconds": 25,
+      "point": [
+       1,
+       4
+      ],
+      "tunnel": false
+     },
+     {
+      "at": 3,
+      "seconds": 3,
+      "point": [
+       0,
+       5
+      ],
+      "tunnel": true
+     }
+    ],
+    "nodes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      9,
+      5
+     ],
+     [
+      8,
+      5
+     ],
+     [
+      8,
+      3
+     ]
+    ]
+   },
+   "16": {
+    "points": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      6,
+      1
+     ],
+     [
+      7,
+      1
+     ],
+     [
+      8,
+      1
+     ],
+     [
+      8,
+      2
+     ],
+     [
+      8,
+      3
+     ]
+    ],
+    "distances": [
+     0,
+     1,
+     2,
+     3,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "length": 10,
+    "breaks": [
+     4
+    ],
+    "flying": false,
+    "holds": [
+     {
+      "at": 1,
+      "seconds": 27,
+      "point": [
+       1,
+       2
+      ],
+      "tunnel": false
+     },
+     {
+      "at": 3,
+      "seconds": 3,
+      "point": [
+       0,
+       1
+      ],
+      "tunnel": true
+     }
+    ],
+    "nodes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      8,
+      1
+     ],
+     [
+      8,
+      3
+     ]
+    ]
+   },
+   "17": {
+    "points": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      6,
+      1
+     ],
+     [
+      7,
+      1
+     ],
+     [
+      8,
+      1
+     ],
+     [
+      8,
+      2
+     ],
+     [
+      8,
+      3
+     ]
+    ],
+    "distances": [
+     0,
+     1,
+     2,
+     3,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "length": 10,
+    "breaks": [
+     4
+    ],
+    "flying": false,
+    "holds": [
+     {
+      "at": 2,
+      "seconds": 20,
+      "point": [
+       1,
+       1
+      ],
+      "tunnel": false
+     },
+     {
+      "at": 3,
+      "seconds": 3,
+      "point": [
+       0,
+       1
+      ],
+      "tunnel": true
+     }
+    ],
+    "nodes": [
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      8,
+      1
+     ],
+     [
+      8,
+      3
+     ]
+    ]
+   },
+   "18": {
+    "points": [
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      5,
+      5
+     ],
+     [
+      6,
+      5
+     ],
+     [
+      7,
+      5
+     ],
+     [
+      8,
+      5
+     ],
+     [
+      8,
+      4
+     ],
+     [
+      8,
+      3
+     ]
+    ],
+    "distances": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "length": 7,
+    "breaks": [],
+    "flying": false,
+    "holds": [
+     {
+      "at": 1,
+      "seconds": 5,
+      "point": [
+       4,
+       5
+      ],
+      "tunnel": false
+     }
+    ],
+    "nodes": [
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      8,
+      5
+     ],
+     [
+      8,
+      3
+     ]
+    ]
+   },
+   "19": {
+    "points": [
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      5,
+      5
+     ],
+     [
+      6,
+      5
+     ],
+     [
+      7,
+      5
+     ],
+     [
+      8,
+      5
+     ],
+     [
+      8,
+      4
+     ],
+     [
+      8,
+      3
+     ]
+    ],
+    "distances": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "length": 7,
+    "breaks": [],
+    "flying": false,
+    "holds": [
+     {
+      "at": 1,
+      "seconds": 10,
+      "point": [
+       4,
+       5
+      ],
+      "tunnel": false
+     }
+    ],
+    "nodes": [
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      8,
+      5
+     ],
+     [
+      8,
+      3
+     ]
+    ]
+   },
+   "20": {
+    "points": [
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      5,
+      5
+     ],
+     [
+      6,
+      5
+     ],
+     [
+      7,
+      5
+     ],
+     [
+      8,
+      5
+     ],
+     [
+      8,
+      4
+     ],
+     [
+      8,
+      3
+     ]
+    ],
+    "distances": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "length": 7,
+    "breaks": [],
+    "flying": false,
+    "holds": [
+     {
+      "at": 1,
+      "seconds": 12,
+      "point": [
+       4,
+       5
+      ],
+      "tunnel": false
+     }
+    ],
+    "nodes": [
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      8,
+      5
+     ],
+     [
+      8,
+      3
+     ]
+    ]
+   }
+  }
+ },
+ "art": null,
+ "gates": null,
+ "fixedSquad": null,
+ "enemies": {
+  "enemy_1360_dfello": {
+   "key": "enemy_1360_dfello",
+   "prefabKey": "enemy_1360_dfello",
+   "name": "Bloodborn Spawn",
+   "level": 0,
+   "rank": "NORMAL",
+   "applyWay": "MELEE",
+   "stats": {
+    "maxHp": 4000,
+    "atk": 120,
+    "def": 200,
+    "res": 20,
+    "moveSpeed": 0.8,
+    "bat": 2,
+    "aspd": 100,
+    "rangeRadius": 0,
+    "rawRangeRadius": 1,
+    "blockCnt": 1,
+    "massLevel": 1,
+    "lpr": 1,
+    "hpRecoveryPerSec": 0,
+    "elementRes": 0,
+    "elementDmgRes": 0,
+    "hitRatePhys": 0,
+    "hitRateArts": 0,
+    "dmgType": "arts",
+    "dmgTypes": [
+     "arts"
+    ],
+    "motion": "WALK",
+    "immunities": {
+     "stun": false,
+     "silence": false,
+     "sleep": false,
+     "frozen": false,
+     "levitate": false
+    },
+    "otherImmunities": [],
+    "tauntLevel": 0
+   },
+   "abilities": [
+    {
+     "text": "Deals Arts damage and gains increased ATK depending on the number of units the target is blocking.",
+     "format": "NORMAL"
+    },
+    {
+     "text": "Attacks restore HP proportional to damage dealt",
+     "format": "NORMAL"
+    },
+    {
+     "text": "Leaves behind <Blood Amber> when defeated.",
+     "format": "NORMAL"
+    }
+   ],
+   "talents": {
+    "bb": {
+     "DamageUp.scale_ratio": 0,
+     "Summon.cnt": 1,
+     "DamageUp.add_on": 1,
+     "vampire.heal_scale": 2.2
+    },
+    "bbStr": {
+     "Summon.enemy_key": "enemy_1367_dseed"
+    },
+    "groups": {
+     "DamageUp": [
+      "add_on",
+      "scale_ratio"
+     ],
+     "Summon": [
+      "cnt",
+      "enemy_key"
+     ],
+     "vampire": [
+      "heal_scale"
+     ]
+    }
+   },
+   "skills": [],
+   "notCountInTotal": false,
+   "tags": []
+  },
+  "enemy_1367_dseed": {
+   "key": "enemy_1367_dseed",
+   "prefabKey": "enemy_1367_dseed",
+   "name": "Blood Amber",
+   "level": 0,
+   "rank": "NORMAL",
+   "applyWay": "NONE",
+   "stats": {
+    "maxHp": 3000,
+    "atk": 100,
+    "def": 3000,
+    "res": 90,
+    "moveSpeed": 1,
+    "bat": 1,
+    "aspd": 100,
+    "rangeRadius": 1,
+    "rawRangeRadius": 1,
+    "blockCnt": 1,
+    "massLevel": 2,
+    "lpr": 1,
+    "hpRecoveryPerSec": 0,
+    "elementRes": 0,
+    "elementDmgRes": 0,
+    "hitRatePhys": 0,
+    "hitRateArts": 0,
+    "dmgType": "none",
+    "dmgTypes": [
+     "none"
+    ],
+    "motion": "WALK",
+    "immunities": {
+     "stun": true,
+     "silence": true,
+     "sleep": true,
+     "frozen": true,
+     "levitate": true
+    },
+    "otherImmunities": [],
+    "tauntLevel": -2
+   },
+   "abilities": [
+    {
+     "text": "When affected by the pulse of a Bloodcalling Altar, will be reborn as a Bloodborn Spawn at the altar.",
+     "format": "NORMAL"
+    }
+   ],
+   "talents": {
+    "bb": {
+     "Passive.damage_resistance": 0,
+     "Passive.hp_ratio": 0.1
+    },
+    "bbStr": {},
+    "groups": {
+     "Passive": [
+      "damage_resistance",
+      "hp_ratio"
+     ]
+    }
+   },
+   "skills": [],
+   "notCountInTotal": false,
+   "tags": []
+  },
+  "enemy_1220_dzoms": {
+   "key": "enemy_1220_dzoms",
+   "prefabKey": "enemy_1220_dzoms",
+   "name": "Touch of the Sanguinarch",
+   "level": 0,
+   "rank": "NORMAL",
+   "applyWay": "MELEE",
+   "stats": {
+    "maxHp": 1500,
+    "atk": 280,
+    "def": 100,
+    "res": 10,
+    "moveSpeed": 1,
+    "bat": 2.5,
+    "aspd": 100,
+    "rangeRadius": 0,
+    "rawRangeRadius": 0,
+    "blockCnt": 1,
+    "massLevel": 0,
+    "lpr": 1,
+    "hpRecoveryPerSec": 0,
+    "elementRes": 0,
+    "elementDmgRes": 0,
+    "hitRatePhys": 0,
+    "hitRateArts": 0,
+    "dmgType": "phys",
+    "dmgTypes": [
+     "phys"
+    ],
+    "motion": "WALK",
+    "immunities": {
+     "stun": false,
+     "silence": false,
+     "sleep": false,
+     "frozen": false,
+     "levitate": false
+    },
+    "otherImmunities": [],
+    "tauntLevel": 0
+   },
+   "abilities": [
+    {
+     "text": "Reborn Creation (takes greatly reduced Physical and Arts damage)",
+     "format": "NORMAL"
+    },
+    {
+     "text": "Units blocking it gain +1 Block (up to a maximum of +6)",
+     "format": "NORMAL"
+    }
+   ],
+   "talents": {
+    "bb": {
+     "dmg_res.damage_resistance": 0.9,
+     "buff_to_blocker.max_valid_stack_cnt": 6,
+     "buff_to_blocker.block_cnt": 1
+    },
+    "bbStr": {},
+    "groups": {
+     "dmg_res": [
+      "damage_resistance"
+     ],
+     "buff_to_blocker": [
+      "block_cnt",
+      "max_valid_stack_cnt"
+     ]
+    }
+   },
+   "skills": [],
+   "notCountInTotal": false,
+   "tags": []
+  },
+  "enemy_1361_dthrow": {
+   "key": "enemy_1361_dthrow",
+   "prefabKey": "enemy_1361_dthrow",
+   "name": "Sarkaz Heirbearer Bombardier",
+   "level": 0,
+   "rank": "NORMAL",
+   "applyWay": "RANGED",
+   "stats": {
+    "maxHp": 6000,
+    "atk": 450,
+    "def": 150,
+    "res": 40,
+    "moveSpeed": 0.8,
+    "bat": 3,
+    "aspd": 100,
+    "rangeRadius": 2,
+    "rawRangeRadius": 2,
+    "blockCnt": 1,
+    "massLevel": 1,
+    "lpr": 1,
+    "hpRecoveryPerSec": 0,
+    "elementRes": 0,
+    "elementDmgRes": 0,
+    "hitRatePhys": 0,
+    "hitRateArts": 0,
+    "dmgType": "phys",
+    "dmgTypes": [
+     "phys"
+    ],
+    "motion": "WALK",
+    "immunities": {
+     "stun": false,
+     "silence": false,
+     "sleep": false,
+     "frozen": false,
+     "levitate": false
+    },
+    "otherImmunities": [],
+    "tauntLevel": 0
+   },
+   "abilities": [
+    {
+     "text": "Deals long-ranged attacks that explode after a delay, inflicting Physical damage in an area.",
+     "format": "NORMAL"
+    },
+    {
+     "text": "Will be reborn as a <Touch of the Sanguinarch> after falling in battle for the first time",
+     "format": "NORMAL"
+    }
+   ],
+   "talents": {
+    "bb": {
+     "Attack.attack@projectile_delay_time": 4,
+     "Attack.delay": 1,
+     "Attack.attack@projectile_radius": 1.1
+    },
+    "bbStr": {
+     "Attack.enemy_key": "enemy_1220_dzoms"
+    },
+    "groups": {
+     "Attack": [
+      "attack@projectile_delay_time",
+      "attack@projectile_radius",
+      "delay",
+      "enemy_key"
+     ]
+    }
+   },
+   "skills": [],
+   "notCountInTotal": false,
+   "tags": [
+    "sarkaz"
+   ]
+  }
+ },
+ "rules": {
+  "variant": null,
+  "source": {
+   "repository": "Kengxxiao/ArknightsGameData",
+   "commit": "a550f5e048bb94e7cdefc6eb97a4091f0c4c7add",
+   "path": "zh_CN/gamedata/levels/obt/main/level_main_13-05.json",
+   "sha256": "9cec9f8ef98e58b36c1420ff63f693631b71c13424caa769384c9e3cb6048d00",
+   "gitBlob": "2ea95c469d55149a7ec42bedac755783ce87e34d",
+   "stageTable": {
+    "path": "zh_CN/gamedata/excel/stage_table.json",
+    "gitBlob": "02bb142f3c4a8ee547c9dac78e6552e0d9f8d9b0",
+    "sha256": "fb5761231abe236ba1ce9a0a73ddf5bdda9e0540795d9f3c53a0de026cbd2ce5",
+    "stageId": "main_13-05",
+    "levelId": "Obt/Main/level_main_13-05"
+   }
+  },
+  "battle": {
+   "max_play_time": -1
+  },
+  "enemies": {},
+  "enemyAdd": {},
+  "hiddenGroups": {}
+ },
+ "tokens": [],
+ "contentRuleRefresh": {
+  "schemaVersion": 1,
+  "source": {
+   "repository": "arkpedia/arkpedia-data",
+   "commit": "66232ee06377d791fb130248d680764c286e5c99",
+   "files": [
+    {
+     "path": "stages/13-6.json",
+     "sha256": "4370eac5804cb4eadcf9568d4c2c82accc58c83663a5d932f981ae7212e69147"
+    },
+    {
+     "path": "stage-geometry/13-6.json",
+     "sha256": "c702dc661de1bbf49a5e0fe118216b51c0af09b0c7483060885f283162bd3288"
+    },
+    {
+     "path": "stage-devices.json",
+     "sha256": "ce327e4670a1e37ede4c0e0b269225ea549699f9b8a40158f08cb875e01ea274"
+    }
+   ],
+   "localFiles": [
+    {
+     "path": "data/stage-rules/13-6.json",
+     "sha256": "49cc293b41edf7217166d1fbf818e1f745768d57fd50f9fb5a5f2992ded4e5be"
+    },
+    {
+     "path": "data/stage-rules/levels/d0d8838eb4b8eb08de7c02c0d04ce965a331bbdddbc5fdcc23b108b778c42497.json",
+     "sha256": "d0d8838eb4b8eb08de7c02c0d04ce965a331bbdddbc5fdcc23b108b778c42497"
+    },
+    {
+     "path": ".cache/arkpedia/original-level-blobs/2ea95c469d55149a7ec42bedac755783ce87e34d.json",
+     "sha256": "9cec9f8ef98e58b36c1420ff63f693631b71c13424caa769384c9e3cb6048d00"
+    }
+   ]
+  },
+  "validation": {
+   "smoke": {
+    "seconds": 10,
+    "spawned": 2,
+    "errors": 0
+   },
+   "waveSchedule": {
+    "id": "13-6",
+    "seconds": 188.23333333333332,
+    "spawned": 31,
+    "expected": 31,
+    "reason": "cleared",
+    "scope": "No-deployment route/wave sweep with raised life only, using the compiled stage time limit; not a playable clear or fidelity approval"
+   }
+  },
+  "changed": [
+   "rules",
+   "battle",
+   "enemies",
+   "tokens"
+  ]
+ }
+}

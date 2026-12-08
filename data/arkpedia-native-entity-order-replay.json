@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "source": {
+    "path": "D:/YostarGames/Arknights_EN/GameAssembly.dll",
+    "sha256": "496be6f7bfe29f4b42c2a62269199e6fed697183086be773885fbe26474d8a26"
+  },
+  "producer": "Unicorn original-instruction replay with explicit metadata, Unity and list-storage stubs",
+  "tests": {
+    "objectComparatorCases": 3425,
+    "entityComparatorCases": 3425,
+    "queuePermutationCases": 120,
+    "equalKeyInsertionCases": 1,
+    "allocationCases": 5,
+    "snapshotMutationCases": 5
+  },
+  "rule": "BObject: descending signed priority, then ascending unsigned instanceUid; Entity.CompareTo(Entity): ascending unsigned instanceUid only",
+  "sortedExample": [
+    {
+      "priority": 1,
+      "uid": 3
+    },
+    {
+      "priority": 0,
+      "uid": 1
+    },
+    {
+      "priority": 0,
+      "uid": 2
+    },
+    {
+      "priority": 0,
+      "uid": 2147483648
+    },
+    {
+      "priority": -1,
+      "uid": 4
+    }
+  ],
+  "allocationVectors": [
+    {
+      "counterBefore": 0,
+      "assignedUid": 1
+    },
+    {
+      "counterBefore": 1,
+      "assignedUid": 2
+    },
+    {
+      "counterBefore": 2147483646,
+      "assignedUid": 2147483647
+    },
+    {
+      "counterBefore": 4294967294,
+      "assignedUid": 4294967295
+    },
+    {
+      "counterBefore": 4294967295,
+      "assignedUid": 0
+    }
+  ],
+  "snapshotVectors": [
+    {
+      "scenario": "normal",
+      "events": [
+        "early:A",
+        "early:B",
+        "late:A",
+        "late:B"
+      ]
+    },
+    {
+      "scenario": "invalidate-B-early",
+      "events": [
+        "early:A",
+        "early:B",
+        "late:A"
+      ]
+    },
+    {
+      "scenario": "unregister-B-early",
+      "events": [
+        "early:A",
+        "early:B",
+        "late:A"
+      ]
+    },
+    {
+      "scenario": "register-C-early",
+      "events": [
+        "early:A",
+        "early:B",
+        "late:A",
+        "late:B",
+        "late:C"
+      ]
+    },
+    {
+      "scenario": "register-C-late",
+      "events": [
+        "early:A",
+        "early:B",
+        "late:A",
+        "late:B"
+      ]
+    }
+  ],
+  "duplicateKeyRule": "Add inserts before the first element comparing >= incoming; exact equal keys are not stable FIFO.",
+  "limitations": [
+    "Priority getters supply input values; no live priority override/hotfix observed.",
+    "Queue insertion executes original shared generic code and original BObject comparator; .NET list/rgctx storage is synthetic.",
+    "Manager mutation replay supplies queue contents, validity predicates and callbacks; callback internals and engine lifecycle are not replayed.",
+    "Allocation replay stubs PRD reset, virtual reset and registration; does not certify all pool lifecycle paths.",
+    "No claim of every game mode, targeting tie, physics order or live Lua parity."
+  ]
+}

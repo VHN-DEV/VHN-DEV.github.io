@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "source": {
+    "path": "D:/YostarGames/Arknights_EN/GameAssembly.dll",
+    "sha256": "496be6f7bfe29f4b42c2a62269199e6fed697183086be773885fbe26474d8a26"
+  },
+  "scope": "Original CalculateDamageInternal and CalculateAttackInterval fallback machine code with explicit input stubs",
+  "tests": {
+    "mitigationCases": 540,
+    "attackIntervalCases": 21,
+    "periodicTimerCases": 96
+  },
+  "constants": {
+    "minAttackFactorRaw": "214748368",
+    "percentFactorRaw": "42949672",
+    "minimumAttackSpeed": 10,
+    "maximumAttackSpeed": 600,
+    "attackSpeedDivider": 100
+  },
+  "discrepancyVectors": [
+    {
+      "type": "physical",
+      "atk": 1000,
+      "defense": 200,
+      "flatPenetration": 150,
+      "ratio": "0.5",
+      "nativeRaw": "4187593113600",
+      "nativeValue": 975.0,
+      "existingSimulatorValue": 1000
+    }
+  ],
+  "intervalVectors": [
+    {
+      "baseAttackTimeRaw": "1073741824",
+      "attackSpeed": 0,
+      "intervalRaw": "10737418230"
+    },
+    {
+      "baseAttackTimeRaw": "1073741824",
+      "attackSpeed": 5,
+      "intervalRaw": "10737418230"
+    },
+    {
+      "baseAttackTimeRaw": "1073741824",
+      "attackSpeed": 10,
+      "intervalRaw": "10737418230"
+    },
+    {
+      "baseAttackTimeRaw": "1073741824",
+      "attackSpeed": 20,
+      "intervalRaw": "5368709121"
+    },
+    {
+      "baseAttackTimeRaw": "1073741824",
+      "attackSpeed": 100,
+      "intervalRaw": "1073741824"
+    },
+    {
+      "baseAttackTimeRaw": "1073741824",
+      "attackSpeed": 600,
+      "intervalRaw": "178956971"
+    },
+    {
+      "baseAttackTimeRaw": "1073741824",
+      "attackSpeed": 700,
+      "intervalRaw": "178956971"
+    },
+    {
+      "baseAttackTimeRaw": "4294967296",
+      "attackSpeed": 0,
+      "intervalRaw": "42949672920"
+    },
+    {
+      "baseAttackTimeRaw": "4294967296",
+      "attackSpeed": 5,
+      "intervalRaw": "42949672920"
+    },
+    {
+      "baseAttackTimeRaw": "4294967296",
+      "attackSpeed": 10,
+      "intervalRaw": "42949672920"
+    },
+    {
+      "baseAttackTimeRaw": "4294967296",
+      "attackSpeed": 20,
+      "intervalRaw": "21474836485"
+    },
+    {
+      "baseAttackTimeRaw": "4294967296",
+      "attackSpeed": 100,
+      "intervalRaw": "4294967296"
+    },
+    {
+      "baseAttackTimeRaw": "4294967296",
+      "attackSpeed": 600,
+      "intervalRaw": "715827883"
+    },
+    {
+      "baseAttackTimeRaw": "4294967296",
+      "attackSpeed": 700,
+      "intervalRaw": "715827883"
+    },
+    {
+      "baseAttackTimeRaw": "8589934592",
+      "attackSpeed": 0,
+      "intervalRaw": "85899345840"
+    },
+    {
+      "baseAttackTimeRaw": "8589934592",
+      "attackSpeed": 5,
+      "intervalRaw": "85899345840"
+    },
+    {
+      "baseAttackTimeRaw": "8589934592",
+      "attackSpeed": 10,
+      "intervalRaw": "85899345840"
+    },
+    {
+      "baseAttackTimeRaw": "8589934592",
+      "attackSpeed": 20,
+      "intervalRaw": "42949672970"
+    },
+    {
+      "baseAttackTimeRaw": "8589934592",
+      "attackSpeed": 100,
+      "intervalRaw": "8589934592"
+    },
+    {
+      "baseAttackTimeRaw": "8589934592",
+      "attackSpeed": 600,
+      "intervalRaw": "1431655765"
+    },
+    {
+      "baseAttackTimeRaw": "8589934592",
+      "attackSpeed": 700,
+      "intervalRaw": "1431655765"
+    }
+  ],
+  "periodicTimer": {
+    "epsilonRaw": "42950",
+    "readyRule": "remainingRaw < epsilonRaw (strict)",
+    "boundaryVectors": [
+      {
+        "remainingRaw": "42949",
+        "expiredPeriods": 1
+      },
+      {
+        "remainingRaw": "42950",
+        "expiredPeriods": 0
+      },
+      {
+        "remainingRaw": "42951",
+        "expiredPeriods": 0
+      },
+      {
+        "remainingRaw": "0",
+        "expiredPeriods": 1
+      },
+      {
+        "remainingRaw": "-1",
+        "expiredPeriods": 1
+      },
+      {
+        "remainingRaw": "-4294967296",
+        "expiredPeriods": 2
+      },
+      {
+        "remainingRaw": "-12884901888",
+        "expiredPeriods": 4
+      },
+      {
+        "remainingRaw": "4294967296",
+        "expiredPeriods": 0
+      }
+    ],
+    "consumeRule": "remaining += period * expiredCount; overshoot retained"
+  },
+  "limitations": [
+    "GetFinalAtk and target-stat getters are supplied inputs, not the full pipeline.",
+    "Hotfix delegates are null and runtime metadata/class state is synthetic.",
+    "No game process or frame parity was observed; event/buff ordering is not certified."
+  ]
+}

@@ -1,0 +1,1818 @@
+{
+  "code": "H14-1",
+  "name": "Operation Pharos-1",
+  "description": "Stop the march of the Nachzehrer.\n<Originium Pollution> Continuously deals True damage to units on it and greatly reduces their SP recovery.\n<Active Originium Storm> Deals True Damage to units in its area every second and greatly reduces their SP recovery.",
+  "battle": {
+    "max_life": 3,
+    "unit_limit": 8,
+    "initial_dp": 10,
+    "max_dp": 99,
+    "dp_per_second": 1,
+    "dp_recovery_interval_seconds": 1,
+    "max_play_time": -1
+  },
+  "mapTags": [],
+  "mapTagSource": null,
+  "geometry": {
+    "slug": "h14-1_adverse_environment",
+    "rows": 8,
+    "cols": 12,
+    "tileLegend": [
+      {
+        "key": "tile_forbidden",
+        "height": "high",
+        "walkable": false,
+        "deployable": "none",
+        "flyable": true
+      },
+      {
+        "key": "tile_start",
+        "height": "low",
+        "walkable": true,
+        "deployable": "none",
+        "flyable": true
+      },
+      {
+        "key": "tile_toxic",
+        "height": "low",
+        "walkable": true,
+        "deployable": "none",
+        "flyable": true
+      },
+      {
+        "key": "tile_toxicroad",
+        "height": "low",
+        "walkable": true,
+        "deployable": "melee",
+        "flyable": true
+      },
+      {
+        "key": "tile_toxicroad",
+        "height": "low",
+        "walkable": true,
+        "deployable": "melee",
+        "flyable": true,
+        "blackboard": {
+          "dynamic": 1
+        }
+      },
+      {
+        "key": "tile_toxicwall",
+        "height": "high",
+        "walkable": false,
+        "deployable": "ranged",
+        "flyable": true
+      },
+      {
+        "key": "tile_rcm_crate",
+        "height": "low",
+        "walkable": true,
+        "deployable": "melee",
+        "flyable": true
+      },
+      {
+        "key": "tile_toxic",
+        "height": "low",
+        "walkable": true,
+        "deployable": "none",
+        "flyable": true,
+        "blackboard": {
+          "dynamic": 1
+        }
+      },
+      {
+        "key": "tile_end",
+        "height": "low",
+        "walkable": true,
+        "deployable": "none",
+        "flyable": true
+      }
+    ],
+    "tileGrid": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        3,
+        0,
+        4,
+        3,
+        4,
+        3,
+        4,
+        1
+      ],
+      [
+        0,
+        2,
+        0,
+        0,
+        3,
+        3,
+        3,
+        0,
+        3,
+        5,
+        3,
+        0
+      ],
+      [
+        0,
+        2,
+        5,
+        0,
+        0,
+        0,
+        3,
+        0,
+        3,
+        5,
+        3,
+        0
+      ],
+      [
+        0,
+        6,
+        5,
+        5,
+        3,
+        4,
+        4,
+        3,
+        3,
+        3,
+        3,
+        0
+      ],
+      [
+        0,
+        4,
+        3,
+        3,
+        3,
+        7,
+        0,
+        3,
+        5,
+        5,
+        6,
+        0
+      ],
+      [
+        0,
+        2,
+        5,
+        5,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4,
+        8
+      ],
+      [
+        0,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "routes": [
+      {
+        "motion": "walk",
+        "start": {
+          "row": 5,
+          "col": 5
+        },
+        "end": {
+          "row": 7,
+          "col": 1
+        },
+        "checkpoints": [],
+        "waits": []
+      },
+      {
+        "motion": "walk",
+        "start": {
+          "row": 2,
+          "col": 1
+        },
+        "end": {
+          "row": 7,
+          "col": 1
+        },
+        "checkpoints": [],
+        "waits": [
+          {
+            "type": "wait_for_seconds",
+            "after_checkpoint": -1,
+            "seconds": 9999
+          }
+        ]
+      },
+      {
+        "motion": "walk",
+        "start": {
+          "row": 1,
+          "col": 6
+        },
+        "end": {
+          "row": 7,
+          "col": 1
+        },
+        "checkpoints": [],
+        "waits": [
+          {
+            "type": "wait_for_seconds",
+            "after_checkpoint": -1,
+            "seconds": 130
+          }
+        ]
+      },
+      {
+        "motion": "walk",
+        "start": {
+          "row": 1,
+          "col": 8
+        },
+        "end": {
+          "row": 6,
+          "col": 11
+        },
+        "checkpoints": [],
+        "waits": [
+          {
+            "type": "wait_for_seconds",
+            "after_checkpoint": -1,
+            "seconds": 115
+          }
+        ]
+      },
+      {
+        "motion": "walk",
+        "start": {
+          "row": 1,
+          "col": 10
+        },
+        "end": {
+          "row": 6,
+          "col": 11
+        },
+        "checkpoints": [],
+        "waits": [
+          {
+            "type": "wait_for_seconds",
+            "after_checkpoint": -1,
+            "seconds": 105
+          }
+        ]
+      },
+      {
+        "motion": "walk",
+        "start": {
+          "row": 1,
+          "col": 1
+        },
+        "end": {
+          "row": 7,
+          "col": 1
+        },
+        "checkpoints": [
+          {
+            "type": "move",
+            "position": {
+              "row": 2,
+              "col": 1
+            }
+          }
+        ],
+        "waits": [
+          {
+            "type": "wait_for_seconds",
+            "after_checkpoint": 0,
+            "seconds": 3
+          }
+        ]
+      },
+      {
+        "motion": "walk",
+        "start": {
+          "row": 1,
+          "col": 1
+        },
+        "end": {
+          "row": 7,
+          "col": 1
+        },
+        "checkpoints": [],
+        "waits": []
+      },
+      {
+        "motion": "walk",
+        "start": {
+          "row": 1,
+          "col": 11
+        },
+        "end": {
+          "row": 6,
+          "col": 11
+        },
+        "checkpoints": [
+          {
+            "type": "move",
+            "position": {
+              "row": 1,
+              "col": 10
+            }
+          }
+        ],
+        "waits": [
+          {
+            "type": "wait_for_seconds",
+            "after_checkpoint": 0,
+            "seconds": 3
+          }
+        ]
+      },
+      {
+        "motion": "walk",
+        "start": {
+          "row": 1,
+          "col": 11
+        },
+        "end": {
+          "row": 6,
+          "col": 11
+        },
+        "checkpoints": [],
+        "waits": []
+      }
+    ],
+    "waves": [
+      {
+        "index": 0,
+        "duration": 187,
+        "pre_delay": 0,
+        "post_delay": 0,
+        "max_wait_for_next_wave": null,
+        "spawns": [
+          {
+            "enemy": "Beacon",
+            "enemy_id": "enemy_1421_lrchld",
+            "count": 1,
+            "time": 0,
+            "route": 0,
+            "fragment": 0
+          },
+          {
+            "enemy": "Active Originium Storm",
+            "enemy_id": "enemy_1420_lrmm",
+            "count": 1,
+            "time": 0,
+            "route": 1,
+            "fragment": 0
+          },
+          {
+            "enemy": "Putrefied Sudaram",
+            "enemy_id": "enemy_1427_lrnazg_2",
+            "count": 1,
+            "time": 0,
+            "route": 2,
+            "fragment": 0
+          },
+          {
+            "enemy": "Putrefied Sudaram",
+            "enemy_id": "enemy_1427_lrnazg_2",
+            "count": 1,
+            "time": 0,
+            "route": 3,
+            "fragment": 0
+          },
+          {
+            "enemy": "Putrefied Sudaram",
+            "enemy_id": "enemy_1427_lrnazg_2",
+            "count": 1,
+            "time": 0,
+            "route": 4,
+            "fragment": 0
+          },
+          {
+            "enemy": "Elite Sarkaz Wither Vanguard",
+            "enemy_id": "enemy_1422_lrsldr_2",
+            "count": 1,
+            "time": 5,
+            "route": 5,
+            "fragment": 1
+          },
+          {
+            "enemy": "Elite Sarkaz Wither Vanguard",
+            "enemy_id": "enemy_1422_lrsldr_2",
+            "count": 2,
+            "time": 10,
+            "interval": 4,
+            "route": 6,
+            "fragment": 1
+          },
+          {
+            "enemy": "Elite Sarkaz Wither Vanguard",
+            "enemy_id": "enemy_1422_lrsldr_2",
+            "count": 2,
+            "time": 20,
+            "interval": 3,
+            "route": 6,
+            "fragment": 1
+          },
+          {
+            "enemy": "Elite Sarkaz Wither Vanguard",
+            "enemy_id": "enemy_1422_lrsldr_2",
+            "count": 1,
+            "time": 22,
+            "route": 7,
+            "fragment": 1
+          },
+          {
+            "enemy": "Elite Sarkaz Wither Vanguard",
+            "enemy_id": "enemy_1422_lrsldr_2",
+            "count": 2,
+            "time": 28,
+            "interval": 3,
+            "route": 8,
+            "fragment": 1
+          },
+          {
+            "enemy": "Sarkaz Wither Aegis",
+            "enemy_id": "enemy_1423_lrfkkt_2",
+            "count": 1,
+            "time": 39,
+            "route": 6,
+            "fragment": 2
+          },
+          {
+            "enemy": "Elite Sarkaz Wither Vanguard",
+            "enemy_id": "enemy_1422_lrsldr_2",
+            "count": 3,
+            "time": 46,
+            "interval": 2,
+            "route": 8,
+            "fragment": 2
+          },
+          {
+            "enemy": "Sarkaz Wither Aegis",
+            "enemy_id": "enemy_1423_lrfkkt_2",
+            "count": 3,
+            "time": 49,
+            "interval": 8,
+            "route": 6,
+            "fragment": 2
+          },
+          {
+            "enemy": "Elite Sarkaz Wither Vanguard",
+            "enemy_id": "enemy_1422_lrsldr_2",
+            "count": 3,
+            "time": 57,
+            "interval": 2,
+            "route": 8,
+            "fragment": 2
+          },
+          {
+            "enemy": "Elite Sarkaz Wither Vanguard",
+            "enemy_id": "enemy_1422_lrsldr_2",
+            "count": 5,
+            "time": 71,
+            "interval": 3,
+            "route": 8,
+            "fragment": 2
+          },
+          {
+            "enemy": "Sarkaz Wither Aegis",
+            "enemy_id": "enemy_1423_lrfkkt_2",
+            "count": 1,
+            "time": 81,
+            "route": 6,
+            "fragment": 2
+          },
+          {
+            "enemy": "Sacrilegious Chimera",
+            "enemy_id": "enemy_1425_lrcmra_2",
+            "count": 1,
+            "time": 101,
+            "route": 6,
+            "fragment": 2
+          },
+          {
+            "enemy": "Sacrilegious Chimera",
+            "enemy_id": "enemy_1425_lrcmra_2",
+            "count": 1,
+            "time": 116,
+            "route": 8,
+            "fragment": 2
+          },
+          {
+            "enemy": "Sarkaz Wither Aegis",
+            "enemy_id": "enemy_1423_lrfkkt_2",
+            "count": 2,
+            "time": 129,
+            "interval": 10,
+            "route": 6,
+            "fragment": 3
+          },
+          {
+            "enemy": "Sarkaz Wither Aegis",
+            "enemy_id": "enemy_1423_lrfkkt_2",
+            "count": 2,
+            "time": 137,
+            "interval": 10,
+            "route": 8,
+            "fragment": 3
+          },
+          {
+            "enemy": "Putrefied Sudaram",
+            "enemy_id": "enemy_1427_lrnazg_2",
+            "count": 1,
+            "time": 154,
+            "route": 6,
+            "fragment": 3
+          },
+          {
+            "enemy": "Putrefied Sudaram",
+            "enemy_id": "enemy_1427_lrnazg_2",
+            "count": 1,
+            "time": 164,
+            "route": 8,
+            "fragment": 3
+          },
+          {
+            "enemy": "Sarkaz Wither Aegis",
+            "enemy_id": "enemy_1423_lrfkkt_2",
+            "count": 2,
+            "time": 169,
+            "interval": 8,
+            "route": 6,
+            "fragment": 3
+          },
+          {
+            "enemy": "Sacrilegious Chimera",
+            "enemy_id": "enemy_1425_lrcmra_2",
+            "count": 1,
+            "time": 187,
+            "route": 8,
+            "fragment": 3
+          }
+        ]
+      }
+    ],
+    "spawnTiles": [
+      {
+        "key": "tile_start",
+        "row": 1,
+        "col": 1,
+        "routes": [
+          5,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ]
+      },
+      {
+        "key": "tile_start",
+        "row": 1,
+        "col": 11,
+        "routes": [
+          7,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ]
+      }
+    ],
+    "objectiveTiles": [
+      {
+        "key": "tile_end",
+        "row": 6,
+        "col": 11,
+        "routes": [
+          3,
+          4,
+          7,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ]
+      },
+      {
+        "key": "tile_end",
+        "row": 7,
+        "col": 1,
+        "routes": [
+          0,
+          1,
+          2,
+          5,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ]
+      }
+    ],
+    "enemyConfigurations": [
+      {
+        "enemy_id": "enemy_1420_lrmm",
+        "slug": null,
+        "name": "Active Originium Storm",
+        "database_level": 1
+      },
+      {
+        "enemy_id": "enemy_1421_lrchld",
+        "slug": null,
+        "name": "Beacon",
+        "database_level": 0
+      },
+      {
+        "enemy_id": "enemy_1422_lrsldr_2",
+        "slug": "elite_sarkaz_wither_vanguard",
+        "name": "Elite Sarkaz Wither Vanguard",
+        "database_level": 0
+      },
+      {
+        "enemy_id": "enemy_1423_lrfkkt_2",
+        "slug": "sarkaz_wither_aegis",
+        "name": "Sarkaz Wither Aegis",
+        "database_level": 0
+      },
+      {
+        "enemy_id": "enemy_1425_lrcmra_2",
+        "slug": "sacrilegious_chimera",
+        "name": "Sacrilegious Chimera",
+        "database_level": 0
+      },
+      {
+        "enemy_id": "enemy_1427_lrnazg_2",
+        "slug": "putrefied_sudaram",
+        "name": "Putrefied Sudaram",
+        "database_level": 0
+      }
+    ],
+    "suppliedUnits": {
+      "fixed_squad": [],
+      "deployable_tokens": [
+        {
+          "unit": "Roadblock",
+          "unit_id": "trap_001_crate",
+          "count": 8,
+          "level": 1,
+          "elite": 0,
+          "potential": 0,
+          "skill_index": 0,
+          "skill_level": 1
+        }
+      ]
+    },
+    "hasConditionalSpawns": false
+  },
+  "devices": [
+    {
+      "col": 0,
+      "description": null,
+      "hidden": false,
+      "key": "trap_162_lrctrl",
+      "kind": "device",
+      "name": "EP14 Mechanics Controller",
+      "row": 0
+    }
+  ],
+  "tokens": [
+    {
+      "unitId": "trap_001_crate",
+      "name": "Roadblock",
+      "count": 8,
+      "kind": "obstacle",
+      "hp": 100,
+      "def": 0,
+      "res": 0,
+      "block": 3,
+      "taunt": 0,
+      "cost": 5,
+      "cooldown": 5,
+      "refundRatio": 0.5,
+      "blockRadiusSquare": 0.20000000298023224,
+      "range": [],
+      "groundBuildOnly": true,
+      "supplyCard": true,
+      "obstacle": "crate",
+      "description": "Changes enemy routes and blocks up to three enemies. Enemies can destroy it when blocked. Retreat to clear the tile.",
+      "position": "NONE",
+      "behavior": "roadblock"
+    }
+  ],
+  "pathing": {
+    "schemaVersion": 1,
+    "syntheticRoutes": [],
+    "producer": "Arkpedia stage browser / buildPlaybackPaths",
+    "stage": "H14-1",
+    "geometryHash": "bf868f57e938ddd5fcc249683520733162141d3498c3b5a2b0756f5db7b52427",
+    "moveScale": 0.65,
+    "paths": {
+      "0": {
+        "points": [
+          [
+            5,
+            5
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            7
+          ]
+        ],
+        "distances": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "length": 6,
+        "breaks": [],
+        "flying": false,
+        "holds": [],
+        "nodes": [
+          [
+            5,
+            5
+          ],
+          [
+            1,
+            7
+          ]
+        ]
+      },
+      "1": {
+        "points": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            7
+          ]
+        ],
+        "distances": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "length": 5,
+        "breaks": [],
+        "flying": false,
+        "holds": [
+          {
+            "at": 0,
+            "seconds": 999,
+            "point": [
+              1,
+              2
+            ],
+            "tunnel": false
+          }
+        ],
+        "nodes": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            7
+          ]
+        ]
+      },
+      "2": {
+        "points": [
+          [
+            6,
+            1
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            7
+          ]
+        ],
+        "distances": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5.414213562373095,
+          6.414213562373095,
+          7.414213562373095,
+          8.414213562373096,
+          9.414213562373096,
+          10.414213562373096
+        ],
+        "length": 10.414213562373096,
+        "breaks": [],
+        "flying": false,
+        "holds": [
+          {
+            "at": 0,
+            "seconds": 130,
+            "point": [
+              6,
+              1
+            ],
+            "tunnel": false
+          }
+        ],
+        "nodes": [
+          [
+            6,
+            1
+          ],
+          [
+            1,
+            7
+          ]
+        ]
+      },
+      "3": {
+        "points": [
+          [
+            8,
+            1
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            9,
+            4
+          ],
+          [
+            10,
+            4
+          ],
+          [
+            10,
+            5
+          ],
+          [
+            10,
+            6
+          ],
+          [
+            11,
+            6
+          ]
+        ],
+        "distances": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "length": 8,
+        "breaks": [],
+        "flying": false,
+        "holds": [
+          {
+            "at": 0,
+            "seconds": 115,
+            "point": [
+              8,
+              1
+            ],
+            "tunnel": false
+          }
+        ],
+        "nodes": [
+          [
+            8,
+            1
+          ],
+          [
+            11,
+            6
+          ]
+        ]
+      },
+      "4": {
+        "points": [
+          [
+            10,
+            1
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            10,
+            4
+          ],
+          [
+            10,
+            5
+          ],
+          [
+            10,
+            6
+          ],
+          [
+            11,
+            6
+          ]
+        ],
+        "distances": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "length": 6,
+        "breaks": [],
+        "flying": false,
+        "holds": [
+          {
+            "at": 0,
+            "seconds": 105,
+            "point": [
+              10,
+              1
+            ],
+            "tunnel": false
+          }
+        ],
+        "nodes": [
+          [
+            10,
+            1
+          ],
+          [
+            11,
+            6
+          ]
+        ]
+      },
+      "5": {
+        "points": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            7
+          ]
+        ],
+        "distances": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "length": 6,
+        "breaks": [],
+        "flying": false,
+        "holds": [
+          {
+            "at": 1,
+            "seconds": 3,
+            "point": [
+              1,
+              2
+            ],
+            "tunnel": false
+          }
+        ],
+        "nodes": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            7
+          ]
+        ]
+      },
+      "6": {
+        "points": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            7
+          ]
+        ],
+        "distances": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "length": 6,
+        "breaks": [],
+        "flying": false,
+        "holds": [],
+        "nodes": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            7
+          ]
+        ]
+      },
+      "7": {
+        "points": [
+          [
+            11,
+            1
+          ],
+          [
+            10,
+            1
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            10,
+            4
+          ],
+          [
+            10,
+            5
+          ],
+          [
+            10,
+            6
+          ],
+          [
+            11,
+            6
+          ]
+        ],
+        "distances": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "length": 7,
+        "breaks": [],
+        "flying": false,
+        "holds": [
+          {
+            "at": 1,
+            "seconds": 3,
+            "point": [
+              10,
+              1
+            ],
+            "tunnel": false
+          }
+        ],
+        "nodes": [
+          [
+            11,
+            1
+          ],
+          [
+            10,
+            1
+          ],
+          [
+            11,
+            6
+          ]
+        ]
+      },
+      "8": {
+        "points": [
+          [
+            11,
+            1
+          ],
+          [
+            10,
+            1
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            10,
+            4
+          ],
+          [
+            10,
+            5
+          ],
+          [
+            10,
+            6
+          ],
+          [
+            11,
+            6
+          ]
+        ],
+        "distances": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "length": 7,
+        "breaks": [],
+        "flying": false,
+        "holds": [],
+        "nodes": [
+          [
+            11,
+            1
+          ],
+          [
+            11,
+            6
+          ]
+        ]
+      }
+    }
+  },
+  "art": null,
+  "gates": null,
+  "fixedSquad": [],
+  "enemies": {
+    "enemy_1421_lrchld": {
+      "key": "enemy_1421_lrchld",
+      "prefabKey": "enemy_1421_lrchld",
+      "name": "Beacon",
+      "level": 0,
+      "rank": "NORMAL",
+      "applyWay": "MELEE",
+      "stats": {
+        "maxHp": 30000,
+        "atk": 1080,
+        "def": 360,
+        "res": 20,
+        "moveSpeed": 0.3,
+        "bat": 3,
+        "aspd": 100,
+        "rangeRadius": 0,
+        "rawRangeRadius": -1,
+        "blockCnt": 1,
+        "massLevel": 2,
+        "lpr": 0,
+        "hpRecoveryPerSec": 0,
+        "elementRes": 0,
+        "elementDmgRes": 0,
+        "hitRatePhys": 0,
+        "hitRateArts": 0,
+        "dmgType": "phys",
+        "dmgTypes": [],
+        "motion": "WALK",
+        "immunities": {
+          "stun": false,
+          "silence": false,
+          "sleep": false,
+          "frozen": false,
+          "levitate": false
+        },
+        "otherImmunities": [],
+        "tauntLevel": -1
+      },
+      "abilities": [],
+      "talents": {
+        "bb": {},
+        "bbStr": {},
+        "groups": {}
+      },
+      "skills": [],
+      "notCountInTotal": true,
+      "tags": []
+    },
+    "enemy_1420_lrmm": {
+      "key": "enemy_1420_lrmm",
+      "prefabKey": "enemy_1420_lrmm",
+      "name": "Active Originium Storm",
+      "level": 1,
+      "rank": "ELITE",
+      "applyWay": "MELEE",
+      "stats": {
+        "maxHp": 30000,
+        "atk": 1080,
+        "def": 360,
+        "res": 20,
+        "moveSpeed": 0.4,
+        "bat": 3,
+        "aspd": 100,
+        "rangeRadius": 0,
+        "rawRangeRadius": -1,
+        "blockCnt": 1,
+        "massLevel": 3,
+        "lpr": 0,
+        "hpRecoveryPerSec": 0,
+        "elementRes": 0,
+        "elementDmgRes": 0,
+        "hitRatePhys": 0,
+        "hitRateArts": 0,
+        "dmgType": "phys",
+        "dmgTypes": [],
+        "motion": "WALK",
+        "immunities": {
+          "stun": true,
+          "silence": true,
+          "sleep": true,
+          "frozen": true,
+          "levitate": true
+        },
+        "otherImmunities": [
+          "disarmedCombat"
+        ],
+        "tauntLevel": 0
+      },
+      "abilities": [],
+      "talents": {
+        "bb": {
+          "StormAura.sp_recover_ratio": -0.8,
+          "StormAura.damage": 100,
+          "StormAura.damage_step": 30,
+          "StormAura.max_damage": 400,
+          "StormAura.radius_step": 0.2,
+          "StormAura.max_radius": 8,
+          "StormAura.range_radius": 0.8
+        },
+        "bbStr": {},
+        "groups": {
+          "StormAura": [
+            "damage",
+            "damage_step",
+            "max_damage",
+            "max_radius",
+            "radius_step",
+            "range_radius",
+            "sp_recover_ratio"
+          ]
+        }
+      },
+      "skills": [],
+      "notCountInTotal": true,
+      "tags": []
+    },
+    "enemy_1427_lrnazg_2": {
+      "key": "enemy_1427_lrnazg_2",
+      "prefabKey": "enemy_1427_lrnazg_2",
+      "name": "Putrefied Sudaram",
+      "level": 0,
+      "rank": "ELITE",
+      "applyWay": "RANGED",
+      "stats": {
+        "maxHp": 21600,
+        "atk": 1440,
+        "def": 600,
+        "res": 50,
+        "moveSpeed": 0.7,
+        "bat": 5,
+        "aspd": 100,
+        "rangeRadius": 1.3,
+        "rawRangeRadius": 1.3,
+        "blockCnt": 1,
+        "massLevel": 4,
+        "lpr": 1,
+        "hpRecoveryPerSec": 0,
+        "elementRes": 0,
+        "elementDmgRes": 0,
+        "hitRatePhys": 0,
+        "hitRateArts": 0,
+        "dmgType": "phys",
+        "dmgTypes": [
+          "phys"
+        ],
+        "motion": "WALK",
+        "immunities": {
+          "stun": false,
+          "silence": false,
+          "sleep": false,
+          "frozen": false,
+          "levitate": false
+        },
+        "otherImmunities": [],
+        "tauntLevel": 0
+      },
+      "abilities": [
+        {
+          "text": "Attacks deal Physical damage to all surrounding units.",
+          "format": "NORMAL"
+        },
+        {
+          "text": "When inside Originium pollution or an Active Originium Storm, attacks deal Physical damage to all surrounding allied units and all your units inside Originium pollution or Active Originium Storms.",
+          "format": "NORMAL"
+        }
+      ],
+      "talents": {
+        "bb": {},
+        "bbStr": {},
+        "groups": {}
+      },
+      "skills": [],
+      "notCountInTotal": false,
+      "tags": [
+        "sarkaz"
+      ]
+    },
+    "enemy_1422_lrsldr_2": {
+      "key": "enemy_1422_lrsldr_2",
+      "prefabKey": "enemy_1422_lrsldr_2",
+      "name": "Elite Sarkaz Wither Vanguard",
+      "level": 0,
+      "rank": "NORMAL",
+      "applyWay": "MELEE",
+      "stats": {
+        "maxHp": 6600,
+        "atk": 420,
+        "def": 120,
+        "res": 40,
+        "moveSpeed": 0.8,
+        "bat": 3,
+        "aspd": 100,
+        "rangeRadius": 0,
+        "rawRangeRadius": -1,
+        "blockCnt": 1,
+        "massLevel": 1,
+        "lpr": 1,
+        "hpRecoveryPerSec": 0,
+        "elementRes": 0,
+        "elementDmgRes": 0,
+        "hitRatePhys": 0,
+        "hitRateArts": 0,
+        "dmgType": "phys",
+        "dmgTypes": [
+          "phys",
+          "arts"
+        ],
+        "motion": "WALK",
+        "immunities": {
+          "stun": false,
+          "silence": false,
+          "sleep": false,
+          "frozen": false,
+          "levitate": false
+        },
+        "otherImmunities": [],
+        "tauntLevel": 0
+      },
+      "abilities": [
+        {
+          "text": "Attacks deal Arts damage when inside Originium pollution.",
+          "format": "NORMAL"
+        }
+      ],
+      "talents": {
+        "bb": {},
+        "bbStr": {},
+        "groups": {}
+      },
+      "skills": [],
+      "notCountInTotal": false,
+      "tags": [
+        "sarkaz"
+      ]
+    },
+    "enemy_1423_lrfkkt_2": {
+      "key": "enemy_1423_lrfkkt_2",
+      "prefabKey": "enemy_1423_lrfkkt_2",
+      "name": "Sarkaz Wither Aegis",
+      "level": 0,
+      "rank": "NORMAL",
+      "applyWay": "MELEE",
+      "stats": {
+        "maxHp": 9600,
+        "atk": 840,
+        "def": 4800,
+        "res": 90,
+        "moveSpeed": 0.6,
+        "bat": 5,
+        "aspd": 100,
+        "rangeRadius": 0,
+        "rawRangeRadius": -1,
+        "blockCnt": 1,
+        "massLevel": 4,
+        "lpr": 1,
+        "hpRecoveryPerSec": 0,
+        "elementRes": 0,
+        "elementDmgRes": 0,
+        "hitRatePhys": 0,
+        "hitRateArts": 0,
+        "dmgType": "phys",
+        "dmgTypes": [
+          "phys"
+        ],
+        "motion": "WALK",
+        "immunities": {
+          "stun": false,
+          "silence": false,
+          "sleep": false,
+          "frozen": false,
+          "levitate": false
+        },
+        "otherImmunities": [],
+        "tauntLevel": 0
+      },
+      "abilities": [],
+      "talents": {
+        "bb": {},
+        "bbStr": {},
+        "groups": {}
+      },
+      "skills": [],
+      "notCountInTotal": false,
+      "tags": [
+        "sarkaz"
+      ]
+    },
+    "enemy_1425_lrcmra_2": {
+      "key": "enemy_1425_lrcmra_2",
+      "prefabKey": "enemy_1425_lrcmra_2",
+      "name": "Sacrilegious Chimera",
+      "level": 0,
+      "rank": "ELITE",
+      "applyWay": "MELEE",
+      "stats": {
+        "maxHp": 30000,
+        "atk": 1440,
+        "def": 1440,
+        "res": 50,
+        "moveSpeed": 0.6,
+        "bat": 5,
+        "aspd": 100,
+        "rangeRadius": 0,
+        "rawRangeRadius": -1,
+        "blockCnt": 1,
+        "massLevel": 4,
+        "lpr": 1,
+        "hpRecoveryPerSec": 0,
+        "elementRes": 0,
+        "elementDmgRes": 0,
+        "hitRatePhys": 0,
+        "hitRateArts": 0,
+        "dmgType": "phys",
+        "dmgTypes": [
+          "phys",
+          "arts"
+        ],
+        "motion": "WALK",
+        "immunities": {
+          "stun": false,
+          "silence": false,
+          "sleep": false,
+          "frozen": false,
+          "levitate": false
+        },
+        "otherImmunities": [],
+        "tauntLevel": 0
+      },
+      "abilities": [
+        {
+          "text": "Continuously causes an area of Originium pollution around itself when affected by Originium pollution or an Active Originium Storm, and attacks deal Arts damage instead.",
+          "format": "NORMAL"
+        }
+      ],
+      "talents": {
+        "bb": {
+          "OrigAura.sp_recover_ratio": -0.8,
+          "OrigAura.damage": 100,
+          "AtkBoost.atk": 400
+        },
+        "bbStr": {},
+        "groups": {
+          "OrigAura": [
+            "damage",
+            "sp_recover_ratio"
+          ],
+          "AtkBoost": [
+            "atk"
+          ]
+        }
+      },
+      "skills": [
+        {
+          "prefabKey": "triggerAnim",
+          "priority": 0,
+          "cooldown": 9999,
+          "initCooldown": 9999,
+          "spCost": 0,
+          "bb": {},
+          "bbStr": {}
+        }
+      ],
+      "notCountInTotal": false,
+      "tags": [
+        "sarkaz"
+      ]
+    }
+  },
+  "rules": {
+    "variant": "adverse_environment",
+    "source": {
+      "repository": "Kengxxiao/ArknightsGameData",
+      "commit": "a550f5e048bb94e7cdefc6eb97a4091f0c4c7add",
+      "path": "zh_CN/gamedata/levels/obt/hard/level_hard_14-01.json",
+      "sha256": "7abaa1a22347abec7391ac366ab72532477200535559d902f5140205f5128c44",
+      "gitBlob": "1345f98e84cd37e0337596af0076b513893fc068",
+      "stageTable": {
+        "path": "zh_CN/gamedata/excel/stage_table.json",
+        "gitBlob": "02bb142f3c4a8ee547c9dac78e6552e0d9f8d9b0",
+        "sha256": "fb5761231abe236ba1ce9a0a73ddf5bdda9e0540795d9f3c53a0de026cbd2ce5",
+        "stageId": "hard_14-01",
+        "levelId": "Obt/Hard/level_hard_14-01"
+      }
+    },
+    "battle": {
+      "max_play_time": -1
+    },
+    "enemies": {
+      "atk": 1.2,
+      "def": 1.2,
+      "maxHp": 1.2
+    },
+    "enemyAdd": {},
+    "hiddenGroups": {}
+  },
+  "contentRuleRefresh": {
+    "schemaVersion": 1,
+    "source": {
+      "repository": "arkpedia/arkpedia-data",
+      "commit": "66232ee06377d791fb130248d680764c286e5c99",
+      "files": [
+        {
+          "path": "stages/h14-1_adverse_environment.json",
+          "sha256": "39f78700308dac10fdcd830abea4cc01a69808910eb89aeb03c4061d0baad5e9"
+        },
+        {
+          "path": "stage-geometry/h14-1_adverse_environment.json",
+          "sha256": "bf868f57e938ddd5fcc249683520733162141d3498c3b5a2b0756f5db7b52427"
+        },
+        {
+          "path": "stage-devices.json",
+          "sha256": "ce327e4670a1e37ede4c0e0b269225ea549699f9b8a40158f08cb875e01ea274"
+        }
+      ],
+      "localFiles": [
+        {
+          "path": "data/stage-rules/h14-1_adverse_environment.json",
+          "sha256": "cc86ee628b236153fac6edebf8d5fb86e532398acc3b092d4d38412de4318471"
+        },
+        {
+          "path": "data/stage-rules/levels/d1bd27c7c688a0d1ca8addcf24908a1bdb51323d2d50d59222e67ae2d93a3f33.json",
+          "sha256": "d1bd27c7c688a0d1ca8addcf24908a1bdb51323d2d50d59222e67ae2d93a3f33"
+        },
+        {
+          "path": ".cache/arkpedia/original-level-blobs/1345f98e84cd37e0337596af0076b513893fc068.json",
+          "sha256": "7abaa1a22347abec7391ac366ab72532477200535559d902f5140205f5128c44"
+        },
+        {
+          "path": ".cache/arkpedia/original-level-blobs/1345f98e84cd37e0337596af0076b513893fc068.json",
+          "sha256": "7abaa1a22347abec7391ac366ab72532477200535559d902f5140205f5128c44"
+        },
+        {
+          "path": "data/arkpedia-device-source.json",
+          "sha256": "64515531475bbde6c454f96b0a2c797edffc6f986c27d504539602d979b6fb7a"
+        },
+        {
+          "path": "data/arkpedia-device-native-source.json",
+          "sha256": "7340512aaf1e3ddeff9a9c6fb77a6b92e64513e9abc1951e89b780ccb10bd09c"
+        }
+      ]
+    },
+    "validation": {
+      "smoke": {
+        "seconds": 10,
+        "spawned": 6,
+        "errors": 0
+      }
+    },
+    "changed": [
+      "tokens"
+    ]
+  }
+}

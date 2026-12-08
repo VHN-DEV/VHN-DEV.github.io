@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "scope": "Enemies of available stages that the board draws as a named marker because no body is registered. Every other enemy must have a model in arkpedia-mvp.json. Remove an entry when its model is registered.",
+  "reasons": {
+    "no-client-body": "The game client holds no Spine body for it: it is an effect, a device or a pointer to another object.",
+    "straight-alpha": "Its body uses a straight-alpha shader; the registry accepts premultiplied bodies only (docs/ENEMY-DRIFTER-REVIEW.md).",
+    "idle-is-hidden": "The game binds its idle to a clip that draws nothing, so a body would be invisible while it stands."
+  },
+  "enemies": {
+    "enemy_10082_mpweak": "no-client-body",
+    "enemy_10211_murad": "idle-is-hidden",
+    "enemy_1177_dufrbl": "no-client-body",
+    "enemy_1177_dufrbl_2": "no-client-body",
+    "enemy_1245_ltseal": "no-client-body",
+    "enemy_1294_duchns": "no-client-body",
+    "enemy_1294_duchns_2": "no-client-body",
+    "enemy_1370_bmbcar2": "no-client-body",
+    "enemy_1420_lrmm": "no-client-body",
+    "enemy_1432_lrccon": "no-client-body",
+    "enemy_1435_dsflys": "straight-alpha",
+    "enemy_1553_lrdead_2": "no-client-body",
+    "enemy_2088_skzdwz": "no-client-body"
+  }
+}

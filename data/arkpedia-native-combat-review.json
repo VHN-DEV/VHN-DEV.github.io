@@ -1,0 +1,2825 @@
+{
+  "schemaVersion": 1,
+  "researchDate": "2026-12-06",
+  "scope": "Static compiled fallback mechanics and explicitly bounded original-instruction replay",
+  "sources": {
+    "metadata": {
+      "path": "D:/YostarGames/Arknights_EN/Arknights_Data/il2cpp_data/Metadata/global-metadata.dat",
+      "sha256": "e3d37e4949b83c519c6dc7e2372da7675d17bd5979cebbbb8358b2581b819b11"
+    },
+    "binary": {
+      "path": "D:/YostarGames/Arknights_EN/GameAssembly.dll",
+      "sha256": "496be6f7bfe29f4b42c2a62269199e6fed697183086be773885fbe26474d8a26"
+    }
+  },
+  "binary": {
+    "format": "pe",
+    "architecture": "amd64",
+    "imageBase": "0x180000000",
+    "typesField": "0x186f771f0",
+    "typesCount": 116258
+  },
+  "linkageCounts": {
+    "methods": 40144,
+    "states": {
+      "code": 39005,
+      "no-body": 1139
+    },
+    "fields": 56596
+  },
+  "provenance": {
+    "linkage": "REA shipped decoder/linker invoked as a library; not MCP Evidence",
+    "disassembly": "LLVM static disassembly, separate from REA Evidence",
+    "ghidra": "Independent focused Ghidra headless pass; not REA MCP Evidence",
+    "metadataReport": "REA MCP full report refused at 64 MiB; direct decoder/linker used separately"
+  },
+  "installation": {
+    "reaVersion": "7.0.0",
+    "ghidraVersion": "12.2",
+    "ghidraArchive": {
+      "url": "https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/Ghidra_12.2_PUBLIC_20261016.zip",
+      "sha256": "2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67"
+    },
+    "jdkArchive": {
+      "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_windows_hotspot_25.0.5.1_2.zip",
+      "sha256": "849d380ab0a64d9098e7d3a2de28beb73841c3b255c8284f019ccd8748c5eb5b"
+    },
+    "providerDoctorHealthy": true,
+    "providerChecks": [
+      {
+        "name": "node",
+        "ok": true
+      },
+      {
+        "name": "ghidra",
+        "ok": true
+      },
+      {
+        "name": "ghidra-platform",
+        "ok": true
+      },
+      {
+        "name": "ghidra-architecture",
+        "ok": true
+      },
+      {
+        "name": "ghidra-installation",
+        "ok": true
+      },
+      {
+        "name": "ghidra-version",
+        "ok": true
+      },
+      {
+        "name": "ghidra-headless",
+        "ok": true
+      },
+      {
+        "name": "ghidra-native_decompiler",
+        "ok": true
+      },
+      {
+        "name": "ghidra-java",
+        "ok": true
+      },
+      {
+        "name": "ghidra-native_authority",
+        "ok": true
+      },
+      {
+        "name": "ghidra-temp_directory",
+        "ok": true
+      },
+      {
+        "name": "registration_environment:codex",
+        "ok": true
+      }
+    ],
+    "codexConfiguration": {
+      "heap": "8G",
+      "reaStartupTimeoutMs": 1800000,
+      "codexToolTimeoutSec": 2100,
+      "validation": "Python tomllib and codex mcp get rea --json accepted repaired configuration"
+    },
+    "wholeLibraryRetry": {
+      "state": "failed",
+      "code": "provider_timeout",
+      "message": "Ghidra did not finish importing and analyzing the target within its configured 1800000 ms startup deadline (REA_GHIDRA_STARTUP_TIMEOUT_MS). Ghidra's output for this operation is incomplete. No OutOfMemoryError was confirmed; a memory cause cannot be ruled out.",
+      "cleanupReceipt": {
+        "result": null
+      },
+      "cleanupPendingAfterTimeout": false,
+      "exportedEvidenceRecords": 0
+    }
+  },
+  "functions": [
+    {
+      "id": "fp-multiply",
+      "method": {
+        "index": 196228,
+        "type": "Torappu.FP",
+        "name": "op_Multiply",
+        "token": "0x60002ae",
+        "state": "code",
+        "address": "0x185a3b800",
+        "rva": "0x5a3b800",
+        "returnType": "Torappu.FP",
+        "parameters": [
+          {
+            "name": "x",
+            "type": "Torappu.FP"
+          },
+          {
+            "name": "y",
+            "type": "Torappu.FP"
+          }
+        ]
+      },
+      "start": "0x185a3b800",
+      "bounds": "Next linked method address; may include padding/unlinked leaf code",
+      "ranges": [
+        {
+          "start": "0x185a3b800",
+          "end": "0x185a3b830",
+          "fileOffset": 94609920,
+          "codeSha256": "573f2bfeb6b013e9b63329330feeb506e3c24c90c7ec2ceebfcda3980df8dea4"
+        }
+      ],
+      "disassemblySha256": "f22e0f16cb250d5afbf8e631628008c5209339dbf85c27ea25f985e678d35060"
+    },
+    {
+      "id": "fp-round",
+      "method": {
+        "index": 196220,
+        "type": "Torappu.FP",
+        "name": "Round",
+        "token": "0x60002a6",
+        "state": "code",
+        "address": "0x185a3c840",
+        "rva": "0x5a3c840",
+        "returnType": "Torappu.FP",
+        "parameters": [
+          {
+            "name": "value",
+            "type": "Torappu.FP"
+          }
+        ]
+      },
+      "start": "0x185a3c840",
+      "bounds": "PE RUNTIME_FUNCTION and all chained unwind fragments sharing its primary",
+      "ranges": [
+        {
+          "start": "0x185a3c840",
+          "end": "0x185a3c8e9",
+          "fileOffset": 94614080,
+          "codeSha256": "63b7d43c1a30a465c3bf12920626d35bf2c2d768cff5880b17daf1c23dafe7f3"
+        }
+      ],
+      "disassemblySha256": "f16766e610dcadfb7905d519242a7d568fc175ecc68307c339e2429ccef162c0"
+    },
+    {
+      "id": "fp-divide",
+      "method": {
+        "index": 196232,
+        "type": "Torappu.FP",
+        "name": "op_Division",
+        "token": "0x60002b2",
+        "state": "code",
+        "address": "0x185a3d680",
+        "rva": "0x5a3d680",
+        "returnType": "Torappu.FP",
+        "parameters": [
+          {
+            "name": "x",
+            "type": "Torappu.FP"
+          },
+          {
+            "name": "y",
+            "type": "Torappu.FP"
+          }
+        ]
+      },
+      "start": "0x185a3d680",
+      "bounds": "PE RUNTIME_FUNCTION and all chained unwind fragments sharing its primary",
+      "ranges": [
+        {
+          "start": "0x185a3d680",
+          "end": "0x185a3d6b2",
+          "fileOffset": 94617728,
+          "codeSha256": "8ecd5e3ad962b928aed79719de8c7c58a593a2a45cf93cf81192e59349e78f5a"
+        },
+        {
+          "start": "0x185a3d6b2",
+          "end": "0x185a3d7df",
+          "fileOffset": 94617778,
+          "codeSha256": "93570abbb41211f1a31731d25d72521ab043d62cad013bb7f39c486f830b2b45"
+        },
+        {
+          "start": "0x185a3d7df",
+          "end": "0x185a3d830",
+          "fileOffset": 94618079,
+          "codeSha256": "21a91a3cf38396a7f4e250b06476461cb4f2ba2dfabbf681f7043223003a8d0a"
+        },
+        {
+          "start": "0x185a3d830",
+          "end": "0x185a3d856",
+          "fileOffset": 94618160,
+          "codeSha256": "7242297102814502b4b36bb55d20e63292b0763d5a739e556b8346f9dc45f1e3"
+        }
+      ],
+      "disassemblySha256": "bcb0d363d73c75f6448db28e1f8a250b49e0fded365d11d0fff20036ef069518"
+    },
+    {
+      "id": "fp-init",
+      "method": {
+        "index": 196284,
+        "type": "Torappu.FP",
+        "name": ".cctor",
+        "token": "0x60002e6",
+        "state": "code",
+        "address": "0x185a3cf60",
+        "rva": "0x5a3cf60",
+        "returnType": "void",
+        "parameters": []
+      },
+      "start": "0x185a3cf60",
+      "bounds": "PE RUNTIME_FUNCTION and all chained unwind fragments sharing its primary",
+      "ranges": [
+        {
+          "start": "0x185a3cf60",
+          "end": "0x185a3d661",
+          "fileOffset": 94615904,
+          "codeSha256": "28cb5317d7969d7d61384007ca58ae6bb27738284e48b2aba20fc8cabf538af6"
+        }
+      ],
+      "disassemblySha256": "484b56fe196e1e23891fc823eec86aa435cdc4ad67194eb1efb7c2953d347576"
+    },
+    {
+      "id": "attribute-formula",
+      "method": {
+        "index": 55771,
+        "type": "Torappu.Battle.Attributes",
+        "name": "_CalculateAttributeValue",
+        "token": "0x600d9dc",
+        "state": "code",
+        "address": "0x183959030",
+        "rva": "0x3959030",
+        "returnType": "Torappu.FP",
+        "parameters": [
+          {
+            "name": "attributeType",
+            "type": "Torappu.AttributeType"
+          }
+        ]
+      },
+      "start": "0x183959030",
+      "bounds": "PE RUNTIME_FUNCTION and all chained unwind fragments sharing its primary",
+      "ranges": [
+        {
+          "start": "0x183959030",
+          "end": "0x18395969f",
+          "fileOffset": 60127792,
+          "codeSha256": "fdd4c5b5236e5ecb4da935c0c4467d157e6be19d607a2477958ed7c48c70d4b9"
+        }
+      ],
+      "disassemblySha256": "980ca2185a638205c6c46cd0eeb503bd3bc9fb5e4d2f7352c8dc6c85319e07cd"
+    },
+    {
+      "id": "attribute-round",
+      "method": {
+        "index": 55758,
+        "type": "Torappu.Battle.Attributes",
+        "name": "GetValueRoundToInt",
+        "token": "0x600d9cf",
+        "state": "code",
+        "address": "0x183957d40",
+        "rva": "0x3957d40",
+        "returnType": "int",
+        "parameters": [
+          {
+            "name": "attributeType",
+            "type": "Torappu.AttributeType"
+          }
+        ]
+      },
+      "start": "0x183957d40",
+      "bounds": "PE RUNTIME_FUNCTION and all chained unwind fragments sharing its primary",
+      "ranges": [
+        {
+          "start": "0x183957d40",
+          "end": "0x183957da4",
+          "fileOffset": 60122944,
+          "codeSha256": "330e59123d8798b69258343c2fbb6da72194da37af112cbbca1fd4808fb221f4"
+        }
+      ],
+      "disassemblySha256": "a09879b519c6b0a9a7007ae5d9dc54eeff6e94f8ee0ca1cb3dcafbac24d2ac20"
+    },
+    {
+      "id": "damage-internal",
+      "method": {
+        "index": 56377,
+        "type": "Torappu.Battle.BattleFormula",
+        "name": "CalculateDamageInternal",
+        "token": "0x600dc3a",
+        "state": "code",
+        "address": "0x1839a2f30",
+        "rva": "0x39a2f30",
+        "returnType": "Torappu.FP",
+        "parameters": [
+          {
+            "name": "atkInfo",
+            "type": "Torappu.Battle.BattleFormula+AttackInfo"
+          },
+          {
+            "name": "penetrateRatio",
+            "type": "Torappu.FP"
+          },
+          {
+            "name": "penetrateFixed",
+            "type": "Torappu.FP"
+          },
+          {
+            "name": "target",
+            "type": "Torappu.Battle.Entity"
+          }
+        ]
+      },
+      "start": "0x1839a2f30",
+      "bounds": "PE RUNTIME_FUNCTION and all chained unwind fragments sharing its primary",
+      "ranges": [
+        {
+          "start": "0x1839a2f30",
+          "end": "0x1839a2fad",
+          "fileOffset": 60430640,
+          "codeSha256": "0d941ad527defcd58d8a7cdf2f722ef690c52ba825b1fe66cf8e10b33b9e203e"
+        },
+        {
+          "start": "0x1839a2fad",
+          "end": "0x1839a326a",
+          "fileOffset": 60430765,
+          "codeSha256": "790d9b98abb2d3d2529954db90329f4ef108ee985bb4802cf8e9c52215975016"
+        },
+        {
+          "start": "0x1839a326a",
+          "end": "0x1839a3349",
+          "fileOffset": 60431466,
+          "codeSha256": "751d7a7a7a3e40a365f34bf6e20e838f0ddd3a8a15b78074ba800f70a0fc4a0d"
+        },
+        {
+          "start": "0x1839a3349",
+          "end": "0x1839a338e",
+          "fileOffset": 60431689,
+          "codeSha256": "6906be778c88ade09a354c09048c4fea4218ef89f82e173d552e3a57595ad59d"
+        },
+        {
+          "start": "0x1839a338e",
+          "end": "0x1839a33d5",
+          "fileOffset": 60431758,
+          "codeSha256": "2160eb9fc50f7f8b87cb21fb36855681376607e53b1a0163d1ed790228f6516c"
+        }
+      ],
+      "disassemblySha256": "b11e5403c6c1a83e0f8cc76715e4385de3f7ebf72e577585e48fe75e6a53454e"
+    },
+    {
+      "id": "attack-interval",
+      "method": {
+        "index": 56384,
+        "type": "Torappu.Battle.BattleFormula",
+        "name": "CalculateAttackInterval",
+        "token": "0x600dc41",
+        "state": "code",
+        "address": "0x1839a2de0",
+        "rva": "0x39a2de0",
+        "returnType": "Torappu.FP",
+        "parameters": [
+          {
+            "name": "baseAttackTime",
+            "type": "Torappu.FP"
+          },
+          {
+            "name": "attackSpeed",
+            "type": "Torappu.FP"
+          }
+        ]
+      },
+      "start": "0x1839a2de0",
+      "bounds": "PE RUNTIME_FUNCTION and all chained unwind fragments sharing its primary",
+      "ranges": [
+        {
+          "start": "0x1839a2de0",
+          "end": "0x1839a2e5c",
+          "fileOffset": 60430304,
+          "codeSha256": "9c170d3e6e27b145141bcf6806d767434f5c7feb97d8f179c40b9fddd0a3350e"
+        },
+        {
+          "start": "0x1839a2e5c",
+          "end": "0x1839a2f07",
+          "fileOffset": 60430428,
+          "codeSha256": "c1e800cc2621a7061d59ffbad2c98a6d0d34abd514f4357982e1a731b2a41a04"
+        },
+        {
+          "start": "0x1839a2f07",
+          "end": "0x1839a2f24",
+          "fileOffset": 60430599,
+          "codeSha256": "8602fe58541a8dfe2252dc60eb2355394d20a483e8b49c27ea0d24a41f393c84"
+        }
+      ],
+      "disassemblySha256": "da6ea8c9672e1add440fc76acc1c6d879c7aec6723beb8f83ca585c64e309444"
+    },
+    {
+      "id": "formula-constants",
+      "method": {
+        "index": 56392,
+        "type": "Torappu.Battle.BattleFormula",
+        "name": ".cctor",
+        "token": "0x600dc49",
+        "state": "code",
+        "address": "0x1839a4bd0",
+        "rva": "0x39a4bd0",
+        "returnType": "void",
+        "parameters": []
+      },
+      "start": "0x1839a4bd0",
+      "bounds": "PE RUNTIME_FUNCTION and all chained unwind fragments sharing its primary",
+      "ranges": [
+        {
+          "start": "0x1839a4bd0",
+          "end": "0x1839a4c91",
+          "fileOffset": 60437968,
+          "codeSha256": "dd1eb104bc43f5ac4b7650d848bb90a1c34c1acc17907cbced0e6b436b7572d2"
+        }
+      ],
+      "disassemblySha256": "fb06448c704a64026b4343788d30a4cfd0e24a9093ff8c0dd12cdde7401d17cc"
+    },
+    {
+      "id": "skill-sp-recovery",
+      "method": {
+        "index": 63512,
+        "type": "Torappu.Battle.BasicSkill",
+        "name": "UpdateSpRecovery",
+        "token": "0x600f819",
+        "state": "code",
+        "address": "0x1806f2100",
+        "rva": "0x6f2100",
+        "returnType": "void",
+        "parameters": []
+      },
+      "start": "0x1806f2100",
+      "bounds": "PE RUNTIME_FUNCTION and all chained unwind fragments sharing its primary",
+      "ranges": [
+        {
+          "start": "0x1806f2100",
+          "end": "0x1806f21c9",
+          "fileOffset": 7277312,
+          "codeSha256": "b5a9474fc7dc58a3a6fa41a0d59ed51b633a78023a1f384d029a3e1d23c9453e"
+        }
+      ],
+      "disassemblySha256": "77d29d8294bfac7f46c9d684c1da0217de351a17b5a8bb933fc8222db7e4bc20"
+    },
+    {
+      "id": "skill-sp-spend",
+      "method": {
+        "index": 63511,
+        "type": "Torappu.Battle.BasicSkill",
+        "name": "ReduceSp",
+        "token": "0x600f818",
+        "state": "code",
+        "address": "0x1806f1a00",
+        "rva": "0x6f1a00",
+        "returnType": "bool",
+        "parameters": [
+          {
+            "name": "delta",
+            "type": "int"
+          }
+        ]
+      },
+      "start": "0x1806f1a00",
+      "bounds": "PE RUNTIME_FUNCTION and all chained unwind fragments sharing its primary",
+      "ranges": [
+        {
+          "start": "0x1806f1a00",
+          "end": "0x1806f1a93",
+          "fileOffset": 7275520,
+          "codeSha256": "8f8283629de9b0cda0344812710633fabf0473c542bbbadc1accf2c598e4985f"
+        },
+        {
+          "start": "0x1806f1a93",
+          "end": "0x1806f1b6e",
+          "fileOffset": 7275667,
+          "codeSha256": "6058e289cda0605365db1d3aec47083266ca0af93748e55b414e7cc976348b7d"
+        },
+        {
+          "start": "0x1806f1b6e",
+          "end": "0x1806f1bc7",
+          "fileOffset": 7275886,
+          "codeSha256": "f50257320163b5710a650e969180f841a378ee9b33367fc6e9f5b0e28cf47e17"
+        }
+      ],
+      "disassemblySha256": "2e424e84b324da8f8a3b7952c75495630971f0acf33b97f33780c30e9f52cc6e"
+    },
+    {
+      "id": "skill-tick",
+      "method": {
+        "index": 63509,
+        "type": "Torappu.Battle.BasicSkill",
+        "name": "OnTick",
+        "token": "0x600f816",
+        "state": "code",
+        "address": "0x1806f0e20",
+        "rva": "0x6f0e20",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "deltaTime",
+            "type": "Torappu.FP"
+          }
+        ]
+      },
+      "start": "0x1806f0e20",
+      "bounds": "PE RUNTIME_FUNCTION and all chained unwind fragments sharing its primary",
+      "ranges": [
+        {
+          "start": "0x1806f0e20",
+          "end": "0x1806f0f9f",
+          "fileOffset": 7272480,
+          "codeSha256": "5814ebb07c02da2695a916ee6a39d1926c907a734ce9be080b8eaa0315a719b0"
+        },
+        {
+          "start": "0x1806f0f9f",
+          "end": "0x1806f101a",
+          "fileOffset": 7272863,
+          "codeSha256": "e45e06c68a1317974d3fc224d40097fd9eabe0d6eeade078a100e4c66a5a0bd4"
+        },
+        {
+          "start": "0x1806f101a",
+          "end": "0x1806f10a0",
+          "fileOffset": 7272986,
+          "codeSha256": "40d87dfbb74c969f1bfd9f0805975bb9b8191f895a85423aae95182d2e093c59"
+        }
+      ],
+      "disassemblySha256": "65b02c987a9a27dedb01c180b25059ed3e5c2607f8c9d07fb6d36d9c6abae4aa"
+    },
+    {
+      "id": "battle-tick",
+      "method": {
+        "index": 56282,
+        "type": "Torappu.Battle.BattleController",
+        "name": "OnTick",
+        "token": "0x600dbdb",
+        "state": "code",
+        "address": "0x18397e260",
+        "rva": "0x397e260",
+        "returnType": "void",
+        "parameters": []
+      },
+      "start": "0x18397e260",
+      "bounds": "PE RUNTIME_FUNCTION and all chained unwind fragments sharing its primary",
+      "ranges": [
+        {
+          "start": "0x18397e260",
+          "end": "0x18397ee47",
+          "fileOffset": 60279904,
+          "codeSha256": "e3704461382a53eca599c5cae23f1ab492abbca63bd3a707e0c3ac50472237fe"
+        }
+      ],
+      "disassemblySha256": "ae4398eff5b63b6ee9cb88b1c679cf9f4fe349ffd130d1524289fd5c250d4bb1"
+    },
+    {
+      "id": "sp-controller-tick",
+      "method": {
+        "index": 58167,
+        "type": "Torappu.Battle.Entity+SpController",
+        "name": "OnTick",
+        "token": "0x600e338",
+        "state": "code",
+        "address": "0x183a30d80",
+        "rva": "0x3a30d80",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "deltaTime",
+            "type": "Torappu.FP"
+          }
+        ]
+      },
+      "start": "0x183a30d80",
+      "bounds": "PE RUNTIME_FUNCTION and all chained unwind fragments sharing its primary",
+      "ranges": [
+        {
+          "start": "0x183a30d80",
+          "end": "0x183a30eab",
+          "fileOffset": 61011840,
+          "codeSha256": "2ead1b3f7d95553b348dbf7b57ab4646e9475d0460413ea69150591460c43f6c"
+        }
+      ],
+      "disassemblySha256": "004a5ebc97813e874145f8a3b45f361c50ff626daa8b2609e1b638c94c075205"
+    },
+    {
+      "id": "sp-controller-recover",
+      "method": {
+        "index": 58168,
+        "type": "Torappu.Battle.Entity+SpController",
+        "name": "_RecoverMp",
+        "token": "0x600e339",
+        "state": "code",
+        "address": "0x183a313e0",
+        "rva": "0x3a313e0",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "value",
+            "type": "Torappu.FP"
+          },
+          {
+            "name": "force",
+            "type": "bool"
+          }
+        ]
+      },
+      "start": "0x183a313e0",
+      "bounds": "PE RUNTIME_FUNCTION and all chained unwind fragments sharing its primary",
+      "ranges": [
+        {
+          "start": "0x183a313e0",
+          "end": "0x183a314dc",
+          "fileOffset": 61013472,
+          "codeSha256": "a7538b55c2a6dc03fcf8fcce20b036eb45b639aac8469f8be432e829e33f5fc9"
+        }
+      ],
+      "disassemblySha256": "add19cccb33ceeaf8b2e8d6a12279e8e2b966cfc921dc42d605f6509f94ee905"
+    },
+    {
+      "id": "sp-on-attack",
+      "method": {
+        "index": 58165,
+        "type": "Torappu.Battle.Entity+SpController",
+        "name": "OnOutputAttackOrHeal",
+        "token": "0x600e336",
+        "state": "code",
+        "address": "0x183a30b50",
+        "rva": "0x3a30b50",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "ability",
+            "type": "Torappu.Battle.Ability"
+          }
+        ]
+      },
+      "start": "0x183a30b50",
+      "bounds": "PE RUNTIME_FUNCTION and all chained unwind fragments sharing its primary",
+      "ranges": [
+        {
+          "start": "0x183a30b50",
+          "end": "0x183a30bd9",
+          "fileOffset": 61011280,
+          "codeSha256": "b103314101d5e106e59ba3390721e8c53933a9e956acdd649771e7f6eb234e15"
+        },
+        {
+          "start": "0x183a30bd9",
+          "end": "0x183a30c1c",
+          "fileOffset": 61011417,
+          "codeSha256": "58d6e500fc307f3d8f0ae5aebda3d030b99683af9fdf9f0c1ef408739e02cd70"
+        },
+        {
+          "start": "0x183a30c1c",
+          "end": "0x183a30c41",
+          "fileOffset": 61011484,
+          "codeSha256": "4fa87fdaf8439df288d34b9605621585e03e93cc5e0dd135e87384fe8a478275"
+        }
+      ],
+      "disassemblySha256": "d58c6a2524c80511275e64231f9b999486136b8db3dd4999aaca64e02bf95328"
+    },
+    {
+      "id": "sp-on-hit",
+      "method": {
+        "index": 58164,
+        "type": "Torappu.Battle.Entity+SpController",
+        "name": "OnTakeDamage",
+        "token": "0x600e335",
+        "state": "code",
+        "address": "0x183a30c50",
+        "rva": "0x3a30c50",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "modifier",
+            "type": "Torappu.Battle.Modifier&"
+          }
+        ]
+      },
+      "start": "0x183a30c50",
+      "bounds": "PE RUNTIME_FUNCTION and all chained unwind fragments sharing its primary",
+      "ranges": [
+        {
+          "start": "0x183a30c50",
+          "end": "0x183a30d15",
+          "fileOffset": 61011536,
+          "codeSha256": "dcb55aea73b5d64faec52f17eb6a471ec19a860903e712819f642469843fb268"
+        },
+        {
+          "start": "0x183a30d15",
+          "end": "0x183a30d58",
+          "fileOffset": 61011733,
+          "codeSha256": "4a71f7476cb3a651bdb16d17d272513980c8e5d871a43441a4ba43135a6533b5"
+        },
+        {
+          "start": "0x183a30d58",
+          "end": "0x183a30d7d",
+          "fileOffset": 61011800,
+          "codeSha256": "13cb12ea79ffedc0a4352c08c95f4e9816ead2d55256df482e3c18405a40db08"
+        }
+      ],
+      "disassemblySha256": "74babf9745fbd8062489f3059b98e5aaf566e02ea8f12f81a9a95e987e34f18f"
+    },
+    {
+      "id": "final-attack",
+      "method": {
+        "index": 56396,
+        "type": "Torappu.Battle.BattleFormula+AttackInfo",
+        "name": "GetFinalAtk",
+        "token": "0x600dc4d",
+        "state": "code",
+        "address": "0x183996ab0",
+        "rva": "0x3996ab0",
+        "returnType": "Torappu.FP",
+        "parameters": []
+      },
+      "start": "0x183996ab0",
+      "bounds": "PE RUNTIME_FUNCTION and all chained unwind fragments sharing its primary",
+      "ranges": [
+        {
+          "start": "0x183996ab0",
+          "end": "0x183996bdd",
+          "fileOffset": 60380336,
+          "codeSha256": "73ebc71362cfe314847e7730c54ffb5d1163c3d19b853d88f1f1eb1dc0ac252b"
+        }
+      ],
+      "disassemblySha256": "2f534e5747a243a132beba95921d1426c329e074179f943a5f87c3aa6db9782d"
+    },
+    {
+      "id": "battle-clock-init",
+      "method": {
+        "index": 56291,
+        "type": "Torappu.Battle.BattleController",
+        "name": ".cctor",
+        "token": "0x600dbe4",
+        "state": "code",
+        "address": "0x18398f570",
+        "rva": "0x398f570",
+        "returnType": "void",
+        "parameters": []
+      },
+      "start": "0x18398f570",
+      "bounds": "PE RUNTIME_FUNCTION and all chained unwind fragments sharing its primary",
+      "ranges": [
+        {
+          "start": "0x18398f570",
+          "end": "0x18398f815",
+          "fileOffset": 60350320,
+          "codeSha256": "61703b6ab5214d135d035cef36df18646721ac619d447ef693901a536a10492d"
+        }
+      ],
+      "disassemblySha256": "18a4480da9195f6a637cc00cd4e524b6768fa15b0e9e1f69aa256db44af7b5c9"
+    },
+    {
+      "id": "battle-delta-fp",
+      "method": {
+        "index": 56065,
+        "type": "Torappu.Battle.BattleController",
+        "name": "get_deltaPlayTimeFP",
+        "token": "0x600db02",
+        "state": "code",
+        "address": "0x1839912e0",
+        "rva": "0x39912e0",
+        "returnType": "Torappu.FP",
+        "parameters": []
+      },
+      "start": "0x1839912e0",
+      "bounds": "PE RUNTIME_FUNCTION and all chained unwind fragments sharing its primary",
+      "ranges": [
+        {
+          "start": "0x1839912e0",
+          "end": "0x183991362",
+          "fileOffset": 60357856,
+          "codeSha256": "fec74b063a12b2497fce5fedfc22ee09b4442838e12f60d5e6b044db51b61ca7"
+        }
+      ],
+      "disassemblySha256": "893981a166e5afa5f46f4641b53eb8d3c3ace9ffbab6d382f1a6a9bc9d61e4f4"
+    },
+    {
+      "id": "battle-fixed-update",
+      "method": {
+        "index": 56281,
+        "type": "Torappu.Battle.BattleController",
+        "name": "FixedUpdate",
+        "token": "0x600dbda",
+        "state": "code",
+        "address": "0x183977000",
+        "rva": "0x3977000",
+        "returnType": "void",
+        "parameters": []
+      },
+      "start": "0x183977000",
+      "bounds": "PE RUNTIME_FUNCTION and all chained unwind fragments sharing its primary",
+      "ranges": [
+        {
+          "start": "0x183977000",
+          "end": "0x1839770a4",
+          "fileOffset": 60250624,
+          "codeSha256": "f83b9d69b6c216bbf8cc3a0e9d015034062f0dcb043b943636b37a3352840a68"
+        },
+        {
+          "start": "0x1839770a4",
+          "end": "0x18397714f",
+          "fileOffset": 60250788,
+          "codeSha256": "bd65df5c884f8eb61854816dfbbef12626ce91f39e38b949548f960d7adbf3b4"
+        },
+        {
+          "start": "0x18397714f",
+          "end": "0x183977166",
+          "fileOffset": 60250959,
+          "codeSha256": "61b0ea58c201b06f9a49dcd44c829348bcda496191a75963e8459951229329f7"
+        },
+        {
+          "start": "0x183977166",
+          "end": "0x18397716c",
+          "fileOffset": 60250982,
+          "codeSha256": "b3bf8059b1593089f250093a8988a0189c789bdd1a7b36bba9f274aadcc57a9b"
+        }
+      ],
+      "disassemblySha256": "1cef21a1fd6d28d57b69a34dc6392c0bb2d6a73595ebf4ba0f3b5a569696dcf0"
+    },
+    {
+      "id": "precise-timer-update",
+      "method": {
+        "index": 24202,
+        "type": "Torappu.PrecisePeriodicTimer",
+        "name": "UpdateMultiple",
+        "token": "0x6005e8b",
+        "state": "code",
+        "address": "0x181c5e920",
+        "rva": "0x1c5e920",
+        "returnType": "int",
+        "parameters": [
+          {
+            "name": "deltaTime",
+            "type": "Torappu.FP"
+          }
+        ]
+      },
+      "start": "0x181c5e920",
+      "bounds": "PE RUNTIME_FUNCTION and all chained unwind fragments sharing its primary",
+      "ranges": [
+        {
+          "start": "0x181c5e920",
+          "end": "0x181c5ea32",
+          "fileOffset": 29741856,
+          "codeSha256": "637ae26136cce773bbba6ba34e6507e1d8ba4d7f302ca7de61b8bf35534951ea"
+        }
+      ],
+      "disassemblySha256": "842ea025ecb747c963c153c3814a05de360729c462ab249311ebd8173fe5c68f"
+    },
+    {
+      "id": "precise-timer-consume",
+      "method": {
+        "index": 24203,
+        "type": "Torappu.PrecisePeriodicTimer",
+        "name": "NextMultiple",
+        "token": "0x6005e8c",
+        "state": "code",
+        "address": "0x181c5e7a0",
+        "rva": "0x1c5e7a0",
+        "returnType": "bool",
+        "parameters": [
+          {
+            "name": "count",
+            "type": "int"
+          }
+        ]
+      },
+      "start": "0x181c5e7a0",
+      "bounds": "PE RUNTIME_FUNCTION and all chained unwind fragments sharing its primary",
+      "ranges": [
+        {
+          "start": "0x181c5e7a0",
+          "end": "0x181c5e868",
+          "fileOffset": 29741472,
+          "codeSha256": "42d1d0d913d1ea34cd377a0f8c8f7ebe237afd77cad2d3e46ac2549d8b36cbca"
+        }
+      ],
+      "disassemblySha256": "10a5172b34b2116cc5be81b16fbbb6f5ab6bad9ffe97015ca21af276ab4d0aa8"
+    },
+    {
+      "id": "mathutil-gt-fp",
+      "method": {
+        "index": 196091,
+        "type": "Torappu.MathUtil",
+        "name": "GT",
+        "token": "0x6000225",
+        "state": "code",
+        "address": "0x185a412a0",
+        "rva": "0x5a412a0",
+        "returnType": "bool",
+        "parameters": [
+          {
+            "name": "a",
+            "type": "Torappu.FP"
+          },
+          {
+            "name": "b",
+            "type": "Torappu.FP"
+          }
+        ]
+      },
+      "start": "0x185a412a0",
+      "bounds": "PE RUNTIME_FUNCTION and all chained unwind fragments sharing its primary",
+      "ranges": [
+        {
+          "start": "0x185a412a0",
+          "end": "0x185a41335",
+          "fileOffset": 94633120,
+          "codeSha256": "35373f1693b1c01bf8918b799e5f267072ba955a5dd9a6b31a72cbea49fe6501"
+        }
+      ],
+      "disassemblySha256": "a09afa44ef63d94dc0e2e6168dd30ae2e62c8eef49051019ac1d0165afeac657"
+    },
+    {
+      "id": "mathutil-init",
+      "method": {
+        "index": 196192,
+        "type": "Torappu.MathUtil",
+        "name": ".cctor",
+        "token": "0x600028a",
+        "state": "code",
+        "address": "0x185a432e0",
+        "rva": "0x5a432e0",
+        "returnType": "void",
+        "parameters": []
+      },
+      "start": "0x185a432e0",
+      "bounds": "PE RUNTIME_FUNCTION and all chained unwind fragments sharing its primary",
+      "ranges": [
+        {
+          "start": "0x185a432e0",
+          "end": "0x185a43370",
+          "fileOffset": 94641376,
+          "codeSha256": "79b2cc8203de7a31f2a1b6f984e6b3ee052afc03ded31717ed85910f53cbd00f"
+        }
+      ],
+      "disassemblySha256": "e8b3130845c744ae54cf21e787ee24f8d2e6acde333d5440eb82c38fdfd658b2"
+    },
+    {
+      "id": "precise-timer-ready",
+      "method": {
+        "index": 24197,
+        "type": "Torappu.PrecisePeriodicTimer",
+        "name": "get_isReady",
+        "token": "0x6005e86",
+        "state": "code",
+        "address": "0x181c5eb90",
+        "rva": "0x1c5eb90",
+        "returnType": "bool",
+        "parameters": []
+      },
+      "start": "0x181c5eb90",
+      "bounds": "PE RUNTIME_FUNCTION and all chained unwind fragments sharing its primary",
+      "ranges": [
+        {
+          "start": "0x181c5eb90",
+          "end": "0x181c5ec17",
+          "fileOffset": 29742480,
+          "codeSha256": "51736cabfcf9868b9e3dc7222f6b910fcc99baa0801c48bb7a6ae5daebeaa28d"
+        }
+      ],
+      "disassemblySha256": "728f57e44624bc25f0cf2f76a3e3b6db7748ec78bee73249fe50c08e55cf7b11"
+    },
+    {
+      "id": "sp-controller-rate",
+      "method": {
+        "index": 58166,
+        "type": "Torappu.Battle.Entity+SpController",
+        "name": "UpdateSpRecoveryPerSec",
+        "token": "0x600e337",
+        "state": "code",
+        "address": "0x183a31220",
+        "rva": "0x3a31220",
+        "returnType": "void",
+        "parameters": [
+          {
+            "name": "newValue",
+            "type": "Torappu.FP"
+          },
+          {
+            "name": "oldValue",
+            "type": "Torappu.FP"
+          }
+        ]
+      },
+      "start": "0x183a31220",
+      "bounds": "PE RUNTIME_FUNCTION and all chained unwind fragments sharing its primary",
+      "ranges": [
+        {
+          "start": "0x183a31220",
+          "end": "0x183a313d1",
+          "fileOffset": 61013024,
+          "codeSha256": "3891be4504f22d169af619fc6a4ec692efef6fcb31e92e293b9c6e077cc5d0e9"
+        }
+      ],
+      "disassemblySha256": "c18c4a0539c8cb166756d7cac5018043c243075e630bfa3a08eb432705ed51f8"
+    }
+  ],
+  "fields": [
+    {
+      "index": 8622,
+      "type": "Torappu.PeriodicTimer",
+      "name": "m_periodTime",
+      "valueType": "Torappu.FP",
+      "attributes": "0x4",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 16,
+      "registrationSlot": "0x1862eb3a8"
+    },
+    {
+      "index": 8623,
+      "type": "Torappu.PeriodicTimer",
+      "name": "m_remainingTime",
+      "valueType": "Torappu.FP",
+      "attributes": "0x4",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 24,
+      "registrationSlot": "0x1862eb3ac"
+    },
+    {
+      "index": 59889,
+      "type": "Torappu.Battle.Attributes",
+      "name": "m_abnormalFlagModifiers",
+      "valueType": "System.Collections.Generic.HashSet<Torappu.Battle.Attributes+IAttributesModifier>",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 16,
+      "registrationSlot": "0x186377f10"
+    },
+    {
+      "index": 59890,
+      "type": "Torappu.Battle.Attributes",
+      "name": "m_attributeModifiers",
+      "valueType": "System.Collections.Generic.HashSet<Torappu.Battle.Attributes+IAttributesModifier>[]",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 24,
+      "registrationSlot": "0x186377f14"
+    },
+    {
+      "index": 59891,
+      "type": "Torappu.Battle.Attributes",
+      "name": "m_abnormalFlagsCounter",
+      "valueType": "short[]",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 32,
+      "registrationSlot": "0x186377f18"
+    },
+    {
+      "index": 59892,
+      "type": "Torappu.Battle.Attributes",
+      "name": "m_abnormalImmuneCounter",
+      "valueType": "short[]",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 40,
+      "registrationSlot": "0x186377f1c"
+    },
+    {
+      "index": 59893,
+      "type": "Torappu.Battle.Attributes",
+      "name": "m_abnormalAntiCounter",
+      "valueType": "short[]",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 48,
+      "registrationSlot": "0x186377f20"
+    },
+    {
+      "index": 59894,
+      "type": "Torappu.Battle.Attributes",
+      "name": "m_abnormalComboMgr",
+      "valueType": "Torappu.Battle.Attributes+AbnormalComboManager",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 56,
+      "registrationSlot": "0x186377f24"
+    },
+    {
+      "index": 59895,
+      "type": "Torappu.Battle.Attributes",
+      "name": "m_rawData",
+      "valueType": "Torappu.ObscuredFP[]",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 64,
+      "registrationSlot": "0x186377f28"
+    },
+    {
+      "index": 59896,
+      "type": "Torappu.Battle.Attributes",
+      "name": "m_dataRange",
+      "valueType": "Torappu.TSVector2[]",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 72,
+      "registrationSlot": "0x186377f2c"
+    },
+    {
+      "index": 59897,
+      "type": "Torappu.Battle.Attributes",
+      "name": "m_cachedData",
+      "valueType": "Torappu.ObscuredFP[]",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 80,
+      "registrationSlot": "0x186377f30"
+    },
+    {
+      "index": 59898,
+      "type": "Torappu.Battle.Attributes",
+      "name": "m_overrideDataRange",
+      "valueType": "System.Nullable<Torappu.TSVector2>[]",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 88,
+      "registrationSlot": "0x186377f34"
+    },
+    {
+      "index": 59899,
+      "type": "Torappu.Battle.Attributes",
+      "name": "m_dirtyMask",
+      "valueType": "long",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 96,
+      "registrationSlot": "0x186377f38"
+    },
+    {
+      "index": 59900,
+      "type": "Torappu.Battle.Attributes",
+      "name": "onAttributeMarkedDirty",
+      "valueType": "System.Action<Torappu.AttributeType, Torappu.FP>",
+      "attributes": "0x6",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 104,
+      "registrationSlot": "0x186377f3c"
+    },
+    {
+      "index": 59901,
+      "type": "Torappu.Battle.Attributes",
+      "name": "onAbnormalFlagDirty",
+      "valueType": "System.Action<Torappu.AbnormalFlag>",
+      "attributes": "0x6",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 112,
+      "registrationSlot": "0x186377f40"
+    },
+    {
+      "index": 59902,
+      "type": "Torappu.Battle.Attributes",
+      "name": "onAbnormalComboDirty",
+      "valueType": "System.Action<Torappu.AbnormalCombo>",
+      "attributes": "0x6",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 120,
+      "registrationSlot": "0x186377f44"
+    },
+    {
+      "index": 60234,
+      "type": "Torappu.Battle.BattleController",
+      "name": "<playerSide>k__BackingField",
+      "valueType": "Torappu.PlayerSide",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 24,
+      "registrationSlot": "0x18637a0d0"
+    },
+    {
+      "index": 60242,
+      "type": "Torappu.Battle.BattleController",
+      "name": "s_deltaPlayTimeFP",
+      "valueType": "Torappu.FP",
+      "attributes": "0x11",
+      "isStatic": true,
+      "isLiteral": false,
+      "offsetAsRegistered": 72,
+      "registrationSlot": "0x18637a0f0"
+    },
+    {
+      "index": 60246,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_delayToRecycleBuffContainer",
+      "valueType": "Torappu.ListDict<uint, System.Collections.Generic.List<Torappu.ObjectPtr<Torappu.Battle.Buff>>>",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 32,
+      "registrationSlot": "0x18637a100"
+    },
+    {
+      "index": 60247,
+      "type": "Torappu.Battle.BattleController",
+      "name": "_map",
+      "valueType": "Torappu.Battle.Map",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 40,
+      "registrationSlot": "0x18637a104"
+    },
+    {
+      "index": 60248,
+      "type": "Torappu.Battle.BattleController",
+      "name": "_scheduler",
+      "valueType": "Torappu.Battle.Scheduler",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 48,
+      "registrationSlot": "0x18637a108"
+    },
+    {
+      "index": 60249,
+      "type": "Torappu.Battle.BattleController",
+      "name": "_factory",
+      "valueType": "Torappu.Battle.BattleFactory",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 56,
+      "registrationSlot": "0x18637a10c"
+    },
+    {
+      "index": 60250,
+      "type": "Torappu.Battle.BattleController",
+      "name": "_gridRangeDrawer",
+      "valueType": "Torappu.Battle.GridRangeDrawer",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 64,
+      "registrationSlot": "0x18637a110"
+    },
+    {
+      "index": 60251,
+      "type": "Torappu.Battle.BattleController",
+      "name": "_dragPlane",
+      "valueType": "UnityEngine.Transform",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 72,
+      "registrationSlot": "0x18637a114"
+    },
+    {
+      "index": 60252,
+      "type": "Torappu.Battle.BattleController",
+      "name": "_predefinedLocations",
+      "valueType": "UnityEngine.Transform[]",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 80,
+      "registrationSlot": "0x18637a118"
+    },
+    {
+      "index": 60253,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_modules",
+      "valueType": "System.Collections.Generic.List<Torappu.Battle.IBattleModule>",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 88,
+      "registrationSlot": "0x18637a11c"
+    },
+    {
+      "index": 60254,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_eventPool",
+      "valueType": "Torappu.EventPool<Torappu.Battle.BattleEvent>",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 96,
+      "registrationSlot": "0x18637a120"
+    },
+    {
+      "index": 60255,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_globalBuffs",
+      "valueType": "System.Collections.Generic.List<Torappu.Battle.GlobalBuff>",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 104,
+      "registrationSlot": "0x18637a124"
+    },
+    {
+      "index": 60256,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_globalEnvSystemController",
+      "valueType": "Torappu.Battle.GlobalEnvSystemController",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 112,
+      "registrationSlot": "0x18637a128"
+    },
+    {
+      "index": 60257,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_objectManger",
+      "valueType": "Torappu.Battle.ObjectManager",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 120,
+      "registrationSlot": "0x18637a12c"
+    },
+    {
+      "index": 60258,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_bgmManager",
+      "valueType": "Torappu.Battle.BattleBGMManager",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 128,
+      "registrationSlot": "0x18637a130"
+    },
+    {
+      "index": 60259,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_context",
+      "valueType": "Torappu.Battle.Context",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 136,
+      "registrationSlot": "0x18637a134"
+    },
+    {
+      "index": 60260,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_buffPool",
+      "valueType": "Torappu.ObjectPool.ObjectPool<Torappu.Battle.Buff>",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 144,
+      "registrationSlot": "0x18637a138"
+    },
+    {
+      "index": 60261,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_deckBuffPool",
+      "valueType": "Torappu.ObjectPool.ObjectPool<Torappu.Battle.Deck+Card+DeckBuffWrapper>",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 152,
+      "registrationSlot": "0x18637a13c"
+    },
+    {
+      "index": 60262,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_cachePointPool",
+      "valueType": "Torappu.ObjectPool.ObjectPool<Torappu.Battle.CachePointData>",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 160,
+      "registrationSlot": "0x18637a140"
+    },
+    {
+      "index": 60263,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_sortedActivePlayers",
+      "valueType": "System.Collections.Generic.List<Torappu.PlayerSide>",
+      "attributes": "0x21",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 168,
+      "registrationSlot": "0x18637a144"
+    },
+    {
+      "index": 60264,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_deckDict",
+      "valueType": "Torappu.ListDict<Torappu.PlayerSide, Torappu.Battle.Deck>",
+      "attributes": "0x21",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 176,
+      "registrationSlot": "0x18637a148"
+    },
+    {
+      "index": 60265,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_lifePointDict",
+      "valueType": "Torappu.ListDict<Torappu.PlayerSide, CodeStage.AntiCheat.ObscuredTypes.ObscuredInt>",
+      "attributes": "0x21",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 184,
+      "registrationSlot": "0x18637a14c"
+    },
+    {
+      "index": 60266,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_characterLimitDict",
+      "valueType": "Torappu.ListDict<Torappu.PlayerSide, CodeStage.AntiCheat.ObscuredTypes.ObscuredInt>",
+      "attributes": "0x21",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 192,
+      "registrationSlot": "0x18637a150"
+    },
+    {
+      "index": 60267,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_physicObjects",
+      "valueType": "System.Collections.Generic.List<Torappu.Battle.IPhysicObject>",
+      "attributes": "0x21",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 200,
+      "registrationSlot": "0x18637a154"
+    },
+    {
+      "index": 60268,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_tempLifePointDict",
+      "valueType": "Torappu.ListDict<Torappu.PlayerSide, CodeStage.AntiCheat.ObscuredTypes.ObscuredInt>",
+      "attributes": "0x21",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 208,
+      "registrationSlot": "0x18637a158"
+    },
+    {
+      "index": 60269,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_logger",
+      "valueType": "Torappu.Battle.BattleLogger",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 216,
+      "registrationSlot": "0x18637a15c"
+    },
+    {
+      "index": 60270,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_replayController",
+      "valueType": "Torappu.Battle.BattleController+ReplayController",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 224,
+      "registrationSlot": "0x18637a160"
+    },
+    {
+      "index": 60271,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_attackRangeController",
+      "valueType": "Torappu.Battle.BattleAttackRangeController",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 232,
+      "registrationSlot": "0x18637a164"
+    },
+    {
+      "index": 60272,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_predefines",
+      "valueType": "Torappu.LevelData+PredefinedData",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 240,
+      "registrationSlot": "0x18637a168"
+    },
+    {
+      "index": 60273,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_runeManager",
+      "valueType": "Torappu.Battle.Runes.RuneManager",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 248,
+      "registrationSlot": "0x18637a16c"
+    },
+    {
+      "index": 60274,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_spineShaderManager",
+      "valueType": "Torappu.Battle.SpineShaderManager",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 256,
+      "registrationSlot": "0x18637a170"
+    },
+    {
+      "index": 60275,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_costManager",
+      "valueType": "Torappu.Battle.BattleCostManager",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 264,
+      "registrationSlot": "0x18637a174"
+    },
+    {
+      "index": 60276,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_playerOpQueue",
+      "valueType": "Torappu.Battle.BattleController+PlayerOperationQueue",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 272,
+      "registrationSlot": "0x18637a178"
+    },
+    {
+      "index": 60277,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_additionalFrame",
+      "valueType": "bool",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 280,
+      "registrationSlot": "0x18637a17c"
+    },
+    {
+      "index": 60278,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_fixedEventHandler",
+      "valueType": "Torappu.Battle.FixedEventHandler<Torappu.IPtrObject>",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 288,
+      "registrationSlot": "0x18637a180"
+    },
+    {
+      "index": 60279,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_pendingGameReadyCallbacks",
+      "valueType": "System.Action",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 296,
+      "registrationSlot": "0x18637a184"
+    },
+    {
+      "index": 60280,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_coroutineSimulator",
+      "valueType": "Torappu.Battle.CoroutineSimulator",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 304,
+      "registrationSlot": "0x18637a188"
+    },
+    {
+      "index": 60281,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_hashCodeBuilder",
+      "valueType": "Torappu.HashCodeBuilder",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 312,
+      "registrationSlot": "0x18637a18c"
+    },
+    {
+      "index": 60282,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_snapshotBuilder",
+      "valueType": "System.Text.StringBuilder",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 320,
+      "registrationSlot": "0x18637a190"
+    },
+    {
+      "index": 60283,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_playerOperationBuilder",
+      "valueType": "System.Text.StringBuilder",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 328,
+      "registrationSlot": "0x18637a194"
+    },
+    {
+      "index": 60284,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_battleTweenMgr",
+      "valueType": "Torappu.BattleTweenMgr",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 336,
+      "registrationSlot": "0x18637a198"
+    },
+    {
+      "index": 60285,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_levelData",
+      "valueType": "Torappu.LevelData",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 344,
+      "registrationSlot": "0x18637a19c"
+    },
+    {
+      "index": 60286,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_mapData",
+      "valueType": "Torappu.MapData",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 352,
+      "registrationSlot": "0x18637a1a0"
+    },
+    {
+      "index": 60287,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_playerDataList",
+      "valueType": "System.Collections.Generic.List<Torappu.Battle.BattlePlayerData>",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 360,
+      "registrationSlot": "0x18637a1a4"
+    },
+    {
+      "index": 60288,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_gameMode",
+      "valueType": "Torappu.Battle.GameMode.IGameMode",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 368,
+      "registrationSlot": "0x18637a1a8"
+    },
+    {
+      "index": 60289,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_randomSeed",
+      "valueType": "CodeStage.AntiCheat.ObscuredTypes.ObscuredInt",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 376,
+      "registrationSlot": "0x18637a1ac"
+    },
+    {
+      "index": 60290,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_antiCheatChecker",
+      "valueType": "Torappu.Battle.ClientAntiCheatChecker",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 400,
+      "registrationSlot": "0x18637a1b0"
+    },
+    {
+      "index": 60291,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_operaController",
+      "valueType": "Torappu.Battle.OperaController",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 408,
+      "registrationSlot": "0x18637a1b4"
+    },
+    {
+      "index": 60292,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_operaHoldEffect",
+      "valueType": "Torappu.ObjectPtr<Torappu.Battle.Effects.Effect>",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 416,
+      "registrationSlot": "0x18637a1b8"
+    },
+    {
+      "index": 60293,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_tick",
+      "valueType": "System.Action",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 432,
+      "registrationSlot": "0x18637a1bc"
+    },
+    {
+      "index": 60294,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_dialogController",
+      "valueType": "Torappu.Battle.Dialog.DialogController",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 440,
+      "registrationSlot": "0x18637a1c0"
+    },
+    {
+      "index": 60295,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_spineOutlineManager",
+      "valueType": "Torappu.BattleSpineOutlineManager",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 448,
+      "registrationSlot": "0x18637a1c4"
+    },
+    {
+      "index": 60296,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_skinHookerDataController",
+      "valueType": "Torappu.Battle.SkinHookerDataController",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 456,
+      "registrationSlot": "0x18637a1c8"
+    },
+    {
+      "index": 60297,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_physicManager",
+      "valueType": "Torappu.Battle.TPhysic2D.TPhysicManager",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 464,
+      "registrationSlot": "0x18637a1cc"
+    },
+    {
+      "index": 60298,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_levelScriptManager",
+      "valueType": "Torappu.Battle.LevelScript.LevelScriptManager",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 472,
+      "registrationSlot": "0x18637a1d0"
+    },
+    {
+      "index": 60299,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_actionExecutorManager",
+      "valueType": "Torappu.Battle.LevelScript.ActionExecutorManager",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 480,
+      "registrationSlot": "0x18637a1d4"
+    },
+    {
+      "index": 60300,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_levelScriptEventManager",
+      "valueType": "Torappu.Battle.LevelScript.LevelScriptEventManager",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 488,
+      "registrationSlot": "0x18637a1d8"
+    },
+    {
+      "index": 60301,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_slowMotionReason",
+      "valueType": "int",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 496,
+      "registrationSlot": "0x18637a1dc"
+    },
+    {
+      "index": 60302,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_onGameDoFinish",
+      "valueType": "System.Action",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 504,
+      "registrationSlot": "0x18637a1e0"
+    },
+    {
+      "index": 60303,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_haveGameLoaded",
+      "valueType": "bool",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 512,
+      "registrationSlot": "0x18637a1e4"
+    },
+    {
+      "index": 60304,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_externalPluginHost",
+      "valueType": "Torappu.Battle.BattlePluginExternalHost",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 520,
+      "registrationSlot": "0x18637a1e8"
+    },
+    {
+      "index": 60305,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_buildableHighLightUpdaterDirty",
+      "valueType": "bool",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 528,
+      "registrationSlot": "0x18637a1ec"
+    },
+    {
+      "index": 60306,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_state",
+      "valueType": "Torappu.Battle.BattleController+State",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 532,
+      "registrationSlot": "0x18637a1f0"
+    },
+    {
+      "index": 60307,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_result",
+      "valueType": "Torappu.Battle.BattleController+GameResult",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 536,
+      "registrationSlot": "0x18637a1f4"
+    },
+    {
+      "index": 60308,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_speedLevel",
+      "valueType": "Torappu.Battle.SpeedLevel",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 540,
+      "registrationSlot": "0x18637a1f8"
+    },
+    {
+      "index": 60309,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_speedLevelSlowFlag",
+      "valueType": "bool",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 544,
+      "registrationSlot": "0x18637a1fc"
+    },
+    {
+      "index": 60310,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_alwaysWinWhenFinish",
+      "valueType": "bool",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 545,
+      "registrationSlot": "0x18637a200"
+    },
+    {
+      "index": 60311,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_globalBlackboard",
+      "valueType": "Torappu.Battle.BattleGlobalBlackboard",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 552,
+      "registrationSlot": "0x18637a204"
+    },
+    {
+      "index": 60312,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_maxLeftPoint",
+      "valueType": "CodeStage.AntiCheat.ObscuredTypes.ObscuredInt",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 560,
+      "registrationSlot": "0x18637a208"
+    },
+    {
+      "index": 60313,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_lifePoint",
+      "valueType": "CodeStage.AntiCheat.ObscuredTypes.ObscuredInt",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 580,
+      "registrationSlot": "0x18637a20c"
+    },
+    {
+      "index": 60314,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_tempLifePoint",
+      "valueType": "CodeStage.AntiCheat.ObscuredTypes.ObscuredInt",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 600,
+      "registrationSlot": "0x18637a210"
+    },
+    {
+      "index": 60315,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_pauseState",
+      "valueType": "Torappu.EnableStateWithKey<Torappu.Battle.Consts+BattlePauseKey>",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 624,
+      "registrationSlot": "0x18637a214"
+    },
+    {
+      "index": 60316,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_originTimeScale",
+      "valueType": "float",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 632,
+      "registrationSlot": "0x18637a218"
+    },
+    {
+      "index": 60317,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_realPlayTime",
+      "valueType": "float",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 636,
+      "registrationSlot": "0x18637a21c"
+    },
+    {
+      "index": 60318,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_timeDeltaNoEnemy",
+      "valueType": "Torappu.FP",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 640,
+      "registrationSlot": "0x18637a220"
+    },
+    {
+      "index": 60319,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_paddingPools",
+      "valueType": "System.Collections.Generic.Queue<Torappu.ObjectPool.PoolManager+ObjectConfig>",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 648,
+      "registrationSlot": "0x18637a224"
+    },
+    {
+      "index": 60320,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_unloadCb",
+      "valueType": "System.Func<object[], bool>",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 656,
+      "registrationSlot": "0x18637a228"
+    },
+    {
+      "index": 60321,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_isAutoReplayOn",
+      "valueType": "bool",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 664,
+      "registrationSlot": "0x18637a22c"
+    },
+    {
+      "index": 60322,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_enemyBossCountDown",
+      "valueType": "float",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 668,
+      "registrationSlot": "0x18637a230"
+    },
+    {
+      "index": 60323,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_enemyBossConntDownTurnRedFloor",
+      "valueType": "float",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 672,
+      "registrationSlot": "0x18637a234"
+    },
+    {
+      "index": 60324,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_enemyBossConntDownTurnRedFloorVal",
+      "valueType": "float",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 676,
+      "registrationSlot": "0x18637a238"
+    },
+    {
+      "index": 60325,
+      "type": "Torappu.Battle.BattleController",
+      "name": "<schedulerDriver>k__BackingField",
+      "valueType": "Torappu.Battle.SchedulerDriver",
+      "attributes": "0x21",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 680,
+      "registrationSlot": "0x18637a23c"
+    },
+    {
+      "index": 60326,
+      "type": "Torappu.Battle.BattleController",
+      "name": "<unitManager>k__BackingField",
+      "valueType": "Torappu.Battle.UnitManager",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 688,
+      "registrationSlot": "0x18637a240"
+    },
+    {
+      "index": 60327,
+      "type": "Torappu.Battle.BattleController",
+      "name": "<disableDragCard>k__BackingField",
+      "valueType": "bool",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 696,
+      "registrationSlot": "0x18637a244"
+    },
+    {
+      "index": 60328,
+      "type": "Torappu.Battle.BattleController",
+      "name": "<disableDragCardForced>k__BackingField",
+      "valueType": "bool",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 697,
+      "registrationSlot": "0x18637a248"
+    },
+    {
+      "index": 60329,
+      "type": "Torappu.Battle.BattleController",
+      "name": "<disableToggleCard>k__BackingField",
+      "valueType": "bool",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 698,
+      "registrationSlot": "0x18637a24c"
+    },
+    {
+      "index": 60330,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_isSelectCardMode",
+      "valueType": "bool",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 699,
+      "registrationSlot": "0x18637a250"
+    },
+    {
+      "index": 60331,
+      "type": "Torappu.Battle.BattleController",
+      "name": "<levelId>k__BackingField",
+      "valueType": "string",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 704,
+      "registrationSlot": "0x18637a254"
+    },
+    {
+      "index": 60332,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_lifePointLossByEnemy",
+      "valueType": "Torappu.ListDict<Torappu.PlayerSide, CodeStage.AntiCheat.ObscuredTypes.ObscuredInt>",
+      "attributes": "0x21",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 712,
+      "registrationSlot": "0x18637a258"
+    },
+    {
+      "index": 60333,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_lifePointLossByOthers",
+      "valueType": "Torappu.ListDict<Torappu.PlayerSide, CodeStage.AntiCheat.ObscuredTypes.ObscuredInt>",
+      "attributes": "0x21",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 720,
+      "registrationSlot": "0x18637a25c"
+    },
+    {
+      "index": 60334,
+      "type": "Torappu.Battle.BattleController",
+      "name": "m_singletonHost",
+      "valueType": "Torappu.Battle.BattleController+SingletonHost",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 728,
+      "registrationSlot": "0x18637a260"
+    },
+    {
+      "index": 60356,
+      "type": "Torappu.Battle.BattleController",
+      "name": "__Hotfix0_get_isPvpOrSeperateMode",
+      "valueType": "XLua.DelegateBridge",
+      "attributes": "0x11",
+      "isStatic": true,
+      "isLiteral": false,
+      "offsetAsRegistered": 272,
+      "registrationSlot": "0x18637a2b8"
+    },
+    {
+      "index": 60366,
+      "type": "Torappu.Battle.BattleController",
+      "name": "__Hotfix0_AllocateEntityList_DISPOSE",
+      "valueType": "XLua.DelegateBridge",
+      "attributes": "0x11",
+      "isStatic": true,
+      "isLiteral": false,
+      "offsetAsRegistered": 352,
+      "registrationSlot": "0x18637a2e0"
+    },
+    {
+      "index": 60367,
+      "type": "Torappu.Battle.BattleController",
+      "name": "__Hotfix0_AllocateProjectileList_DISPOSE",
+      "valueType": "XLua.DelegateBridge",
+      "attributes": "0x11",
+      "isStatic": true,
+      "isLiteral": false,
+      "offsetAsRegistered": 360,
+      "registrationSlot": "0x18637a2e4"
+    },
+    {
+      "index": 60414,
+      "type": "Torappu.Battle.BattleController",
+      "name": "__Hotfix0_get_spineShaderManager",
+      "valueType": "XLua.DelegateBridge",
+      "attributes": "0x11",
+      "isStatic": true,
+      "isLiteral": false,
+      "offsetAsRegistered": 736,
+      "registrationSlot": "0x18637a3a0"
+    },
+    {
+      "index": 60415,
+      "type": "Torappu.Battle.BattleController",
+      "name": "__Hotfix0_get_spineOutlineManager",
+      "valueType": "XLua.DelegateBridge",
+      "attributes": "0x11",
+      "isStatic": true,
+      "isLiteral": false,
+      "offsetAsRegistered": 744,
+      "registrationSlot": "0x18637a3a4"
+    },
+    {
+      "index": 60423,
+      "type": "Torappu.Battle.BattleController",
+      "name": "__Hotfix0_get_isPlaying",
+      "valueType": "XLua.DelegateBridge",
+      "attributes": "0x11",
+      "isStatic": true,
+      "isLiteral": false,
+      "offsetAsRegistered": 808,
+      "registrationSlot": "0x18637a3c4"
+    },
+    {
+      "index": 60425,
+      "type": "Torappu.Battle.BattleController",
+      "name": "__Hotfix0_get_isPausedOrNotPlaying",
+      "valueType": "XLua.DelegateBridge",
+      "attributes": "0x11",
+      "isStatic": true,
+      "isLiteral": false,
+      "offsetAsRegistered": 824,
+      "registrationSlot": "0x18637a3cc"
+    },
+    {
+      "index": 60447,
+      "type": "Torappu.Battle.BattleController",
+      "name": "__Hotfix0_get_timeDeltaNoEnemy",
+      "valueType": "XLua.DelegateBridge",
+      "attributes": "0x11",
+      "isStatic": true,
+      "isLiteral": false,
+      "offsetAsRegistered": 1000,
+      "registrationSlot": "0x18637a424"
+    },
+    {
+      "index": 60452,
+      "type": "Torappu.Battle.BattleController",
+      "name": "__Hotfix0_get_isPaused",
+      "valueType": "XLua.DelegateBridge",
+      "attributes": "0x11",
+      "isStatic": true,
+      "isLiteral": false,
+      "offsetAsRegistered": 1040,
+      "registrationSlot": "0x18637a438"
+    },
+    {
+      "index": 60453,
+      "type": "Torappu.Battle.BattleController",
+      "name": "__Hotfix0_get_speedLevel",
+      "valueType": "XLua.DelegateBridge",
+      "attributes": "0x11",
+      "isStatic": true,
+      "isLiteral": false,
+      "offsetAsRegistered": 1048,
+      "registrationSlot": "0x18637a43c"
+    },
+    {
+      "index": 60454,
+      "type": "Torappu.Battle.BattleController",
+      "name": "__Hotfix0_set_speedLevel",
+      "valueType": "XLua.DelegateBridge",
+      "attributes": "0x11",
+      "isStatic": true,
+      "isLiteral": false,
+      "offsetAsRegistered": 1056,
+      "registrationSlot": "0x18637a440"
+    },
+    {
+      "index": 60488,
+      "type": "Torappu.Battle.BattleController",
+      "name": "__Hotfix0_get_deltaPlayTimeFP",
+      "valueType": "XLua.DelegateBridge",
+      "attributes": "0x11",
+      "isStatic": true,
+      "isLiteral": false,
+      "offsetAsRegistered": 1328,
+      "registrationSlot": "0x18637a4c8"
+    },
+    {
+      "index": 60489,
+      "type": "Torappu.Battle.BattleController",
+      "name": "__Hotfix0_get_deltaPlayTime",
+      "valueType": "XLua.DelegateBridge",
+      "attributes": "0x11",
+      "isStatic": true,
+      "isLiteral": false,
+      "offsetAsRegistered": 1336,
+      "registrationSlot": "0x18637a4cc"
+    },
+    {
+      "index": 60546,
+      "type": "Torappu.Battle.BattleController",
+      "name": "__Hotfix0_IsPadding",
+      "valueType": "XLua.DelegateBridge",
+      "attributes": "0x11",
+      "isStatic": true,
+      "isLiteral": false,
+      "offsetAsRegistered": 1792,
+      "registrationSlot": "0x18637a5b0"
+    },
+    {
+      "index": 60550,
+      "type": "Torappu.Battle.BattleController",
+      "name": "__Hotfix0_ManualFrameTick",
+      "valueType": "XLua.DelegateBridge",
+      "attributes": "0x11",
+      "isStatic": true,
+      "isLiteral": false,
+      "offsetAsRegistered": 1824,
+      "registrationSlot": "0x18637a5c0"
+    },
+    {
+      "index": 60565,
+      "type": "Torappu.Battle.BattleController",
+      "name": "__Hotfix0_PlayerOp_Spawn",
+      "valueType": "XLua.DelegateBridge",
+      "attributes": "0x11",
+      "isStatic": true,
+      "isLiteral": false,
+      "offsetAsRegistered": 1944,
+      "registrationSlot": "0x18637a5fc"
+    },
+    {
+      "index": 60567,
+      "type": "Torappu.Battle.BattleController",
+      "name": "__Hotfix0_SpawnPredefinedInstanceByAlias",
+      "valueType": "XLua.DelegateBridge",
+      "attributes": "0x11",
+      "isStatic": true,
+      "isLiteral": false,
+      "offsetAsRegistered": 1960,
+      "registrationSlot": "0x18637a604"
+    },
+    {
+      "index": 60568,
+      "type": "Torappu.Battle.BattleController",
+      "name": "__Hotfix0_SpawnPredefinedInstance",
+      "valueType": "XLua.DelegateBridge",
+      "attributes": "0x11",
+      "isStatic": true,
+      "isLiteral": false,
+      "offsetAsRegistered": 1968,
+      "registrationSlot": "0x18637a608"
+    },
+    {
+      "index": 60569,
+      "type": "Torappu.Battle.BattleController",
+      "name": "__Hotfix1_SpawnPredefinedInstanceByAlias",
+      "valueType": "XLua.DelegateBridge",
+      "attributes": "0x11",
+      "isStatic": true,
+      "isLiteral": false,
+      "offsetAsRegistered": 1976,
+      "registrationSlot": "0x18637a60c"
+    },
+    {
+      "index": 60571,
+      "type": "Torappu.Battle.BattleController",
+      "name": "__Hotfix0_SpawnPredefinedInstanceWithTile",
+      "valueType": "XLua.DelegateBridge",
+      "attributes": "0x11",
+      "isStatic": true,
+      "isLiteral": false,
+      "offsetAsRegistered": 1992,
+      "registrationSlot": "0x18637a614"
+    },
+    {
+      "index": 60572,
+      "type": "Torappu.Battle.BattleController",
+      "name": "__Hotfix0_IsPredefinedAndNeedToTakeSnapshot",
+      "valueType": "XLua.DelegateBridge",
+      "attributes": "0x11",
+      "isStatic": true,
+      "isLiteral": false,
+      "offsetAsRegistered": 2000,
+      "registrationSlot": "0x18637a618"
+    },
+    {
+      "index": 60574,
+      "type": "Torappu.Battle.BattleController",
+      "name": "__Hotfix0_IsPredefinedAssistCharacter",
+      "valueType": "XLua.DelegateBridge",
+      "attributes": "0x11",
+      "isStatic": true,
+      "isLiteral": false,
+      "offsetAsRegistered": 2016,
+      "registrationSlot": "0x18637a620"
+    },
+    {
+      "index": 60575,
+      "type": "Torappu.Battle.BattleController",
+      "name": "__Hotfix0_SpawnTokenBySkillFreely",
+      "valueType": "XLua.DelegateBridge",
+      "attributes": "0x11",
+      "isStatic": true,
+      "isLiteral": false,
+      "offsetAsRegistered": 2024,
+      "registrationSlot": "0x18637a624"
+    },
+    {
+      "index": 60576,
+      "type": "Torappu.Battle.BattleController",
+      "name": "__Hotfix0__SpawnInternal",
+      "valueType": "XLua.DelegateBridge",
+      "attributes": "0x11",
+      "isStatic": true,
+      "isLiteral": false,
+      "offsetAsRegistered": 2032,
+      "registrationSlot": "0x18637a628"
+    },
+    {
+      "index": 60577,
+      "type": "Torappu.Battle.BattleController",
+      "name": "__Hotfix1__SpawnInternal",
+      "valueType": "XLua.DelegateBridge",
+      "attributes": "0x11",
+      "isStatic": true,
+      "isLiteral": false,
+      "offsetAsRegistered": 2040,
+      "registrationSlot": "0x18637a62c"
+    },
+    {
+      "index": 60594,
+      "type": "Torappu.Battle.BattleController",
+      "name": "__Hotfix0_CreateProjectileUseSourceAsProjectileSource",
+      "valueType": "XLua.DelegateBridge",
+      "attributes": "0x11",
+      "isStatic": true,
+      "isLiteral": false,
+      "offsetAsRegistered": 2176,
+      "registrationSlot": "0x18637a670"
+    },
+    {
+      "index": 60627,
+      "type": "Torappu.Battle.BattleController",
+      "name": "__Hotfix0_RestoreDeltaTimeScale",
+      "valueType": "XLua.DelegateBridge",
+      "attributes": "0x11",
+      "isStatic": true,
+      "isLiteral": false,
+      "offsetAsRegistered": 2440,
+      "registrationSlot": "0x18637a6f4"
+    },
+    {
+      "index": 60628,
+      "type": "Torappu.Battle.BattleController",
+      "name": "__Hotfix0_ReqChangeDeltaTimeFPInStepMode",
+      "valueType": "XLua.DelegateBridge",
+      "attributes": "0x11",
+      "isStatic": true,
+      "isLiteral": false,
+      "offsetAsRegistered": 2448,
+      "registrationSlot": "0x18637a6f8"
+    },
+    {
+      "index": 60660,
+      "type": "Torappu.Battle.BattleController",
+      "name": "__Hotfix0__OnSpeedLevelChanged",
+      "valueType": "XLua.DelegateBridge",
+      "attributes": "0x11",
+      "isStatic": true,
+      "isLiteral": false,
+      "offsetAsRegistered": 2704,
+      "registrationSlot": "0x18637a778"
+    },
+    {
+      "index": 60663,
+      "type": "Torappu.Battle.BattleController",
+      "name": "__Hotfix0_OnSpecialUITrigger",
+      "valueType": "XLua.DelegateBridge",
+      "attributes": "0x11",
+      "isStatic": true,
+      "isLiteral": false,
+      "offsetAsRegistered": 2728,
+      "registrationSlot": "0x18637a784"
+    },
+    {
+      "index": 60667,
+      "type": "Torappu.Battle.BattleController",
+      "name": "__Hotfix0__PreprocessPredefinedCharacter",
+      "valueType": "XLua.DelegateBridge",
+      "attributes": "0x11",
+      "isStatic": true,
+      "isLiteral": false,
+      "offsetAsRegistered": 2760,
+      "registrationSlot": "0x18637a794"
+    },
+    {
+      "index": 60705,
+      "type": "Torappu.Battle.BattleController",
+      "name": "__Hotfix0_OnTick",
+      "valueType": "XLua.DelegateBridge",
+      "attributes": "0x11",
+      "isStatic": true,
+      "isLiteral": false,
+      "offsetAsRegistered": 3064,
+      "registrationSlot": "0x18637a82c"
+    },
+    {
+      "index": 60709,
+      "type": "Torappu.Battle.BattleController",
+      "name": "__Hotfix0_LiteDisposeBattle",
+      "valueType": "XLua.DelegateBridge",
+      "attributes": "0x11",
+      "isStatic": true,
+      "isLiteral": false,
+      "offsetAsRegistered": 3096,
+      "registrationSlot": "0x18637a83c"
+    },
+    {
+      "index": 60830,
+      "type": "Torappu.Battle.BattleFormula+AttackInfo",
+      "name": "damageType",
+      "valueType": "Torappu.Battle.DamageType",
+      "attributes": "0x6",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 16,
+      "registrationSlot": "0x18637d558"
+    },
+    {
+      "index": 60831,
+      "type": "Torappu.Battle.BattleFormula+AttackInfo",
+      "name": "originAtk",
+      "valueType": "Torappu.FP",
+      "attributes": "0x6",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 24,
+      "registrationSlot": "0x18637d55c"
+    },
+    {
+      "index": 60832,
+      "type": "Torappu.Battle.BattleFormula+AttackInfo",
+      "name": "atk",
+      "valueType": "Torappu.FP",
+      "attributes": "0x6",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 32,
+      "registrationSlot": "0x18637d560"
+    },
+    {
+      "index": 60833,
+      "type": "Torappu.Battle.BattleFormula+AttackInfo",
+      "name": "atkScale",
+      "valueType": "Torappu.FP",
+      "attributes": "0x6",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 40,
+      "registrationSlot": "0x18637d564"
+    },
+    {
+      "index": 60834,
+      "type": "Torappu.Battle.BattleFormula+AttackInfo",
+      "name": "atkAddition",
+      "valueType": "Torappu.FP",
+      "attributes": "0x6",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 48,
+      "registrationSlot": "0x18637d568"
+    },
+    {
+      "index": 63084,
+      "type": "Torappu.Battle.Entity+SpController",
+      "name": "m_spType",
+      "valueType": "Torappu.SpType",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 16,
+      "registrationSlot": "0x18638b930"
+    },
+    {
+      "index": 63085,
+      "type": "Torappu.Battle.Entity+SpController",
+      "name": "m_owner",
+      "valueType": "Torappu.Battle.Entity",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 24,
+      "registrationSlot": "0x18638b934"
+    },
+    {
+      "index": 63086,
+      "type": "Torappu.Battle.Entity+SpController",
+      "name": "m_spCost",
+      "valueType": "CodeStage.AntiCheat.ObscuredTypes.ObscuredInt",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 32,
+      "registrationSlot": "0x18638b938"
+    },
+    {
+      "index": 63087,
+      "type": "Torappu.Battle.Entity+SpController",
+      "name": "m_increments",
+      "valueType": "float[]",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 56,
+      "registrationSlot": "0x18638b93c"
+    },
+    {
+      "index": 63088,
+      "type": "Torappu.Battle.Entity+SpController",
+      "name": "m_spRecoverTimer",
+      "valueType": "Torappu.PrecisePeriodicTimer",
+      "attributes": "0x1",
+      "isStatic": false,
+      "isLiteral": false,
+      "offsetAsRegistered": 64,
+      "registrationSlot": "0x18638b940"
+    },
+    {
+      "index": 63091,
+      "type": "Torappu.Battle.Entity+SpController",
+      "name": "__Hotfix0_get_spType",
+      "valueType": "XLua.DelegateBridge",
+      "attributes": "0x11",
+      "isStatic": true,
+      "isLiteral": false,
+      "offsetAsRegistered": 16,
+      "registrationSlot": "0x18638b94c"
+    },
+    {
+      "index": 63096,
+      "type": "Torappu.Battle.Entity+SpController",
+      "name": "__Hotfix0_get_spCost",
+      "valueType": "XLua.DelegateBridge",
+      "attributes": "0x11",
+      "isStatic": true,
+      "isLiteral": false,
+      "offsetAsRegistered": 56,
+      "registrationSlot": "0x18638b960"
+    },
+    {
+      "index": 63097,
+      "type": "Torappu.Battle.Entity+SpController",
+      "name": "__Hotfix0_get_spCostZero",
+      "valueType": "XLua.DelegateBridge",
+      "attributes": "0x11",
+      "isStatic": true,
+      "isLiteral": false,
+      "offsetAsRegistered": 64,
+      "registrationSlot": "0x18638b964"
+    },
+    {
+      "index": 63100,
+      "type": "Torappu.Battle.Entity+SpController",
+      "name": "__Hotfix0_ResetSpTimer",
+      "valueType": "XLua.DelegateBridge",
+      "attributes": "0x11",
+      "isStatic": true,
+      "isLiteral": false,
+      "offsetAsRegistered": 88,
+      "registrationSlot": "0x18638b970"
+    },
+    {
+      "index": 63101,
+      "type": "Torappu.Battle.Entity+SpController",
+      "name": "__Hotfix0_UpdateSpData",
+      "valueType": "XLua.DelegateBridge",
+      "attributes": "0x11",
+      "isStatic": true,
+      "isLiteral": false,
+      "offsetAsRegistered": 96,
+      "registrationSlot": "0x18638b974"
+    },
+    {
+      "index": 63104,
+      "type": "Torappu.Battle.Entity+SpController",
+      "name": "__Hotfix0_UpdateSpRecoveryPerSec",
+      "valueType": "XLua.DelegateBridge",
+      "attributes": "0x11",
+      "isStatic": true,
+      "isLiteral": false,
+      "offsetAsRegistered": 120,
+      "registrationSlot": "0x18638b980"
+    },
+    {
+      "index": 63105,
+      "type": "Torappu.Battle.Entity+SpController",
+      "name": "__Hotfix0_OnTick",
+      "valueType": "XLua.DelegateBridge",
+      "attributes": "0x11",
+      "isStatic": true,
+      "isLiteral": false,
+      "offsetAsRegistered": 128,
+      "registrationSlot": "0x18638b984"
+    }
+  ],
+  "fieldOffsetCaveat": "Registered value-type offsets include boxed object header; subtract header for unboxed Win64 argument storage. Static offsets are separate.",
+  "validation": {
+    "focusedGhidraFunctions": 26,
+    "disassembledFunctions": 27,
+    "fixedPointCases": {
+      "multiplyCases": 2129,
+      "roundCases": 2294
+    },
+    "mitigationIntervalTimerCases": {
+      "mitigationCases": 540,
+      "attackIntervalCases": 21,
+      "periodicTimerCases": 96
+    },
+    "totalReplayCases": 5080
+  },
+  "animationReceipt": "data/arkpedia-rea-local-spine-clocks.json",
+  "findings": [
+    {
+      "id": "fixed-point",
+      "status": "bounded-original-instruction-replay",
+      "summary": "Signed Q32.32 multiply and ties-to-even Round; preserve signed wrapping and intermediate order.",
+      "receipt": "arkpedia-native-fixed-point-review.json"
+    },
+    {
+      "id": "attributes",
+      "status": "static-disassembly-and-decompilation",
+      "summary": "clamp(((raw+sumAddition)*max(0,1+sumMultiplier)+sumFinalAddition)*productFinalScaler,range)"
+    },
+    {
+      "id": "penetration",
+      "status": "bounded-original-instruction-replay",
+      "summary": "Flat penetration precedes percentage penetration; physical vector returns 975 where current simulator gives 1000.",
+      "receipt": "arkpedia-native-mitigation-review.json"
+    },
+    {
+      "id": "attack-interval",
+      "status": "bounded-original-instruction-replay",
+      "summary": "Two FP divisions: BAT/(clamp(ASPD,10,600)/100); separate from global attribute floor."
+    },
+    {
+      "id": "sp-dispatch",
+      "status": "static-disassembly-and-decompilation",
+      "summary": "SP controller consumes whole timer periods; mask bits dispatch periodic, attack/heal output and damage-taken recovery."
+    },
+    {
+      "id": "periodic-timer",
+      "status": "bounded-original-instruction-replay",
+      "summary": "Strict remainingRaw < 42950 readiness; multiple-period consumption retains overshoot."
+    },
+    {
+      "id": "battle-quantum",
+      "status": "unresolved",
+      "summary": "Delta FP getter and initializer found; runtime setter, normal tick size and full update order still needed."
+    }
+  ],
+  "limitations": [
+    "No live game, hotfix selection or frame parity observed.",
+    "No claim of complete per-operator, enemy, ally, stage or skill implementation.",
+    "Input getter/class-init stubs restrict replay scope; see replay receipts.",
+    "Focused Ghidra labels and scalar returns are analyst hints; inferred pseudocode can be wrong.",
+    "Opaque tables, active base/update ordering and source-version correspondence remain unresolved."
+  ],
+  "report": "docs/REA-COMPILED-COMBAT-REVIEW.md"
+}

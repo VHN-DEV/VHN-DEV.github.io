@@ -1,0 +1,3519 @@
+{
+  "schemaVersion": 1,
+  "scope": "Local EN Windows shipped declarations and serialized battle contracts; research only",
+  "runtimeAdmission": false,
+  "methodBodiesRecovered": false,
+  "runtimeParityVerified": false,
+  "sources": {
+    "binary": {
+      "path": "D:\\YostarGames\\Arknights_EN\\GameAssembly.dll",
+      "bytes": 141715432,
+      "sha256": "496be6f7bfe29f4b42c2a62269199e6fed697183086be773885fbe26474d8a26"
+    },
+    "metadata": {
+      "path": "D:\\YostarGames\\Arknights_EN\\Arknights_Data\\il2cpp_data\\Metadata\\global-metadata.dat",
+      "bytes": 43133088,
+      "sha256": "e3d37e4949b83c519c6dc7e2372da7675d17bd5979cebbbb8358b2581b819b11",
+      "metadataVersion": 29
+    },
+    "prefabIndex": {
+      "path": "E:\\Projects\\arkpedia-project\\arkpedia-stage-simulator\\.cache\\rea-arknights\\prefabs\\index.json",
+      "bytes": 8474844,
+      "sha256": "eb533eb4bbf3f92f1fc7db95dba0b7fd2478cb590042ea384b553abe815e7cb2"
+    },
+    "tableIndex": {
+      "path": "E:\\Projects\\arkpedia-project\\arkpedia-stage-simulator\\.cache\\rea-arknights\\table-index.json",
+      "bytes": 4071973,
+      "sha256": "ad72a15562f5ab1b69dcac4abd37b52e0483346119854acde729f2e4d48d6d5d"
+    },
+    "reaEvidence": {
+      "path": "E:\\Projects\\arkpedia-project\\arkpedia-stage-simulator\\.cache\\rea-arknights\\rea-evidence-final.json",
+      "bytes": 11242938,
+      "sha256": "f3fa58857ea6a69ddd23826d424115bcef83aa466565c921a3636293ef73a128"
+    },
+    "recordedSimulatorInventory": {
+      "path": "E:\\Projects\\arkpedia-project\\arkpedia-stage-simulator\\data\\arkpedia-content-inventory.json",
+      "bytes": 11047220,
+      "sha256": "e52957b16511f7d82f20ef813b480bd2084012744be53a434d9312663bb9fefe"
+    }
+  },
+  "counts": {
+    "bundles": 665,
+    "errors": 0,
+    "resolvedComponents": 123674,
+    "unresolvedComponents": 8,
+    "totalTypes": 47708,
+    "totalMethods": 299288,
+    "selectedTypes": 5843,
+    "selectedMethods": 40270,
+    "baseBuffTemplates": 8072,
+    "serializedActionTypes": 1404,
+    "tablePayloads": {
+      "selected": 7720,
+      "json": 3,
+      "levels": 7702,
+      "errors": 0
+    }
+  },
+  "validation": {
+    "passed": true,
+    "validator": "REA 7.0.0 shipped IL2CPP decoder, direct library validation; not an MCP Evidence record",
+    "metadataVersion": 29,
+    "metadataSha256": "e3d37e4949b83c519c6dc7e2372da7675d17bd5979cebbbb8358b2581b819b11",
+    "counts": {
+      "totalTypes": 47708,
+      "totalMethods": 299288,
+      "selectedTypes": 5843,
+      "selectedMethods": 40270
+    },
+    "checked": "All selected qualified type names, method names/ownership/counts and field names/ownership"
+  },
+  "findings": [
+    {
+      "id": "attack-release",
+      "scope": "Fang base prefab",
+      "evidence": {
+        "layer": "base",
+        "bundle": "charpack/char_123_fang.ab",
+        "bundleSha256": "89082a7f47122acb4dd7ca4299f3baf02aed1209cbf3aad7244bae01b15aea75",
+        "asset": "dyn/battle/prefabs/characters/char_123_fang.prefab",
+        "file": "CAB-be672e12fba89c4f5b3e6483ac946c71",
+        "pathId": "5413137256309353592",
+        "className": "Torappu.Battle.Abilities.MeleeAttack",
+        "ownerName": "Attack",
+        "observed": {
+          "_waitForAttackEvent": 1,
+          "_animKey": "Attack",
+          "_atkScale": 1.0,
+          "_atkScaleKey": "atk_scale",
+          "_damageType": 1
+        }
+      },
+      "implication": "Model cast, animation release and payload resolution separately; this flag supplies no release timestamp."
+    },
+    {
+      "id": "deployment-refund",
+      "scope": "Fang base prefab",
+      "evidence": {
+        "layer": "base",
+        "bundle": "charpack/char_123_fang.ab",
+        "bundleSha256": "89082a7f47122acb4dd7ca4299f3baf02aed1209cbf3aad7244bae01b15aea75",
+        "asset": "dyn/battle/prefabs/characters/char_123_fang.prefab",
+        "file": "CAB-be672e12fba89c4f5b3e6483ac946c71",
+        "pathId": "-1428129268800983944",
+        "className": "Torappu.Battle.Character",
+        "ownerName": "char_123_fang",
+        "observed": {
+          "_withdrawCostRecoverRatio": 0.5,
+          "_maxWithdrawCostRatioOfRawCost": 1.0,
+          "_occupiedRemainingCharacterCnt": 1,
+          "_clearProjectileWhenDead": 0
+        }
+      },
+      "implication": "Keep per-prefab refund, deployment-slot and projectile-lifetime policies; rounding and effective cost need native/runtime evidence."
+    },
+    {
+      "id": "skill-lifecycle",
+      "scope": "Shared charge-cost skill base prefab",
+      "evidence": {
+        "layer": "base",
+        "bundle": "battle/prefabs/[uc]skills.ab",
+        "bundleSha256": "133585b688294300107c8beea266735d37e1e32eb8cca32da1eee92af8f6fa66",
+        "asset": "dyn/battle/prefabs/[uc]skills/skcom_charge_cost.prefab",
+        "file": "CAB-e39773c4d1462aefe0ea30134bbccdbb",
+        "pathId": "3979891889401195465",
+        "className": "Torappu.Battle.CastSkill",
+        "ownerName": "skcom_charge_cost",
+        "observed": {
+          "_allowSpRecoveryWhenAffecting": 0,
+          "_allowNoTarget": 1,
+          "_canCastWithNoSp": 0,
+          "_canCastDuringBorn": 1,
+          "_canUseInAbnormalState": 0
+        }
+      },
+      "implication": "Skill activation, SP recovery, deployment state and target requirements are separate policies."
+    },
+    {
+      "id": "charge_cost",
+      "scope": "Base serialized buff template",
+      "evidence": {
+        "bundle": "config/buff_template_holder.ab",
+        "bundleSha256": "9c59477a3ed6d92b1ad13bdae9441a6e79ca932c19d6c90eec871805b0dd2d97",
+        "file": "CAB-7983df61b3ae63c96fb4e076fc3d80af",
+        "pathId": "6070581171229484677",
+        "templateKey": "charge_cost",
+        "eventActions": [
+          {
+            "eventKey": 0,
+            "actions": [
+              {
+                "_sourceType": "SOURCE",
+                "_forceToDisplayNumber": false,
+                "_forceToDisplayNegativeNumber": false,
+                "_blackboardKey": "cost",
+                "$type": "Torappu.Battle.Action.Nodes+ModifyCost"
+              }
+            ]
+          }
+        ]
+      },
+      "implication": "Use the exact action type, blackboard keys and flags; numeric event keys require a verified enum map."
+    },
+    {
+      "id": "periodic_damage",
+      "scope": "Base serialized buff template",
+      "evidence": {
+        "bundle": "config/buff_template_holder.ab",
+        "bundleSha256": "9c59477a3ed6d92b1ad13bdae9441a6e79ca932c19d6c90eec871805b0dd2d97",
+        "file": "CAB-7983df61b3ae63c96fb4e076fc3d80af",
+        "pathId": "6070581171229484677",
+        "templateKey": "periodic_damage",
+        "eventActions": [
+          {
+            "eventKey": 2,
+            "actions": [
+              {
+                "_damageType": "PURE",
+                "_damageKey": "damage",
+                "_ignoreForSp": true,
+                "_damageWithoutModify": false,
+                "_attackType": "BUFF",
+                "_isEnvDamage": true,
+                "_isUndeadable": false,
+                "_ignoreCancelReasonMask": "NONE",
+                "_instantKillLikeDamage": false,
+                "_isNotChangeableValue": false,
+                "_multiplierByKey": false,
+                "_multiplierKey": "cnt",
+                "$type": "Torappu.Battle.Action.Nodes+NoSourceDamage"
+              }
+            ]
+          }
+        ]
+      },
+      "implication": "Use the exact action type, blackboard keys and flags; numeric event keys require a verified enum map."
+    },
+    {
+      "id": "stage-ally",
+      "scope": "Shieldguard base prefab",
+      "evidence": {
+        "layer": "base",
+        "bundle": "pkgrps/btl_pfb_tokens_0.ab",
+        "bundleSha256": "10241b47b71d368afd96c3bb8bf41914c9f5178d0a24998ff0379b6e9941eecc",
+        "asset": "dyn/battle/prefabs/[uc]tokens/trap_024_npcsld.prefab",
+        "file": "CAB-f68700761ef4b9b267b0af89309727d6",
+        "pathId": "-8203395587357246952",
+        "className": "Torappu.Battle.Trap",
+        "ownerName": "trap_024_npcsld",
+        "observed": {
+          "_sideType": 1,
+          "_category": 1,
+          "_occupiedRemainingCharacterCnt": 0,
+          "_withdrawable": 0,
+          "_blockRadiusSquare": 0.5
+        }
+      },
+      "implication": "Stage allies need explicit faction, capacity, withdrawal, block geometry, healing and ability policies; do not infer them from operator or enemy IDs."
+    },
+    {
+      "id": "patriot",
+      "scope": "Base prefab hierarchy",
+      "evidence": {
+        "layer": "base",
+        "bundle": "battle/enm_pfb_17.ab",
+        "bundleSha256": "645f957d50c72c690e22d85eb974f0e54efc051987dc81f188e8b1d03070fc02",
+        "asset": "dyn/battle/prefabs/enemies/enemy_1506_patrt.prefab",
+        "file": "CAB-a4a7bee43932d4710a58df03a50dfa6f",
+        "pathId": "8428315212645394634",
+        "className": "Torappu.Battle.Enemy",
+        "ownerName": "enemy_1506_patrt",
+        "observed": {
+          "_sideTypeIndex": 1,
+          "_modes": [
+            {
+              "m_FileID": 0,
+              "m_PathID": "-8716652573103494966"
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": "1072468820341876938"
+            }
+          ],
+          "_blockVolume": 1,
+          "_canNotExit": 0
+        }
+      },
+      "modes": [
+        {
+          "pathId": "-8716652573103494966",
+          "name": "Default"
+        },
+        {
+          "pathId": "1072468820341876938",
+          "name": "Rage"
+        }
+      ],
+      "skills": [
+        {
+          "pathId": "-5826843594530166582",
+          "name": "ThrowSpear[Rage]"
+        },
+        {
+          "pathId": "3628287661756508362",
+          "name": "Immo[Rage]"
+        },
+        {
+          "pathId": "7561608234965264586",
+          "name": "immo_trigger[reborning]"
+        }
+      ],
+      "implication": "Retain mode and skill controllers; stage configuration and live dispatch determine which actually execute."
+    },
+    {
+      "id": "friendly-talulah",
+      "scope": "Base prefab hierarchy",
+      "evidence": {
+        "layer": "base",
+        "bundle": "battle/enm_pfb_20.ab",
+        "bundleSha256": "5cd7d2bfe7b79072a44ef8fbe0216ee64ba402350cedb071d19a1bd999b28278",
+        "asset": "dyn/battle/prefabs/enemies/enemy_3002_ftrtal.prefab",
+        "file": "CAB-d6fd4ca05b8201d765eb078efa151e40",
+        "pathId": "7017632837842689317",
+        "className": "Torappu.Battle.Enemy",
+        "ownerName": "enemy_3002_ftrtal",
+        "observed": {
+          "_sideTypeIndex": 2,
+          "_modes": [
+            {
+              "m_FileID": 0,
+              "m_PathID": "377055819418492197"
+            },
+            {
+              "m_FileID": 0,
+              "m_PathID": "-2705124679166993115"
+            }
+          ],
+          "_blockVolume": 1,
+          "_canNotExit": 0
+        }
+      },
+      "modes": [
+        {
+          "pathId": "-2705124679166993115",
+          "name": "HalfState"
+        },
+        {
+          "pathId": "377055819418492197",
+          "name": "Default"
+        }
+      ],
+      "skills": [
+        {
+          "pathId": "-8608583560617665243",
+          "name": "DanceFire"
+        },
+        {
+          "pathId": "-6154530056860082907",
+          "name": "DragonFire[Half]"
+        },
+        {
+          "pathId": "-547265860425949915",
+          "name": "DragonFire"
+        },
+        {
+          "pathId": "4014181261663198501",
+          "name": "DanceFire[Half]"
+        }
+      ],
+      "implication": "Retain mode and skill controllers; stage configuration and live dispatch determine which actually execute."
+    }
+  ],
+  "compiledCodeEntryPoints": [
+    {
+      "name": "Torappu.LevelData+WaveData+FragmentData+ActionData",
+      "metadataOffset": 36553104,
+      "token": "0x0200114f",
+      "fields": [
+        "actionType",
+        "managedByScheduler",
+        "key",
+        "count",
+        "preDelay",
+        "interval",
+        "useExtraRoute",
+        "routeIndex",
+        "blockFragment",
+        "autoPreviewRoute",
+        "autoDisplayEnemyInfo",
+        "isUnharmfulAndAlwaysCountAsKilled",
+        "hiddenGroup",
+        "randomSpawnGroupKey",
+        "randomSpawnGroupPackKey",
+        "randomType",
+        "refreshType",
+        "weight",
+        "dontBlockWave",
+        "forceBlockWaveInBranch",
+        "isValid",
+        "notCountInTotal",
+        "extraMeta",
+        "actionId"
+      ],
+      "methods": [
+        {
+          "name": "OnAllocate",
+          "token": "0x06007284",
+          "metadataOffset": 11326872
+        },
+        {
+          "name": "OnRecycle",
+          "token": "0x06007285",
+          "metadataOffset": 11326904
+        },
+        {
+          "name": "get_weightValue",
+          "token": "0x06007286",
+          "metadataOffset": 11326936
+        },
+        {
+          "name": "Duplicate",
+          "token": "0x06007287",
+          "metadataOffset": 11326968
+        },
+        {
+          "name": ".ctor",
+          "token": "0x06007288",
+          "metadataOffset": 11327000
+        }
+      ]
+    },
+    {
+      "name": "Torappu.LevelData+WaveData+FragmentData",
+      "metadataOffset": 36553280,
+      "token": "0x0200114e",
+      "fields": [
+        "preDelay",
+        "actions"
+      ],
+      "methods": [
+        {
+          "name": "Duplicate",
+          "token": "0x06007282",
+          "metadataOffset": 11326808
+        },
+        {
+          "name": ".ctor",
+          "token": "0x06007283",
+          "metadataOffset": 11326840
+        }
+      ]
+    },
+    {
+      "name": "Torappu.LevelData+WaveData",
+      "metadataOffset": 36553456,
+      "token": "0x0200114d",
+      "fields": [
+        "preDelay",
+        "postDelay",
+        "maxTimeWaitingForNextWave",
+        "fragments",
+        "advancedWaveTag"
+      ],
+      "methods": [
+        {
+          "name": "Duplicate",
+          "token": "0x06007280",
+          "metadataOffset": 11326744
+        },
+        {
+          "name": ".ctor",
+          "token": "0x06007281",
+          "metadataOffset": 11326776
+        }
+      ]
+    },
+    {
+      "name": "Torappu.LevelData+BranchData+PhaseData",
+      "metadataOffset": 36553632,
+      "token": "0x02001156",
+      "fields": [
+        "preDelay",
+        "actions",
+        "m_randomActionGroups",
+        "m_actionWithRandomSpawn",
+        "m_validActionPackKeys"
+      ],
+      "methods": [
+        {
+          "name": "get_randomActionGroups",
+          "token": "0x06007291",
+          "metadataOffset": 11327288
+        },
+        {
+          "name": "FetchActionsWithRandomSpawn",
+          "token": "0x06007292",
+          "metadataOffset": 11327320
+        },
+        {
+          "name": "GetEnemiesCnt",
+          "token": "0x06007293",
+          "metadataOffset": 11327352
+        },
+        {
+          "name": "Duplicate",
+          "token": "0x06007294",
+          "metadataOffset": 11327384
+        },
+        {
+          "name": ".ctor",
+          "token": "0x06007295",
+          "metadataOffset": 11327416
+        }
+      ]
+    },
+    {
+      "name": "Torappu.LevelData+BranchData",
+      "metadataOffset": 36553808,
+      "token": "0x02001155",
+      "fields": [
+        "phases"
+      ],
+      "methods": [
+        {
+          "name": "Duplicate",
+          "token": "0x0600728f",
+          "metadataOffset": 11327224
+        },
+        {
+          "name": ".ctor",
+          "token": "0x06007290",
+          "metadataOffset": 11327256
+        }
+      ]
+    },
+    {
+      "name": "Torappu.LevelData",
+      "metadataOffset": 36554688,
+      "token": "0x02001144",
+      "fields": [
+        "options",
+        "levelId",
+        "mapId",
+        "bgmEvent",
+        "environmentSe",
+        "mapData",
+        "tilesDisallowToLocate",
+        "runes",
+        "optionalRunes",
+        "globalBuffs",
+        "routes",
+        "extraRoutes",
+        "enemies",
+        "enemyDbRefs",
+        "waves",
+        "branches",
+        "predefines",
+        "hardPredefines",
+        "excludeCharIdList",
+        "randomSeed",
+        "operaConfig",
+        "cameraPlugin",
+        "runtimeData"
+      ],
+      "methods": [
+        {
+          "name": "GetSceneName",
+          "token": "0x06007275",
+          "metadataOffset": 11326392
+        },
+        {
+          "name": ".ctor",
+          "token": "0x06007276",
+          "metadataOffset": 11326424
+        }
+      ]
+    },
+    {
+      "name": "Torappu.Battle.Attributes",
+      "metadataOffset": 36944088,
+      "token": "0x020022a7",
+      "fields": [
+        "m_abnormalFlagModifiers",
+        "m_attributeModifiers",
+        "m_abnormalFlagsCounter",
+        "m_abnormalImmuneCounter",
+        "m_abnormalAntiCounter",
+        "m_abnormalComboMgr",
+        "m_rawData",
+        "m_dataRange",
+        "m_cachedData",
+        "m_overrideDataRange",
+        "m_dirtyMask",
+        "onAttributeMarkedDirty",
+        "onAbnormalFlagDirty",
+        "onAbnormalComboDirty"
+      ],
+      "methods": [
+        {
+          "name": "get_rawData",
+          "token": "0x0600d9c2",
+          "metadataOffset": 12172632
+        },
+        {
+          "name": ".ctor",
+          "token": "0x0600d9c3",
+          "metadataOffset": 12172664
+        },
+        {
+          "name": ".ctor",
+          "token": "0x0600d9c4",
+          "metadataOffset": 12172696
+        },
+        {
+          "name": "Reset",
+          "token": "0x0600d9c5",
+          "metadataOffset": 12172728
+        },
+        {
+          "name": "OverwriteRawData",
+          "token": "0x0600d9c6",
+          "metadataOffset": 12172760
+        },
+        {
+          "name": "OverrideDataRange",
+          "token": "0x0600d9c7",
+          "metadataOffset": 12172792
+        },
+        {
+          "name": "ClearDataRangeOverride",
+          "token": "0x0600d9c8",
+          "metadataOffset": 12172824
+        },
+        {
+          "name": "OverwriteAllAttributesRawData",
+          "token": "0x0600d9c9",
+          "metadataOffset": 12172856
+        },
+        {
+          "name": "AddModifier",
+          "token": "0x0600d9ca",
+          "metadataOffset": 12172888
+        },
+        {
+          "name": "RemoveModifier",
+          "token": "0x0600d9cb",
+          "metadataOffset": 12172920
+        },
+        {
+          "name": "AddModifierToSingleAttribute",
+          "token": "0x0600d9cc",
+          "metadataOffset": 12172952
+        },
+        {
+          "name": "GetValue",
+          "token": "0x0600d9cd",
+          "metadataOffset": 12172984
+        },
+        {
+          "name": "GetRawValue",
+          "token": "0x0600d9ce",
+          "metadataOffset": 12173016
+        },
+        {
+          "name": "GetValueRoundToInt",
+          "token": "0x0600d9cf",
+          "metadataOffset": 12173048
+        },
+        {
+          "name": "GetAbnormalFlag",
+          "token": "0x0600d9d0",
+          "metadataOffset": 12173080
+        },
+        {
+          "name": "GetAbnormalImmune",
+          "token": "0x0600d9d1",
+          "metadataOffset": 12173112
+        },
+        {
+          "name": "GetAbnormalCombo",
+          "token": "0x0600d9d2",
+          "metadataOffset": 12173144
+        },
+        {
+          "name": "GetAbnormalAnti",
+          "token": "0x0600d9d3",
+          "metadataOffset": 12173176
+        },
+        {
+          "name": "GetAbnormalFlagWithImmune",
+          "token": "0x0600d9d4",
+          "metadataOffset": 12173208
+        },
+        {
+          "name": "GetAbnormalFlagWithImmuneFlag",
+          "token": "0x0600d9d5",
+          "metadataOffset": 12173240
+        },
+        {
+          "name": "GetAbnormalFlagWithImmuneCombo",
+          "token": "0x0600d9d6",
+          "metadataOffset": 12173272
+        },
+        {
+          "name": "MarkAttributeDirty",
+          "token": "0x0600d9d7",
+          "metadataOffset": 12173304
+        },
+        {
+          "name": "MarkAttributesDirty",
+          "token": "0x0600d9d8",
+          "metadataOffset": 12173336
+        },
+        {
+          "name": "CheckAbnormalImmune",
+          "token": "0x0600d9d9",
+          "metadataOffset": 12173368
+        },
+        {
+          "name": "CheckAbnormalComboImmune",
+          "token": "0x0600d9da",
+          "metadataOffset": 12173400
+        },
+        {
+          "name": "Dump",
+          "token": "0x0600d9db",
+          "metadataOffset": 12173432
+        },
+        {
+          "name": "_CalculateAttributeValue",
+          "token": "0x0600d9dc",
+          "metadataOffset": 12173464
+        },
+        {
+          "name": "GetMinValue",
+          "token": "0x0600d9dd",
+          "metadataOffset": 12173496
+        },
+        {
+          "name": "GetMaxValue",
+          "token": "0x0600d9de",
+          "metadataOffset": 12173528
+        },
+        {
+          "name": "_MarkAbnormalFlagDirty",
+          "token": "0x0600d9df",
+          "metadataOffset": 12173560
+        },
+        {
+          "name": "_MarkAbnormalComboDirty",
+          "token": "0x0600d9e0",
+          "metadataOffset": 12173592
+        },
+        {
+          "name": "_CalculateAbnormalDirtyByModifier",
+          "token": "0x0600d9e1",
+          "metadataOffset": 12173624
+        }
+      ]
+    },
+    {
+      "name": "Torappu.Battle.Buff",
+      "metadataOffset": 36949368,
+      "token": "0x020022e1",
+      "fields": [
+        "s_globalCounter",
+        "ABFLAGS_IS_AUTO_STATUS_RESISTABLE",
+        "ABFLAGS_ABLE_TO_BE_RESISTED",
+        "INFINITY_TIME",
+        "EVENT_NUM",
+        "m_container",
+        "m_source",
+        "m_ability",
+        "m_sourceProjectile",
+        "m_attributeMultipliers",
+        "m_attributeAdditions",
+        "m_attributeFinalAdditions",
+        "m_attributeFinalScalers",
+        "m_data",
+        "m_lifeTime",
+        "m_remainingTime",
+        "m_existingTime",
+        "m_triggerCnt",
+        "m_stackCnt",
+        "m_maxValidStackCnt",
+        "m_refreshRemainingTimeWhenStackMax",
+        "m_clearAllStackCntWhenTimeUp",
+        "m_triggerTimer",
+        "m_actions",
+        "m_blackboard",
+        "m_runtimeAttributesSnapshot",
+        "m_isDurableBuff",
+        "m_isDamageMissable",
+        "m_isSilenceable",
+        "m_isStunnable",
+        "m_isFreezable",
+        "m_isStatusResistable",
+        "m_canSlowDown",
+        "m_isLevitatable",
+        "m_started",
+        "m_isFinished",
+        "m_isActuallyFinished",
+        "m_needRemove",
+        "m_isActuallyEnabled",
+        "m_isLateEnabled",
+        "m_isManuallyEnabled",
+        "m_isValid",
+        "m_isEpBreakBuff",
+        "<key>k__BackingField",
+        "<overrideKey>k__BackingField",
+        "<instanceUid>k__BackingField",
+        "<priority>k__BackingField",
+        "<attributeMask>k__BackingField",
+        "<abnormalFlagMask>k__BackingField",
+        "<abnormalImmuneMask>k__BackingField",
+        "<abnormalAntiMask>k__BackingField",
+        "<abnormalComboMask>k__BackingField",
+        "<abnormalComboImmuneMask>k__BackingField",
+        "<effectKey>k__BackingField",
+        "<enableInitDirectionFromSource>k__BackingField",
+        "<onEventPriority>k__BackingField",
+        "<audioSignal>k__BackingField",
+        "<triggerable>k__BackingField",
+        "m_derivedBuffs",
+        "m_shieldMask",
+        "<hasShield>k__BackingField",
+        "__Hotfix0_get_key",
+        "__Hotfix0_set_key",
+        "__Hotfix0_get_overrideKey",
+        "__Hotfix0_set_overrideKey",
+        "__Hotfix0_get_instanceUid",
+        "__Hotfix0_set_instanceUid",
+        "__Hotfix0_get_priority",
+        "__Hotfix0_set_priority",
+        "__Hotfix0_get_triggerCnt",
+        "__Hotfix0_get_owner",
+        "__Hotfix0_get_source",
+        "__Hotfix0_get_sourceProjectile",
+        "__Hotfix0_get_context",
+        "__Hotfix0_get_attributeMask",
+        "__Hotfix0_set_attributeMask",
+        "__Hotfix0_get_abnormalFlagMask",
+        "__Hotfix0_set_abnormalFlagMask",
+        "__Hotfix0_get_abnormalImmuneMask",
+        "__Hotfix0_set_abnormalImmuneMask",
+        "__Hotfix0_get_abnormalAntiMask",
+        "__Hotfix0_set_abnormalAntiMask",
+        "__Hotfix0_get_abnormalComboMask",
+        "__Hotfix0_set_abnormalComboMask",
+        "__Hotfix0_get_abnormalComboImmuneMask",
+        "__Hotfix0_set_abnormalComboImmuneMask",
+        "__Hotfix0_get_blackboard",
+        "__Hotfix0_get_runtimeAttributesSnapshot",
+        "__Hotfix0_get_lifeTime",
+        "__Hotfix0_get_remainingTime",
+        "__Hotfix0_get_existingTime",
+        "__Hotfix0_get_remainingRatio",
+        "__Hotfix0_get_triggerInterval",
+        "__Hotfix0_get_triggerTimer",
+        "__Hotfix0_get_effectKey",
+        "__Hotfix0_set_effectKey",
+        "__Hotfix0_get_enableInitDirectionFromSource",
+        "__Hotfix0_set_enableInitDirectionFromSource",
+        "__Hotfix0_get_onEventPriority",
+        "__Hotfix0_set_onEventPriority",
+        "__Hotfix0_get_audioSignal",
+        "__Hotfix0_set_audioSignal",
+        "__Hotfix0_get_ability",
+        "__Hotfix0_get_triggerable",
+        "__Hotfix0_set_triggerable",
+        "__Hotfix0_get_derivedBuffs",
+        "__Hotfix0_get_isEnabled",
+        "__Hotfix0_set_isEnabled",
+        "__Hotfix0_get_isFinished",
+        "__Hotfix0_get_needRemove",
+        "__Hotfix0_set_needRemove",
+        "__Hotfix0_get_isFinishedOrDisabled",
+        "__Hotfix0_get_stackCnt",
+        "__Hotfix0_get_validStackCnt",
+        "__Hotfix0_get_overridableStackCnt",
+        "__Hotfix0_get_isValid",
+        "__Hotfix0_get_isStatusResistable",
+        "__Hotfix0_CompareTo",
+        "_c__Hotfix0_ctor",
+        "__Hotfix0__IsActionValid",
+        "__Hotfix0_Reset",
+        "__Hotfix0_GetValue",
+        "__Hotfix0__ResetTriggerTimer",
+        "__Hotfix0_Trigger",
+        "__Hotfix0_OverrideEffectKey",
+        "__Hotfix0_MarkFinish",
+        "__Hotfix0_DecStackCntOrMarkFinish",
+        "__Hotfix0__SetAttributeModifier",
+        "__Hotfix1__SetAttributeModifier",
+        "__Hotfix0_TryUpdateAttributeModifier",
+        "__Hotfix1_TryUpdateAttributeModifier",
+        "__Hotfix2_TryUpdateAttributeModifier",
+        "__Hotfix3_TryUpdateAttributeModifier",
+        "__Hotfix4_TryUpdateAttributeModifier",
+        "__Hotfix0_CheckAttributeModifier",
+        "__Hotfix0_ToString",
+        "__Hotfix0_FetchDuration",
+        "__Hotfix0_AddDerivedBuffSafe",
+        "__Hotfix0_ForceSetLifeTimeAndRemainingTime_Unsafe",
+        "__Hotfix0_OnAllocate",
+        "__Hotfix0_OnRecycle",
+        "__Hotfix0_OnEnable",
+        "__Hotfix0_OnDisable",
+        "__Hotfix0_OnStart",
+        "__Hotfix0_OnFinish",
+        "__Hotfix0_OnTrigger",
+        "__Hotfix0_OnTick",
+        "__Hotfix0_OnLateTick",
+        "__Hotfix0_AddDerivedBuff",
+        "__Hotfix0_ContainsAnyDerivedBuff",
+        "__Hotfix0_ContainsDerivedBuff",
+        "__Hotfix0_OnOwnerBorn",
+        "__Hotfix0_OnOwnerPostBorn",
+        "__Hotfix0_OnOwnerLocate",
+        "__Hotfix0_OnOwnerFinish",
+        "__Hotfix0_OnOwnerReborn",
+        "__Hotfix0_OnOwnerDying",
+        "__Hotfix0_OnGameOver",
+        "__Hotfix0_OnBeforeApplyingModifier",
+        "__Hotfix0_OnApplyingModifier",
+        "__Hotfix0_OnAppliedModifier",
+        "__Hotfix0_OnApplyingSkippedModifier",
+        "__Hotfix0_OnOutputModifier",
+        "__Hotfix0_OnBeforeTargetApplyModifier",
+        "__Hotfix0_OnAfterOutputDamage",
+        "__Hotfix0_OnAfterOutputHeal",
+        "__Hotfix0_OnAfterOutputElementDamage",
+        "__Hotfix0_OnCalculateCachedProjectileDamage",
+        "__Hotfix0_OnCalculateDamage",
+        "__Hotfix0_OnAfterCalculateDamage",
+        "__Hotfix0_OnBeingCalculateDamage",
+        "__Hotfix0_OnTakeDamage",
+        "__Hotfix0_OnTakeEPDamage",
+        "__Hotfix0_OnOutputDamage",
+        "__Hotfix0_OnOutputAtkOrHeal",
+        "__Hotfix0_OnOutputAtkOrHealEachSpell",
+        "__Hotfix0_OnEvadeDamage",
+        "__Hotfix0_OnBlockDamage",
+        "__Hotfix0_OnTargetKilled",
+        "__Hotfix0_OnAbilityStart",
+        "__Hotfix0_OnOtherBuffStart",
+        "__Hotfix0_OnAbilityFinish",
+        "__Hotfix0_OnBeforeAbilitySpellOn",
+        "__Hotfix0_OnAbilitySpellOn",
+        "__Hotfix0_OnAbilityCastOnTarget",
+        "__Hotfix0_OnSkillStart",
+        "__Hotfix0_OnToggleSkillStart",
+        "__Hotfix0_OnSkillRetriggered",
+        "__Hotfix0_OnSkillCastSucceed",
+        "__Hotfix0_OnSkillFinish",
+        "__Hotfix0_OnBeforeAttack",
+        "__Hotfix0_OnAfterAttack",
+        "__Hotfix0_OnBeforeTrySetHpZero",
+        "__Hotfix0_OnPostTrySetHpZero",
+        "__Hotfix0_OnBeforeTrySetEpZero",
+        "__Hotfix0_OnBeforeDisappear",
+        "__Hotfix0_OnBeforeAppear",
+        "__Hotfix0_OnOwnerAbnormalFlagDirty",
+        "__Hotfix0_OnOwnerBlockeeChanged",
+        "__Hotfix0_OnOwnerBlockModeChanged",
+        "__Hotfix0_OnCollideWithHighLand",
+        "__Hotfix0_OnBeforeExitUnbalancedState",
+        "__Hotfix0_OnEnterUnbalancedState",
+        "__Hotfix0_OnEnterMagicCircuit",
+        "__Hotfix0_OnLeaveMagicCircuit",
+        "__Hotfix0_OnAbilityInterrupted",
+        "__Hotfix0_OnOwnerRootTileChanged",
+        "__Hotfix0_OnOtherResistableBuffStart",
+        "__Hotfix0_OnEsOverZero",
+        "__Hotfix0_OnMotionModeChanged",
+        "__Hotfix0_OnDirectionChanged",
+        "__Hotfix0_OnBeforeDirectionChange",
+        "__Hotfix0_OnMakeEnemyUnbalanced",
+        "__Hotfix0_OnEnterLevitateState",
+        "__Hotfix0_OnEPBreakStart",
+        "__Hotfix0_OnBeforeEPBreakStart",
+        "__Hotfix0_OnEPBreakFinish",
+        "__Hotfix0_OnBeforeEPBreakFinish",
+        "__Hotfix0_OnBeforeExitLevitateState",
+        "__Hotfix0_OnEndPulling",
+        "__Hotfix0_OnBeforeFallDown",
+        "__Hotfix0_OnOwnerOverlapped",
+        "__Hotfix0_OnBossWaveWillStart",
+        "__Hotfix0_OnStageEnd",
+        "__Hotfix0_OnLegionModeDrawCard",
+        "__Hotfix0_OnLegionModeRefreshCard",
+        "__Hotfix0_OnSandboxOwnerResChanged",
+        "__Hotfix0_OnAutoChessModeChanged",
+        "__Hotfix0_OnEntityWillOverlap",
+        "__Hotfix0_OnOwnerBeforeDead",
+        "__Hotfix0_OnOwnerHpFull",
+        "__Hotfix0_OnUnitSwitchMode",
+        "__Hotfix0_OnPalsyOverflow",
+        "__Hotfix0_OnTriggerPalsy",
+        "__Hotfix0_CooperatePlayerDying",
+        "__Hotfix0_CooperatePlayerRevive",
+        "__Hotfix0_OnLegionModeDangerLevelRefresh",
+        "__Hotfix0_OnHalfIdleTrapCheckUpgrade",
+        "__Hotfix0_OnHalfIdleKawaPolluted",
+        "__Hotfix0_OnHalfIdleKawaCleaned",
+        "__Hotfix0_HalfIdleGainEquip",
+        "__Hotfix0_HalfIdleGainTrap",
+        "__Hotfix0_OnProjectileSelectTargets",
+        "__Hotfix0_OnSandboxV3ResourceCntChange",
+        "__Hotfix0_OnBlockCntChanged",
+        "__Hotfix0_OnSandboxV3RecipeChanged",
+        "__Hotfix0__RunActions",
+        "__Hotfix0__LoadAttributesModifier",
+        "__Hotfix0_CheckAbnormalFlagAnti",
+        "__Hotfix0_TakeSnapshotToBuffAttribute",
+        "__Hotfix0__ModifyLifeTimeFinally",
+        "__Hotfix0__LoadActions",
+        "__Hotfix0__MarkAttributeDirty",
+        "__Hotfix0__CalcAbnormalMask",
+        "__Hotfix0__CalcAbnormalCombo",
+        "__Hotfix0__CalculatePriority",
+        "__Hotfix0__DoUpdateStack",
+        "__Hotfix0__AddStack",
+        "__Hotfix0__FillRemainingTimeWhenStackMax",
+        "__Hotfix0__FillRemainingTime",
+        "__Hotfix0__ExtendRemainingTime",
+        "__Hotfix0__UpdateIsEnabledIfNotFinished",
+        "__Hotfix0__InitIsStatusResistable",
+        "__Hotfix0__InitCanSlowDown",
+        "__Hotfix0__InitIsEpBreakBuff",
+        "__Hotfix0__AutoCalcIsStatusResistable",
+        "__Hotfix0__PreprocessDeltaTime",
+        "__Hotfix0_FinishDerivedBuff",
+        "__Hotfix0_ClearDerivedBuffsIfNot",
+        "__Hotfix0__UpdateOverrideMap",
+        "__Hotfix0_get_hasShield",
+        "__Hotfix0_set_hasShield",
+        "__Hotfix0_CalculateShieldData",
+        "__Hotfix0__InitShieldSource"
+      ],
+      "methods": [
+        {
+          "name": "get_key",
+          "token": "0x0600dcbd",
+          "metadataOffset": 12197048
+        },
+        {
+          "name": "set_key",
+          "token": "0x0600dcbe",
+          "metadataOffset": 12197080
+        },
+        {
+          "name": "get_overrideKey",
+          "token": "0x0600dcbf",
+          "metadataOffset": 12197112
+        },
+        {
+          "name": "set_overrideKey",
+          "token": "0x0600dcc0",
+          "metadataOffset": 12197144
+        },
+        {
+          "name": "get_instanceUid",
+          "token": "0x0600dcc1",
+          "metadataOffset": 12197176
+        },
+        {
+          "name": "set_instanceUid",
+          "token": "0x0600dcc2",
+          "metadataOffset": 12197208
+        },
+        {
+          "name": "get_priority",
+          "token": "0x0600dcc3",
+          "metadataOffset": 12197240
+        },
+        {
+          "name": "set_priority",
+          "token": "0x0600dcc4",
+          "metadataOffset": 12197272
+        },
+        {
+          "name": "get_triggerCnt",
+          "token": "0x0600dcc5",
+          "metadataOffset": 12197304
+        },
+        {
+          "name": "get_owner",
+          "token": "0x0600dcc6",
+          "metadataOffset": 12197336
+        },
+        {
+          "name": "get_source",
+          "token": "0x0600dcc7",
+          "metadataOffset": 12197368
+        },
+        {
+          "name": "get_sourceProjectile",
+          "token": "0x0600dcc8",
+          "metadataOffset": 12197400
+        },
+        {
+          "name": "get_context",
+          "token": "0x0600dcc9",
+          "metadataOffset": 12197432
+        },
+        {
+          "name": "get_attributeMask",
+          "token": "0x0600dcca",
+          "metadataOffset": 12197464
+        },
+        {
+          "name": "set_attributeMask",
+          "token": "0x0600dccb",
+          "metadataOffset": 12197496
+        },
+        {
+          "name": "get_abnormalFlagMask",
+          "token": "0x0600dccc",
+          "metadataOffset": 12197528
+        },
+        {
+          "name": "set_abnormalFlagMask",
+          "token": "0x0600dccd",
+          "metadataOffset": 12197560
+        },
+        {
+          "name": "get_abnormalImmuneMask",
+          "token": "0x0600dcce",
+          "metadataOffset": 12197592
+        },
+        {
+          "name": "set_abnormalImmuneMask",
+          "token": "0x0600dccf",
+          "metadataOffset": 12197624
+        },
+        {
+          "name": "get_abnormalAntiMask",
+          "token": "0x0600dcd0",
+          "metadataOffset": 12197656
+        },
+        {
+          "name": "set_abnormalAntiMask",
+          "token": "0x0600dcd1",
+          "metadataOffset": 12197688
+        },
+        {
+          "name": "get_abnormalComboMask",
+          "token": "0x0600dcd2",
+          "metadataOffset": 12197720
+        },
+        {
+          "name": "set_abnormalComboMask",
+          "token": "0x0600dcd3",
+          "metadataOffset": 12197752
+        },
+        {
+          "name": "get_abnormalComboImmuneMask",
+          "token": "0x0600dcd4",
+          "metadataOffset": 12197784
+        },
+        {
+          "name": "set_abnormalComboImmuneMask",
+          "token": "0x0600dcd5",
+          "metadataOffset": 12197816
+        },
+        {
+          "name": "get_blackboard",
+          "token": "0x0600dcd6",
+          "metadataOffset": 12197848
+        },
+        {
+          "name": "get_runtimeAttributesSnapshot",
+          "token": "0x0600dcd7",
+          "metadataOffset": 12197880
+        },
+        {
+          "name": "get_lifeTime",
+          "token": "0x0600dcd8",
+          "metadataOffset": 12197912
+        },
+        {
+          "name": "get_remainingTime",
+          "token": "0x0600dcd9",
+          "metadataOffset": 12197944
+        },
+        {
+          "name": "get_existingTime",
+          "token": "0x0600dcda",
+          "metadataOffset": 12197976
+        },
+        {
+          "name": "get_remainingRatio",
+          "token": "0x0600dcdb",
+          "metadataOffset": 12198008
+        },
+        {
+          "name": "get_triggerInterval",
+          "token": "0x0600dcdc",
+          "metadataOffset": 12198040
+        },
+        {
+          "name": "get_triggerTimer",
+          "token": "0x0600dcdd",
+          "metadataOffset": 12198072
+        },
+        {
+          "name": "get_effectKey",
+          "token": "0x0600dcde",
+          "metadataOffset": 12198104
+        },
+        {
+          "name": "set_effectKey",
+          "token": "0x0600dcdf",
+          "metadataOffset": 12198136
+        },
+        {
+          "name": "get_enableInitDirectionFromSource",
+          "token": "0x0600dce0",
+          "metadataOffset": 12198168
+        },
+        {
+          "name": "set_enableInitDirectionFromSource",
+          "token": "0x0600dce1",
+          "metadataOffset": 12198200
+        },
+        {
+          "name": "get_onEventPriority",
+          "token": "0x0600dce2",
+          "metadataOffset": 12198232
+        },
+        {
+          "name": "set_onEventPriority",
+          "token": "0x0600dce3",
+          "metadataOffset": 12198264
+        },
+        {
+          "name": "get_audioSignal",
+          "token": "0x0600dce4",
+          "metadataOffset": 12198296
+        },
+        {
+          "name": "set_audioSignal",
+          "token": "0x0600dce5",
+          "metadataOffset": 12198328
+        },
+        {
+          "name": "get_ability",
+          "token": "0x0600dce6",
+          "metadataOffset": 12198360
+        },
+        {
+          "name": "get_triggerable",
+          "token": "0x0600dce7",
+          "metadataOffset": 12198392
+        },
+        {
+          "name": "set_triggerable",
+          "token": "0x0600dce8",
+          "metadataOffset": 12198424
+        },
+        {
+          "name": "get_derivedBuffs",
+          "token": "0x0600dce9",
+          "metadataOffset": 12198456
+        },
+        {
+          "name": "get_isEnabled",
+          "token": "0x0600dcea",
+          "metadataOffset": 12198488
+        },
+        {
+          "name": "set_isEnabled",
+          "token": "0x0600dceb",
+          "metadataOffset": 12198520
+        },
+        {
+          "name": "get_isFinished",
+          "token": "0x0600dcec",
+          "metadataOffset": 12198552
+        },
+        {
+          "name": "get_needRemove",
+          "token": "0x0600dced",
+          "metadataOffset": 12198584
+        },
+        {
+          "name": "set_needRemove",
+          "token": "0x0600dcee",
+          "metadataOffset": 12198616
+        },
+        {
+          "name": "get_isFinishedOrDisabled",
+          "token": "0x0600dcef",
+          "metadataOffset": 12198648
+        },
+        {
+          "name": "get_stackCnt",
+          "token": "0x0600dcf0",
+          "metadataOffset": 12198680
+        },
+        {
+          "name": "get_validStackCnt",
+          "token": "0x0600dcf1",
+          "metadataOffset": 12198712
+        },
+        {
+          "name": "get_overridableStackCnt",
+          "token": "0x0600dcf2",
+          "metadataOffset": 12198744
+        },
+        {
+          "name": "get_isValid",
+          "token": "0x0600dcf3",
+          "metadataOffset": 12198776
+        },
+        {
+          "name": "get_isStatusResistable",
+          "token": "0x0600dcf4",
+          "metadataOffset": 12198808
+        },
+        {
+          "name": "CompareTo",
+          "token": "0x0600dcf5",
+          "metadataOffset": 12198840
+        },
+        {
+          "name": ".ctor",
+          "token": "0x0600dcf6",
+          "metadataOffset": 12198872
+        },
+        {
+          "name": "_IsActionValid",
+          "token": "0x0600dcf7",
+          "metadataOffset": 12198904
+        },
+        {
+          "name": "Reset",
+          "token": "0x0600dcf8",
+          "metadataOffset": 12198936
+        },
+        {
+          "name": "GetValue",
+          "token": "0x0600dcf9",
+          "metadataOffset": 12198968
+        },
+        {
+          "name": "_ResetTriggerTimer",
+          "token": "0x0600dcfa",
+          "metadataOffset": 12199000
+        },
+        {
+          "name": "Trigger",
+          "token": "0x0600dcfb",
+          "metadataOffset": 12199032
+        },
+        {
+          "name": "OverrideEffectKey",
+          "token": "0x0600dcfc",
+          "metadataOffset": 12199064
+        },
+        {
+          "name": "MarkFinish",
+          "token": "0x0600dcfd",
+          "metadataOffset": 12199096
+        },
+        {
+          "name": "DecStackCntOrMarkFinish",
+          "token": "0x0600dcfe",
+          "metadataOffset": 12199128
+        },
+        {
+          "name": "_SetAttributeModifier",
+          "token": "0x0600dcff",
+          "metadataOffset": 12199160
+        },
+        {
+          "name": "_SetAttributeModifier",
+          "token": "0x0600dd00",
+          "metadataOffset": 12199192
+        },
+        {
+          "name": "TryUpdateAttributeModifier",
+          "token": "0x0600dd01",
+          "metadataOffset": 12199224
+        },
+        {
+          "name": "TryUpdateAttributeModifier",
+          "token": "0x0600dd02",
+          "metadataOffset": 12199256
+        },
+        {
+          "name": "TryUpdateAttributeModifier",
+          "token": "0x0600dd03",
+          "metadataOffset": 12199288
+        },
+        {
+          "name": "TryUpdateAttributeModifier",
+          "token": "0x0600dd04",
+          "metadataOffset": 12199320
+        },
+        {
+          "name": "TryUpdateAttributeModifier",
+          "token": "0x0600dd05",
+          "metadataOffset": 12199352
+        },
+        {
+          "name": "CheckAttributeModifier",
+          "token": "0x0600dd06",
+          "metadataOffset": 12199384
+        },
+        {
+          "name": "ToString",
+          "token": "0x0600dd07",
+          "metadataOffset": 12199416
+        },
+        {
+          "name": "FetchDuration",
+          "token": "0x0600dd08",
+          "metadataOffset": 12199448
+        },
+        {
+          "name": "AddDerivedBuffSafe",
+          "token": "0x0600dd09",
+          "metadataOffset": 12199480
+        },
+        {
+          "name": "ForceSetLifeTimeAndRemainingTime_Unsafe",
+          "token": "0x0600dd0a",
+          "metadataOffset": 12199512
+        },
+        {
+          "name": "OnAllocate",
+          "token": "0x0600dd0b",
+          "metadataOffset": 12199544
+        },
+        {
+          "name": "OnRecycle",
+          "token": "0x0600dd0c",
+          "metadataOffset": 12199576
+        },
+        {
+          "name": "OnEnable",
+          "token": "0x0600dd0d",
+          "metadataOffset": 12199608
+        },
+        {
+          "name": "OnDisable",
+          "token": "0x0600dd0e",
+          "metadataOffset": 12199640
+        },
+        {
+          "name": "OnStart",
+          "token": "0x0600dd0f",
+          "metadataOffset": 12199672
+        },
+        {
+          "name": "OnFinish",
+          "token": "0x0600dd10",
+          "metadataOffset": 12199704
+        },
+        {
+          "name": "OnTrigger",
+          "token": "0x0600dd11",
+          "metadataOffset": 12199736
+        },
+        {
+          "name": "OnTick",
+          "token": "0x0600dd12",
+          "metadataOffset": 12199768
+        },
+        {
+          "name": "OnLateTick",
+          "token": "0x0600dd13",
+          "metadataOffset": 12199800
+        },
+        {
+          "name": "AddDerivedBuff",
+          "token": "0x0600dd14",
+          "metadataOffset": 12199832
+        },
+        {
+          "name": "ContainsAnyDerivedBuff",
+          "token": "0x0600dd15",
+          "metadataOffset": 12199864
+        },
+        {
+          "name": "ContainsDerivedBuff",
+          "token": "0x0600dd16",
+          "metadataOffset": 12199896
+        },
+        {
+          "name": "OnOwnerBorn",
+          "token": "0x0600dd17",
+          "metadataOffset": 12199928
+        },
+        {
+          "name": "OnOwnerPostBorn",
+          "token": "0x0600dd18",
+          "metadataOffset": 12199960
+        },
+        {
+          "name": "OnOwnerLocate",
+          "token": "0x0600dd19",
+          "metadataOffset": 12199992
+        },
+        {
+          "name": "OnOwnerFinish",
+          "token": "0x0600dd1a",
+          "metadataOffset": 12200024
+        },
+        {
+          "name": "OnOwnerReborn",
+          "token": "0x0600dd1b",
+          "metadataOffset": 12200056
+        },
+        {
+          "name": "OnOwnerDying",
+          "token": "0x0600dd1c",
+          "metadataOffset": 12200088
+        },
+        {
+          "name": "OnGameOver",
+          "token": "0x0600dd1d",
+          "metadataOffset": 12200120
+        },
+        {
+          "name": "OnBeforeApplyingModifier",
+          "token": "0x0600dd1e",
+          "metadataOffset": 12200152
+        },
+        {
+          "name": "OnApplyingModifier",
+          "token": "0x0600dd1f",
+          "metadataOffset": 12200184
+        },
+        {
+          "name": "OnAppliedModifier",
+          "token": "0x0600dd20",
+          "metadataOffset": 12200216
+        },
+        {
+          "name": "OnApplyingSkippedModifier",
+          "token": "0x0600dd21",
+          "metadataOffset": 12200248
+        },
+        {
+          "name": "OnOutputModifier",
+          "token": "0x0600dd22",
+          "metadataOffset": 12200280
+        },
+        {
+          "name": "OnBeforeTargetApplyModifier",
+          "token": "0x0600dd23",
+          "metadataOffset": 12200312
+        },
+        {
+          "name": "OnAfterOutputDamage",
+          "token": "0x0600dd24",
+          "metadataOffset": 12200344
+        },
+        {
+          "name": "OnAfterOutputHeal",
+          "token": "0x0600dd25",
+          "metadataOffset": 12200376
+        },
+        {
+          "name": "OnAfterOutputElementDamage",
+          "token": "0x0600dd26",
+          "metadataOffset": 12200408
+        },
+        {
+          "name": "OnCalculateCachedProjectileDamage",
+          "token": "0x0600dd27",
+          "metadataOffset": 12200440
+        },
+        {
+          "name": "OnCalculateDamage",
+          "token": "0x0600dd28",
+          "metadataOffset": 12200472
+        },
+        {
+          "name": "OnAfterCalculateDamage",
+          "token": "0x0600dd29",
+          "metadataOffset": 12200504
+        },
+        {
+          "name": "OnBeingCalculateDamage",
+          "token": "0x0600dd2a",
+          "metadataOffset": 12200536
+        },
+        {
+          "name": "OnTakeDamage",
+          "token": "0x0600dd2b",
+          "metadataOffset": 12200568
+        },
+        {
+          "name": "OnTakeEPDamage",
+          "token": "0x0600dd2c",
+          "metadataOffset": 12200600
+        },
+        {
+          "name": "OnOutputDamage",
+          "token": "0x0600dd2d",
+          "metadataOffset": 12200632
+        },
+        {
+          "name": "OnOutputAtkOrHeal",
+          "token": "0x0600dd2e",
+          "metadataOffset": 12200664
+        },
+        {
+          "name": "OnOutputAtkOrHealEachSpell",
+          "token": "0x0600dd2f",
+          "metadataOffset": 12200696
+        },
+        {
+          "name": "OnEvadeDamage",
+          "token": "0x0600dd30",
+          "metadataOffset": 12200728
+        },
+        {
+          "name": "OnBlockDamage",
+          "token": "0x0600dd31",
+          "metadataOffset": 12200760
+        },
+        {
+          "name": "OnTargetKilled",
+          "token": "0x0600dd32",
+          "metadataOffset": 12200792
+        },
+        {
+          "name": "OnAbilityStart",
+          "token": "0x0600dd33",
+          "metadataOffset": 12200824
+        },
+        {
+          "name": "OnOtherBuffStart",
+          "token": "0x0600dd34",
+          "metadataOffset": 12200856
+        },
+        {
+          "name": "OnAbilityFinish",
+          "token": "0x0600dd35",
+          "metadataOffset": 12200888
+        },
+        {
+          "name": "OnBeforeAbilitySpellOn",
+          "token": "0x0600dd36",
+          "metadataOffset": 12200920
+        },
+        {
+          "name": "OnAbilitySpellOn",
+          "token": "0x0600dd37",
+          "metadataOffset": 12200952
+        },
+        {
+          "name": "OnAbilityCastOnTarget",
+          "token": "0x0600dd38",
+          "metadataOffset": 12200984
+        },
+        {
+          "name": "OnSkillStart",
+          "token": "0x0600dd39",
+          "metadataOffset": 12201016
+        },
+        {
+          "name": "OnToggleSkillStart",
+          "token": "0x0600dd3a",
+          "metadataOffset": 12201048
+        },
+        {
+          "name": "OnSkillRetriggered",
+          "token": "0x0600dd3b",
+          "metadataOffset": 12201080
+        },
+        {
+          "name": "OnSkillCastSucceed",
+          "token": "0x0600dd3c",
+          "metadataOffset": 12201112
+        },
+        {
+          "name": "OnSkillFinish",
+          "token": "0x0600dd3d",
+          "metadataOffset": 12201144
+        },
+        {
+          "name": "OnBeforeAttack",
+          "token": "0x0600dd3e",
+          "metadataOffset": 12201176
+        },
+        {
+          "name": "OnAfterAttack",
+          "token": "0x0600dd3f",
+          "metadataOffset": 12201208
+        },
+        {
+          "name": "OnBeforeTrySetHpZero",
+          "token": "0x0600dd40",
+          "metadataOffset": 12201240
+        },
+        {
+          "name": "OnPostTrySetHpZero",
+          "token": "0x0600dd41",
+          "metadataOffset": 12201272
+        },
+        {
+          "name": "OnBeforeTrySetEpZero",
+          "token": "0x0600dd42",
+          "metadataOffset": 12201304
+        },
+        {
+          "name": "OnBeforeDisappear",
+          "token": "0x0600dd43",
+          "metadataOffset": 12201336
+        },
+        {
+          "name": "OnBeforeAppear",
+          "token": "0x0600dd44",
+          "metadataOffset": 12201368
+        },
+        {
+          "name": "OnOwnerAbnormalFlagDirty",
+          "token": "0x0600dd45",
+          "metadataOffset": 12201400
+        },
+        {
+          "name": "OnOwnerBlockeeChanged",
+          "token": "0x0600dd46",
+          "metadataOffset": 12201432
+        },
+        {
+          "name": "OnOwnerBlockModeChanged",
+          "token": "0x0600dd47",
+          "metadataOffset": 12201464
+        },
+        {
+          "name": "OnCollideWithHighLand",
+          "token": "0x0600dd48",
+          "metadataOffset": 12201496
+        },
+        {
+          "name": "OnBeforeExitUnbalancedState",
+          "token": "0x0600dd49",
+          "metadataOffset": 12201528
+        },
+        {
+          "name": "OnEnterUnbalancedState",
+          "token": "0x0600dd4a",
+          "metadataOffset": 12201560
+        },
+        {
+          "name": "OnEnterMagicCircuit",
+          "token": "0x0600dd4b",
+          "metadataOffset": 12201592
+        },
+        {
+          "name": "OnLeaveMagicCircuit",
+          "token": "0x0600dd4c",
+          "metadataOffset": 12201624
+        },
+        {
+          "name": "OnAbilityInterrupted",
+          "token": "0x0600dd4d",
+          "metadataOffset": 12201656
+        },
+        {
+          "name": "OnOwnerRootTileChanged",
+          "token": "0x0600dd4e",
+          "metadataOffset": 12201688
+        },
+        {
+          "name": "OnOtherResistableBuffStart",
+          "token": "0x0600dd4f",
+          "metadataOffset": 12201720
+        },
+        {
+          "name": "OnEsOverZero",
+          "token": "0x0600dd50",
+          "metadataOffset": 12201752
+        },
+        {
+          "name": "OnMotionModeChanged",
+          "token": "0x0600dd51",
+          "metadataOffset": 12201784
+        },
+        {
+          "name": "OnDirectionChanged",
+          "token": "0x0600dd52",
+          "metadataOffset": 12201816
+        },
+        {
+          "name": "OnBeforeDirectionChange",
+          "token": "0x0600dd53",
+          "metadataOffset": 12201848
+        },
+        {
+          "name": "OnMakeEnemyUnbalanced",
+          "token": "0x0600dd54",
+          "metadataOffset": 12201880
+        },
+        {
+          "name": "OnEnterLevitateState",
+          "token": "0x0600dd55",
+          "metadataOffset": 12201912
+        },
+        {
+          "name": "OnEPBreakStart",
+          "token": "0x0600dd56",
+          "metadataOffset": 12201944
+        },
+        {
+          "name": "OnBeforeEPBreakStart",
+          "token": "0x0600dd57",
+          "metadataOffset": 12201976
+        },
+        {
+          "name": "OnEPBreakFinish",
+          "token": "0x0600dd58",
+          "metadataOffset": 12202008
+        },
+        {
+          "name": "OnBeforeEPBreakFinish",
+          "token": "0x0600dd59",
+          "metadataOffset": 12202040
+        },
+        {
+          "name": "OnBeforeExitLevitateState",
+          "token": "0x0600dd5a",
+          "metadataOffset": 12202072
+        },
+        {
+          "name": "OnEndPulling",
+          "token": "0x0600dd5b",
+          "metadataOffset": 12202104
+        },
+        {
+          "name": "OnBeforeFallDown",
+          "token": "0x0600dd5c",
+          "metadataOffset": 12202136
+        },
+        {
+          "name": "OnOwnerOverlapped",
+          "token": "0x0600dd5d",
+          "metadataOffset": 12202168
+        },
+        {
+          "name": "OnBossWaveWillStart",
+          "token": "0x0600dd5e",
+          "metadataOffset": 12202200
+        },
+        {
+          "name": "OnStageEnd",
+          "token": "0x0600dd5f",
+          "metadataOffset": 12202232
+        },
+        {
+          "name": "OnLegionModeDrawCard",
+          "token": "0x0600dd60",
+          "metadataOffset": 12202264
+        },
+        {
+          "name": "OnLegionModeRefreshCard",
+          "token": "0x0600dd61",
+          "metadataOffset": 12202296
+        },
+        {
+          "name": "OnSandboxOwnerResChanged",
+          "token": "0x0600dd62",
+          "metadataOffset": 12202328
+        },
+        {
+          "name": "OnAutoChessModeChanged",
+          "token": "0x0600dd63",
+          "metadataOffset": 12202360
+        },
+        {
+          "name": "OnEntityWillOverlap",
+          "token": "0x0600dd64",
+          "metadataOffset": 12202392
+        },
+        {
+          "name": "OnOwnerBeforeDead",
+          "token": "0x0600dd65",
+          "metadataOffset": 12202424
+        },
+        {
+          "name": "OnOwnerHpFull",
+          "token": "0x0600dd66",
+          "metadataOffset": 12202456
+        },
+        {
+          "name": "OnUnitSwitchMode",
+          "token": "0x0600dd67",
+          "metadataOffset": 12202488
+        },
+        {
+          "name": "OnPalsyOverflow",
+          "token": "0x0600dd68",
+          "metadataOffset": 12202520
+        },
+        {
+          "name": "OnTriggerPalsy",
+          "token": "0x0600dd69",
+          "metadataOffset": 12202552
+        },
+        {
+          "name": "CooperatePlayerDying",
+          "token": "0x0600dd6a",
+          "metadataOffset": 12202584
+        },
+        {
+          "name": "CooperatePlayerRevive",
+          "token": "0x0600dd6b",
+          "metadataOffset": 12202616
+        },
+        {
+          "name": "OnLegionModeDangerLevelRefresh",
+          "token": "0x0600dd6c",
+          "metadataOffset": 12202648
+        },
+        {
+          "name": "OnHalfIdleTrapCheckUpgrade",
+          "token": "0x0600dd6d",
+          "metadataOffset": 12202680
+        },
+        {
+          "name": "OnHalfIdleKawaPolluted",
+          "token": "0x0600dd6e",
+          "metadataOffset": 12202712
+        },
+        {
+          "name": "OnHalfIdleKawaCleaned",
+          "token": "0x0600dd6f",
+          "metadataOffset": 12202744
+        },
+        {
+          "name": "HalfIdleGainEquip",
+          "token": "0x0600dd70",
+          "metadataOffset": 12202776
+        },
+        {
+          "name": "HalfIdleGainTrap",
+          "token": "0x0600dd71",
+          "metadataOffset": 12202808
+        },
+        {
+          "name": "OnProjectileSelectTargets",
+          "token": "0x0600dd72",
+          "metadataOffset": 12202840
+        },
+        {
+          "name": "OnSandboxV3ResourceCntChange",
+          "token": "0x0600dd73",
+          "metadataOffset": 12202872
+        },
+        {
+          "name": "OnBlockCntChanged",
+          "token": "0x0600dd74",
+          "metadataOffset": 12202904
+        },
+        {
+          "name": "OnSandboxV3RecipeChanged",
+          "token": "0x0600dd75",
+          "metadataOffset": 12202936
+        },
+        {
+          "name": "_RunActions",
+          "token": "0x0600dd76",
+          "metadataOffset": 12202968
+        },
+        {
+          "name": "_LoadAttributesModifier",
+          "token": "0x0600dd77",
+          "metadataOffset": 12203000
+        },
+        {
+          "name": "CheckAbnormalFlagAnti",
+          "token": "0x0600dd78",
+          "metadataOffset": 12203032
+        },
+        {
+          "name": "TakeSnapshotToBuffAttribute",
+          "token": "0x0600dd79",
+          "metadataOffset": 12203064
+        },
+        {
+          "name": "_ModifyLifeTimeFinally",
+          "token": "0x0600dd7a",
+          "metadataOffset": 12203096
+        },
+        {
+          "name": "_LoadActions",
+          "token": "0x0600dd7b",
+          "metadataOffset": 12203128
+        },
+        {
+          "name": "_MarkAttributeDirty",
+          "token": "0x0600dd7c",
+          "metadataOffset": 12203160
+        },
+        {
+          "name": "_CalcAbnormalMask",
+          "token": "0x0600dd7d",
+          "metadataOffset": 12203192
+        },
+        {
+          "name": "_CalcAbnormalCombo",
+          "token": "0x0600dd7e",
+          "metadataOffset": 12203224
+        },
+        {
+          "name": "_CalculatePriority",
+          "token": "0x0600dd7f",
+          "metadataOffset": 12203256
+        },
+        {
+          "name": "_DoUpdateStack",
+          "token": "0x0600dd80",
+          "metadataOffset": 12203288
+        },
+        {
+          "name": "_AddStack",
+          "token": "0x0600dd81",
+          "metadataOffset": 12203320
+        },
+        {
+          "name": "_FillRemainingTimeWhenStackMax",
+          "token": "0x0600dd82",
+          "metadataOffset": 12203352
+        },
+        {
+          "name": "_FillRemainingTime",
+          "token": "0x0600dd83",
+          "metadataOffset": 12203384
+        },
+        {
+          "name": "_ExtendRemainingTime",
+          "token": "0x0600dd84",
+          "metadataOffset": 12203416
+        },
+        {
+          "name": "_UpdateIsEnabledIfNotFinished",
+          "token": "0x0600dd85",
+          "metadataOffset": 12203448
+        },
+        {
+          "name": "_InitIsStatusResistable",
+          "token": "0x0600dd86",
+          "metadataOffset": 12203480
+        },
+        {
+          "name": "_InitCanSlowDown",
+          "token": "0x0600dd87",
+          "metadataOffset": 12203512
+        },
+        {
+          "name": "_InitIsEpBreakBuff",
+          "token": "0x0600dd88",
+          "metadataOffset": 12203544
+        },
+        {
+          "name": "_AutoCalcIsStatusResistable",
+          "token": "0x0600dd89",
+          "metadataOffset": 12203576
+        },
+        {
+          "name": "_PreprocessDeltaTime",
+          "token": "0x0600dd8a",
+          "metadataOffset": 12203608
+        },
+        {
+          "name": "FinishDerivedBuff",
+          "token": "0x0600dd8b",
+          "metadataOffset": 12203640
+        },
+        {
+          "name": "ClearDerivedBuffsIfNot",
+          "token": "0x0600dd8c",
+          "metadataOffset": 12203672
+        },
+        {
+          "name": "_UpdateOverrideMap",
+          "token": "0x0600dd8d",
+          "metadataOffset": 12203704
+        },
+        {
+          "name": "get_hasShield",
+          "token": "0x0600dd8e",
+          "metadataOffset": 12203736
+        },
+        {
+          "name": "set_hasShield",
+          "token": "0x0600dd8f",
+          "metadataOffset": 12203768
+        },
+        {
+          "name": "CalculateShieldData",
+          "token": "0x0600dd90",
+          "metadataOffset": 12203800
+        },
+        {
+          "name": "_InitShieldSource",
+          "token": "0x0600dd91",
+          "metadataOffset": 12203832
+        },
+        {
+          "name": ".cctor",
+          "token": "0x0600dd92",
+          "metadataOffset": 12203864
+        },
+        {
+          "name": "<>xLuaBaseProxy_ToString",
+          "token": "0x0600dd93",
+          "metadataOffset": 12203896
+        }
+      ]
+    },
+    {
+      "name": "Torappu.Battle.Route",
+      "metadataOffset": 36995656,
+      "token": "0x020024f3",
+      "fields": [
+        "s_sharedSingleNode",
+        "m_map",
+        "m_data",
+        "m_pathFinder",
+        "m_targetNextMap",
+        "m_checkpointsNextMap"
+      ],
+      "methods": [
+        {
+          "name": "get_map",
+          "token": "0x0600ef22",
+          "metadataOffset": 12347736
+        },
+        {
+          "name": "get_motionMode",
+          "token": "0x0600ef23",
+          "metadataOffset": 12347768
+        },
+        {
+          "name": "get_checkpointCnt",
+          "token": "0x0600ef24",
+          "metadataOffset": 12347800
+        },
+        {
+          "name": "get_data",
+          "token": "0x0600ef25",
+          "metadataOffset": 12347832
+        },
+        {
+          "name": ".ctor",
+          "token": "0x0600ef26",
+          "metadataOffset": 12347864
+        },
+        {
+          "name": "ReconstructRoute",
+          "token": "0x0600ef27",
+          "metadataOffset": 12347896
+        },
+        {
+          "name": "GetDistToFinal",
+          "token": "0x0600ef28",
+          "metadataOffset": 12347928
+        },
+        {
+          "name": "GetDistToFinal",
+          "token": "0x0600ef29",
+          "metadataOffset": 12347960
+        },
+        {
+          "name": "GetIndexInMap",
+          "token": "0x0600ef2a",
+          "metadataOffset": 12347992
+        },
+        {
+          "name": "GetIndexInMap",
+          "token": "0x0600ef2b",
+          "metadataOffset": 12348024
+        },
+        {
+          "name": "ReconstructNextMap",
+          "token": "0x0600ef2c",
+          "metadataOffset": 12348056
+        },
+        {
+          "name": "GetEstimatedDistToFinalWithoutCheckpoints",
+          "token": "0x0600ef2d",
+          "metadataOffset": 12348088
+        },
+        {
+          "name": "GetPredictFuturePositionWithoutCheckpoints",
+          "token": "0x0600ef2e",
+          "metadataOffset": 12348120
+        },
+        {
+          "name": "GetSpawnPosition",
+          "token": "0x0600ef2f",
+          "metadataOffset": 12348152
+        },
+        {
+          "name": "GetSpawnOffset",
+          "token": "0x0600ef30",
+          "metadataOffset": 12348184
+        },
+        {
+          "name": "GetContDirectionAfterEnd",
+          "token": "0x0600ef31",
+          "metadataOffset": 12348216
+        },
+        {
+          "name": "CheckReached",
+          "token": "0x0600ef32",
+          "metadataOffset": 12348248
+        },
+        {
+          "name": "CheckReached",
+          "token": "0x0600ef33",
+          "metadataOffset": 12348280
+        },
+        {
+          "name": "CheckReached",
+          "token": "0x0600ef34",
+          "metadataOffset": 12348312
+        },
+        {
+          "name": "CheckReachable",
+          "token": "0x0600ef35",
+          "metadataOffset": 12348344
+        },
+        {
+          "name": "CheckReachable",
+          "token": "0x0600ef36",
+          "metadataOffset": 12348376
+        },
+        {
+          "name": "CheckReachable",
+          "token": "0x0600ef37",
+          "metadataOffset": 12348408
+        },
+        {
+          "name": "AddMapOffsetMoveCkReachOffset",
+          "token": "0x0600ef38",
+          "metadataOffset": 12348440
+        },
+        {
+          "name": "CheckContainsOffsetCheckpoint",
+          "token": "0x0600ef39",
+          "metadataOffset": 12348472
+        },
+        {
+          "name": "GetCheckpointNextMap",
+          "token": "0x0600ef3a",
+          "metadataOffset": 12348504
+        },
+        {
+          "name": "GetTargetNextMap",
+          "token": "0x0600ef3b",
+          "metadataOffset": 12348536
+        },
+        {
+          "name": "_CreateNextMap",
+          "token": "0x0600ef3c",
+          "metadataOffset": 12348568
+        },
+        {
+          "name": "_GenerateNextMap",
+          "token": "0x0600ef3d",
+          "metadataOffset": 12348600
+        },
+        {
+          "name": "_ComplementFinalDistance",
+          "token": "0x0600ef3e",
+          "metadataOffset": 12348632
+        },
+        {
+          "name": "_GenerateNextTurn",
+          "token": "0x0600ef3f",
+          "metadataOffset": 12348664
+        },
+        {
+          "name": "_GetNextTurn",
+          "token": "0x0600ef40",
+          "metadataOffset": 12348696
+        },
+        {
+          "name": "_GetEstimatedDistToFinalWithoutCheckpoints",
+          "token": "0x0600ef41",
+          "metadataOffset": 12348728
+        },
+        {
+          "name": ".cctor",
+          "token": "0x0600ef42",
+          "metadataOffset": 12348760
+        }
+      ]
+    },
+    {
+      "name": "Torappu.Battle.BasicSkill",
+      "metadataOffset": 37017480,
+      "token": "0x020025ea",
+      "fields": [
+        "_maxTriggerTime",
+        "_allowSpRecoveryWhenAffecting",
+        "_limitGlobalTriggerTime",
+        "_hidden",
+        "_showSpBarEvenHidden",
+        "_showSpAsBulletMode",
+        "_showSpRatioAsProgress",
+        "_playCharWordVoice",
+        "_playCharWordWithPassiveType",
+        "_canCastWithNoSp",
+        "_canSilenced",
+        "_canUseInAbnormalState",
+        "_defaultModeIndex",
+        "_attackBlackboardModeIndex",
+        "_extraAttackBlackboardModeIndices",
+        "_rangeIdModeIndex",
+        "_extraRangeIdModeIndices",
+        "_rangeIdUsageType",
+        "_writeDurationToAttackBlackboard",
+        "_attachSignalIds",
+        "_extraAbilities",
+        "_useEscapeTime",
+        "_earlySkillFinishAtAttackFinished",
+        "_showProgressToNext",
+        "_hideSkillStackCount",
+        "_hideHudSkillStackCount",
+        "_playSkillBeginAnim",
+        "_beginAnim",
+        "_beginAnimDown",
+        "_beginEffect",
+        "_useFaceVector",
+        "_beginAnimValidator",
+        "_availableValidator",
+        "m_triggerCnt",
+        "m_rangeIdModeIndex",
+        "m_waitForSkillEnd",
+        "m_isEarlyFinished",
+        "m_isOverloaded",
+        "m_playCharWordWithPassiveType",
+        "m_costMinSp",
+        "m_castWithNoSp",
+        "m_owner",
+        "m_data",
+        "m_attackBlackboard",
+        "m_ability",
+        "m_registeredAsModifier",
+        "m_maxTriggerTime",
+        "m_beginEffects",
+        "m_behaviours",
+        "m_chantBehavior",
+        "m_startSkill",
+        "m_startSkillCoroutine",
+        "m_beginAnim",
+        "m_beginAnimDown",
+        "<cachedOperationSide>k__BackingField",
+        "<blackboard>k__BackingField",
+        "__Hotfix0_get_isOverloaded",
+        "__Hotfix0_get_attributeMask",
+        "__Hotfix0_get_triggerCnt",
+        "__Hotfix0_get_abnormalFlagMask",
+        "__Hotfix0_get_abnormalImmuneMask",
+        "__Hotfix0_get_abnormalAntiMask",
+        "__Hotfix0_get_abnormalComboMask",
+        "__Hotfix0_get_abnormalComboImmuneMask",
+        "__Hotfix0_get_showSpAsBulletMode",
+        "__Hotfix0_get_recoverSpWhenAffecting",
+        "__Hotfix0_get_defaultModeIndex",
+        "__Hotfix0_get_useAttackBlackboardModeIndex",
+        "__Hotfix0_get_stateUninterruptible",
+        "__Hotfix0_SatisfySkillRangeIdModeIndex",
+        "__Hotfix0_IsAvailable",
+        "__Hotfix0_get_ownerCanUseSkill",
+        "__Hotfix0_get_ownerNotInAbnormalState",
+        "__Hotfix0_get_ownerCanUseInAbnormalState",
+        "__Hotfix0_get_ownerSkillActivatable",
+        "__Hotfix0_IsTriggerable",
+        "__Hotfix0_IsAutoSkillTriggerable",
+        "__Hotfix0_IsOpTriggerable",
+        "__Hotfix0_IsClickable",
+        "__Hotfix0_IsOpRetriggerable",
+        "__Hotfix0_IsRetriggerClickable",
+        "__Hotfix0_IsRetriggerAvailable",
+        "__Hotfix0_isRetriggerable",
+        "__Hotfix0_IsSuspendable",
+        "__Hotfix0_IsDiscardable",
+        "__Hotfix0_get_chantSuspendable",
+        "__Hotfix0_get_isAffecting",
+        "__Hotfix0_get_cachedOperationSide",
+        "__Hotfix0_set_cachedOperationSide",
+        "__Hotfix0_get_shouldCastLikeAttack",
+        "__Hotfix0_get_shouldChangeToChargeColor",
+        "__Hotfix0_get_overrideAudioSignalId",
+        "__Hotfix0_get_overloadRatio",
+        "__Hotfix0_get_alwaysShowSpCount",
+        "__Hotfix0_get_remainingTime",
+        "__Hotfix0_get_remainingProgress",
+        "__Hotfix0_get_remainingOverloadProgress",
+        "__Hotfix0_get_availableCnt",
+        "__Hotfix0_get_progressToReady",
+        "__Hotfix0_get_spCostZero",
+        "__Hotfix0_get_blackboard",
+        "__Hotfix0_set_blackboard",
+        "__Hotfix0_get_ability",
+        "__Hotfix0_get_familyGroup",
+        "__Hotfix0_get_rangeToShow",
+        "__Hotfix0_get_playCharWordVoice",
+        "__Hotfix0_get_playCharWordWithPassiveType",
+        "__Hotfix0_get_canCastWithNoSp",
+        "__Hotfix0_get_spEnough",
+        "__Hotfix0_get_canSkipReduceSp",
+        "__Hotfix0_get_forceToShowRange",
+        "__Hotfix0_get_forceUseBaseShowRange",
+        "__Hotfix0_get_isUsedUp",
+        "__Hotfix0_get_registeredAsModifier",
+        "__Hotfix0_set_registeredAsModifier",
+        "__Hotfix0_get_useRangeIdModeIndex",
+        "__Hotfix0_get_data",
+        "__Hotfix0_get_hidden",
+        "__Hotfix0_get_needToDisplay",
+        "__Hotfix0_get_needToDisplaySpBar",
+        "__Hotfix0_get_isRemoteControlled",
+        "__Hotfix0_get_hideProgressFlag",
+        "__Hotfix0_get_hasPlayedBeginAnim",
+        "__Hotfix0_get_rangeidUsageType",
+        "__Hotfix0_get_owner",
+        "__Hotfix0_get_escapeTime",
+        "__Hotfix0_get_playSkillBeginAnim",
+        "__Hotfix0_get_hasSkillBeginAnim",
+        "__Hotfix0_get_beginAnim",
+        "__Hotfix0_get_hasChant",
+        "__Hotfix0_get_chantProgress",
+        "__Hotfix0_get_isInChant",
+        "__Hotfix0_get_isInExtraChant",
+        "__Hotfix0_get_chantBehaviour",
+        "__Hotfix0_get_canCastCheck",
+        "__Hotfix0_get_beginEffect",
+        "__Hotfix0_get_writeDurationToAttackBlackboard",
+        "__Hotfix0_get_isOverloadSkill",
+        "__Hotfix0_AssignData",
+        "__Hotfix0_Cast",
+        "__Hotfix0_Tick",
+        "__Hotfix0_OnSkillStart",
+        "__Hotfix0_OnSkillEnd",
+        "__Hotfix0_RetriggerSkill",
+        "__Hotfix0_InterruptIfNot",
+        "__Hotfix0_OnEnterSkillState",
+        "__Hotfix0_TryPrepare",
+        "__Hotfix0_CanCastCheckBeforeStart",
+        "__Hotfix0_GetBehaviour",
+        "__Hotfix0_OnInit",
+        "__Hotfix0_OnBorn",
+        "__Hotfix0_OnLocate",
+        "__Hotfix0_OnOverload",
+        "__Hotfix0_OnOwnerFinish",
+        "__Hotfix0_OnCastSucceed",
+        "__Hotfix0_OnCastFailedInSkillState",
+        "__Hotfix0_OnBeforeAttack",
+        "__Hotfix0_OnAfterAttack",
+        "__Hotfix0_GetValue",
+        "__Hotfix0_GetAttackBlackboard",
+        "__Hotfix0_PlayBeginEffectAndAudio",
+        "__Hotfix0_InterruptStartIfNot",
+        "__Hotfix0_DoStartSkill",
+        "__Hotfix0_PlayBeginAnimation",
+        "__Hotfix0_PlayBeginAudio",
+        "__Hotfix0_OnBeforeSkillBeginAnim",
+        "__Hotfix0_OnBeforeSkillStart",
+        "__Hotfix0_OnBeforePlayBeginAnimation",
+        "__Hotfix0_ClearBeginEffect",
+        "__Hotfix0_DealDummySkillBehaviours",
+        "__Hotfix0_GatherEffects",
+        "__Hotfix0_GatherProjectiles",
+        "__Hotfix0_GatherBuffs",
+        "__Hotfix0_GatherActionNodes",
+        "__Hotfix0_OnTick",
+        "__Hotfix0_OverloadIfNecessary",
+        "__Hotfix0_ReduceSp",
+        "__Hotfix0_UpdateSpRecovery",
+        "__Hotfix0_OnCastFinish",
+        "__Hotfix0_Awake",
+        "__Hotfix0__GenerateSignalId",
+        "__Hotfix0__OnReceiveAttackFinishEvent",
+        "__Hotfix0__ApplyModifierToData",
+        "__Hotfix0_PostprocessData",
+        "__Hotfix0_SwitchSkillRangeIdModeIndex",
+        "__Hotfix0_SwitchSkillCharWordToPassiveType",
+        "__Hotfix0_ModifyCostMinSp",
+        "__Hotfix0_ModifyCastWithNoSp",
+        "__Hotfix0__IsStackable",
+        "__Hotfix0_get_isAvailableToShowStackCount",
+        "__Hotfix0_get_hideHudSkillStackCount",
+        "__Hotfix0_ReplaceBeginAnim",
+        "__Hotfix0_ClearReplaceBeginAnim",
+        "_c__Hotfix0_ctor"
+      ],
+      "methods": [
+        {
+          "name": "get_isOverloaded",
+          "token": "0x0600f79e",
+          "metadataOffset": 12417240
+        },
+        {
+          "name": "get_attributeMask",
+          "token": "0x0600f79f",
+          "metadataOffset": 12417272
+        },
+        {
+          "name": "get_triggerCnt",
+          "token": "0x0600f7a0",
+          "metadataOffset": 12417304
+        },
+        {
+          "name": "get_abnormalFlagMask",
+          "token": "0x0600f7a1",
+          "metadataOffset": 12417336
+        },
+        {
+          "name": "get_abnormalImmuneMask",
+          "token": "0x0600f7a2",
+          "metadataOffset": 12417368
+        },
+        {
+          "name": "get_abnormalAntiMask",
+          "token": "0x0600f7a3",
+          "metadataOffset": 12417400
+        },
+        {
+          "name": "get_abnormalComboMask",
+          "token": "0x0600f7a4",
+          "metadataOffset": 12417432
+        },
+        {
+          "name": "get_abnormalComboImmuneMask",
+          "token": "0x0600f7a5",
+          "metadataOffset": 12417464
+        },
+        {
+          "name": "get_showSpAsBulletMode",
+          "token": "0x0600f7a6",
+          "metadataOffset": 12417496
+        },
+        {
+          "name": "get_recoverSpWhenAffecting",
+          "token": "0x0600f7a7",
+          "metadataOffset": 12417528
+        },
+        {
+          "name": "get_defaultModeIndex",
+          "token": "0x0600f7a8",
+          "metadataOffset": 12417560
+        },
+        {
+          "name": "get_useAttackBlackboardModeIndex",
+          "token": "0x0600f7a9",
+          "metadataOffset": 12417592
+        },
+        {
+          "name": "get_stateUninterruptible",
+          "token": "0x0600f7aa",
+          "metadataOffset": 12417624
+        },
+        {
+          "name": "SatisfySkillRangeIdModeIndex",
+          "token": "0x0600f7ab",
+          "metadataOffset": 12417656
+        },
+        {
+          "name": "IsAvailable",
+          "token": "0x0600f7ac",
+          "metadataOffset": 12417688
+        },
+        {
+          "name": "get_ownerCanUseSkill",
+          "token": "0x0600f7ad",
+          "metadataOffset": 12417720
+        },
+        {
+          "name": "get_ownerNotInAbnormalState",
+          "token": "0x0600f7ae",
+          "metadataOffset": 12417752
+        },
+        {
+          "name": "get_ownerCanUseInAbnormalState",
+          "token": "0x0600f7af",
+          "metadataOffset": 12417784
+        },
+        {
+          "name": "get_ownerSkillActivatable",
+          "token": "0x0600f7b0",
+          "metadataOffset": 12417816
+        },
+        {
+          "name": "IsTriggerable",
+          "token": "0x0600f7b1",
+          "metadataOffset": 12417848
+        },
+        {
+          "name": "IsAutoSkillTriggerable",
+          "token": "0x0600f7b2",
+          "metadataOffset": 12417880
+        },
+        {
+          "name": "IsOpTriggerable",
+          "token": "0x0600f7b3",
+          "metadataOffset": 12417912
+        },
+        {
+          "name": "IsClickable",
+          "token": "0x0600f7b4",
+          "metadataOffset": 12417944
+        },
+        {
+          "name": "IsOpRetriggerable",
+          "token": "0x0600f7b5",
+          "metadataOffset": 12417976
+        },
+        {
+          "name": "IsRetriggerClickable",
+          "token": "0x0600f7b6",
+          "metadataOffset": 12418008
+        },
+        {
+          "name": "IsRetriggerAvailable",
+          "token": "0x0600f7b7",
+          "metadataOffset": 12418040
+        },
+        {
+          "name": "isRetriggerable",
+          "token": "0x0600f7b8",
+          "metadataOffset": 12418072
+        },
+        {
+          "name": "IsSuspendable",
+          "token": "0x0600f7b9",
+          "metadataOffset": 12418104
+        },
+        {
+          "name": "IsDiscardable",
+          "token": "0x0600f7ba",
+          "metadataOffset": 12418136
+        },
+        {
+          "name": "get_chantSuspendable",
+          "token": "0x0600f7bb",
+          "metadataOffset": 12418168
+        },
+        {
+          "name": "get_isAffecting",
+          "token": "0x0600f7bc",
+          "metadataOffset": 12418200
+        },
+        {
+          "name": "get_cachedOperationSide",
+          "token": "0x0600f7bd",
+          "metadataOffset": 12418232
+        },
+        {
+          "name": "set_cachedOperationSide",
+          "token": "0x0600f7be",
+          "metadataOffset": 12418264
+        },
+        {
+          "name": "get_shouldCastLikeAttack",
+          "token": "0x0600f7bf",
+          "metadataOffset": 12418296
+        },
+        {
+          "name": "get_shouldChangeToChargeColor",
+          "token": "0x0600f7c0",
+          "metadataOffset": 12418328
+        },
+        {
+          "name": "get_overrideAudioSignalId",
+          "token": "0x0600f7c1",
+          "metadataOffset": 12418360
+        },
+        {
+          "name": "get_overloadRatio",
+          "token": "0x0600f7c2",
+          "metadataOffset": 12418392
+        },
+        {
+          "name": "get_alwaysShowSpCount",
+          "token": "0x0600f7c3",
+          "metadataOffset": 12418424
+        },
+        {
+          "name": "get_remainingTime",
+          "token": "0x0600f7c4",
+          "metadataOffset": 12418456
+        },
+        {
+          "name": "get_remainingProgress",
+          "token": "0x0600f7c5",
+          "metadataOffset": 12418488
+        },
+        {
+          "name": "get_remainingOverloadProgress",
+          "token": "0x0600f7c6",
+          "metadataOffset": 12418520
+        },
+        {
+          "name": "get_availableCnt",
+          "token": "0x0600f7c7",
+          "metadataOffset": 12418552
+        },
+        {
+          "name": "get_progressToReady",
+          "token": "0x0600f7c8",
+          "metadataOffset": 12418584
+        },
+        {
+          "name": "get_spCostZero",
+          "token": "0x0600f7c9",
+          "metadataOffset": 12418616
+        },
+        {
+          "name": "get_blackboard",
+          "token": "0x0600f7ca",
+          "metadataOffset": 12418648
+        },
+        {
+          "name": "set_blackboard",
+          "token": "0x0600f7cb",
+          "metadataOffset": 12418680
+        },
+        {
+          "name": "get_ability",
+          "token": "0x0600f7cc",
+          "metadataOffset": 12418712
+        },
+        {
+          "name": "get_familyGroup",
+          "token": "0x0600f7cd",
+          "metadataOffset": 12418744
+        },
+        {
+          "name": "get_rangeToShow",
+          "token": "0x0600f7ce",
+          "metadataOffset": 12418776
+        },
+        {
+          "name": "get_playCharWordVoice",
+          "token": "0x0600f7cf",
+          "metadataOffset": 12418808
+        },
+        {
+          "name": "get_playCharWordWithPassiveType",
+          "token": "0x0600f7d0",
+          "metadataOffset": 12418840
+        },
+        {
+          "name": "get_canCastWithNoSp",
+          "token": "0x0600f7d1",
+          "metadataOffset": 12418872
+        },
+        {
+          "name": "get_spEnough",
+          "token": "0x0600f7d2",
+          "metadataOffset": 12418904
+        },
+        {
+          "name": "get_canSkipReduceSp",
+          "token": "0x0600f7d3",
+          "metadataOffset": 12418936
+        },
+        {
+          "name": "get_forceToShowRange",
+          "token": "0x0600f7d4",
+          "metadataOffset": 12418968
+        },
+        {
+          "name": "get_forceUseBaseShowRange",
+          "token": "0x0600f7d5",
+          "metadataOffset": 12419000
+        },
+        {
+          "name": "get_isUsedUp",
+          "token": "0x0600f7d6",
+          "metadataOffset": 12419032
+        },
+        {
+          "name": "get_registeredAsModifier",
+          "token": "0x0600f7d7",
+          "metadataOffset": 12419064
+        },
+        {
+          "name": "set_registeredAsModifier",
+          "token": "0x0600f7d8",
+          "metadataOffset": 12419096
+        },
+        {
+          "name": "get_useRangeIdModeIndex",
+          "token": "0x0600f7d9",
+          "metadataOffset": 12419128
+        },
+        {
+          "name": "get_data",
+          "token": "0x0600f7da",
+          "metadataOffset": 12419160
+        },
+        {
+          "name": "get_hidden",
+          "token": "0x0600f7db",
+          "metadataOffset": 12419192
+        },
+        {
+          "name": "get_needToDisplay",
+          "token": "0x0600f7dc",
+          "metadataOffset": 12419224
+        },
+        {
+          "name": "get_needToDisplaySpBar",
+          "token": "0x0600f7dd",
+          "metadataOffset": 12419256
+        },
+        {
+          "name": "get_isRemoteControlled",
+          "token": "0x0600f7de",
+          "metadataOffset": 12419288
+        },
+        {
+          "name": "get_hideProgressFlag",
+          "token": "0x0600f7df",
+          "metadataOffset": 12419320
+        },
+        {
+          "name": "get_hasPlayedBeginAnim",
+          "token": "0x0600f7e0",
+          "metadataOffset": 12419352
+        },
+        {
+          "name": "get_rangeidUsageType",
+          "token": "0x0600f7e1",
+          "metadataOffset": 12419384
+        },
+        {
+          "name": "get_owner",
+          "token": "0x0600f7e2",
+          "metadataOffset": 12419416
+        },
+        {
+          "name": "get_escapeTime",
+          "token": "0x0600f7e3",
+          "metadataOffset": 12419448
+        },
+        {
+          "name": "get_playSkillBeginAnim",
+          "token": "0x0600f7e4",
+          "metadataOffset": 12419480
+        },
+        {
+          "name": "get_hasSkillBeginAnim",
+          "token": "0x0600f7e5",
+          "metadataOffset": 12419512
+        },
+        {
+          "name": "get_beginAnim",
+          "token": "0x0600f7e6",
+          "metadataOffset": 12419544
+        },
+        {
+          "name": "get_hasChant",
+          "token": "0x0600f7e7",
+          "metadataOffset": 12419576
+        },
+        {
+          "name": "get_chantProgress",
+          "token": "0x0600f7e8",
+          "metadataOffset": 12419608
+        },
+        {
+          "name": "get_isInChant",
+          "token": "0x0600f7e9",
+          "metadataOffset": 12419640
+        },
+        {
+          "name": "get_isInExtraChant",
+          "token": "0x0600f7ea",
+          "metadataOffset": 12419672
+        },
+        {
+          "name": "get_chantBehaviour",
+          "token": "0x0600f7eb",
+          "metadataOffset": 12419704
+        },
+        {
+          "name": "get_canCastCheck",
+          "token": "0x0600f7ec",
+          "metadataOffset": 12419736
+        },
+        {
+          "name": "get_beginEffect",
+          "token": "0x0600f7ed",
+          "metadataOffset": 12419768
+        },
+        {
+          "name": "get_writeDurationToAttackBlackboard",
+          "token": "0x0600f7ee",
+          "metadataOffset": 12419800
+        },
+        {
+          "name": "get_isOverloadSkill",
+          "token": "0x0600f7ef",
+          "metadataOffset": 12419832
+        },
+        {
+          "name": "AssignData",
+          "token": "0x0600f7f0",
+          "metadataOffset": 12419864
+        },
+        {
+          "name": "Cast",
+          "token": "0x0600f7f1",
+          "metadataOffset": 12419896
+        },
+        {
+          "name": "Tick",
+          "token": "0x0600f7f2",
+          "metadataOffset": 12419928
+        },
+        {
+          "name": "DoCast",
+          "token": "0x0600f7f3",
+          "metadataOffset": 12419960
+        },
+        {
+          "name": "OnSkillStart",
+          "token": "0x0600f7f4",
+          "metadataOffset": 12419992
+        },
+        {
+          "name": "OnSkillEnd",
+          "token": "0x0600f7f5",
+          "metadataOffset": 12420024
+        },
+        {
+          "name": "UseSkill",
+          "token": "0x0600f7f6",
+          "metadataOffset": 12420056
+        },
+        {
+          "name": "RetriggerSkill",
+          "token": "0x0600f7f7",
+          "metadataOffset": 12420088
+        },
+        {
+          "name": "InterruptIfNot",
+          "token": "0x0600f7f8",
+          "metadataOffset": 12420120
+        },
+        {
+          "name": "OnEnterSkillState",
+          "token": "0x0600f7f9",
+          "metadataOffset": 12420152
+        },
+        {
+          "name": "TryPrepare",
+          "token": "0x0600f7fa",
+          "metadataOffset": 12420184
+        },
+        {
+          "name": "CanCastCheckBeforeStart",
+          "token": "0x0600f7fb",
+          "metadataOffset": 12420216
+        },
+        {
+          "name": "GetBehaviour",
+          "token": "0x0600f7fc",
+          "metadataOffset": 12420248
+        },
+        {
+          "name": "OnInit",
+          "token": "0x0600f7fd",
+          "metadataOffset": 12420280
+        },
+        {
+          "name": "OnBorn",
+          "token": "0x0600f7fe",
+          "metadataOffset": 12420312
+        },
+        {
+          "name": "OnLocate",
+          "token": "0x0600f7ff",
+          "metadataOffset": 12420344
+        },
+        {
+          "name": "OnOverload",
+          "token": "0x0600f800",
+          "metadataOffset": 12420376
+        },
+        {
+          "name": "OnOwnerFinish",
+          "token": "0x0600f801",
+          "metadataOffset": 12420408
+        },
+        {
+          "name": "OnCastSucceed",
+          "token": "0x0600f802",
+          "metadataOffset": 12420440
+        },
+        {
+          "name": "OnCastFailedInSkillState",
+          "token": "0x0600f803",
+          "metadataOffset": 12420472
+        },
+        {
+          "name": "OnBeforeAttack",
+          "token": "0x0600f804",
+          "metadataOffset": 12420504
+        },
+        {
+          "name": "OnAfterAttack",
+          "token": "0x0600f805",
+          "metadataOffset": 12420536
+        },
+        {
+          "name": "GetValue",
+          "token": "0x0600f806",
+          "metadataOffset": 12420568
+        },
+        {
+          "name": "GetAttackBlackboard",
+          "token": "0x0600f807",
+          "metadataOffset": 12420600
+        },
+        {
+          "name": "PlayBeginEffectAndAudio",
+          "token": "0x0600f808",
+          "metadataOffset": 12420632
+        },
+        {
+          "name": "InterruptStartIfNot",
+          "token": "0x0600f809",
+          "metadataOffset": 12420664
+        },
+        {
+          "name": "DoStartSkill",
+          "token": "0x0600f80a",
+          "metadataOffset": 12420696
+        },
+        {
+          "name": "PlayBeginAnimation",
+          "token": "0x0600f80b",
+          "metadataOffset": 12420728
+        },
+        {
+          "name": "PlayBeginAudio",
+          "token": "0x0600f80c",
+          "metadataOffset": 12420760
+        },
+        {
+          "name": "OnBeforeSkillBeginAnim",
+          "token": "0x0600f80d",
+          "metadataOffset": 12420792
+        },
+        {
+          "name": "OnBeforeSkillStart",
+          "token": "0x0600f80e",
+          "metadataOffset": 12420824
+        },
+        {
+          "name": "OnBeforePlayBeginAnimation",
+          "token": "0x0600f80f",
+          "metadataOffset": 12420856
+        },
+        {
+          "name": "ClearBeginEffect",
+          "token": "0x0600f810",
+          "metadataOffset": 12420888
+        },
+        {
+          "name": "DealDummySkillBehaviours",
+          "token": "0x0600f811",
+          "metadataOffset": 12420920
+        },
+        {
+          "name": "GatherEffects",
+          "token": "0x0600f812",
+          "metadataOffset": 12420952
+        },
+        {
+          "name": "GatherProjectiles",
+          "token": "0x0600f813",
+          "metadataOffset": 12420984
+        },
+        {
+          "name": "GatherBuffs",
+          "token": "0x0600f814",
+          "metadataOffset": 12421016
+        },
+        {
+          "name": "GatherActionNodes",
+          "token": "0x0600f815",
+          "metadataOffset": 12421048
+        },
+        {
+          "name": "OnTick",
+          "token": "0x0600f816",
+          "metadataOffset": 12421080
+        },
+        {
+          "name": "OverloadIfNecessary",
+          "token": "0x0600f817",
+          "metadataOffset": 12421112
+        },
+        {
+          "name": "ReduceSp",
+          "token": "0x0600f818",
+          "metadataOffset": 12421144
+        },
+        {
+          "name": "UpdateSpRecovery",
+          "token": "0x0600f819",
+          "metadataOffset": 12421176
+        },
+        {
+          "name": "OnCastFinish",
+          "token": "0x0600f81a",
+          "metadataOffset": 12421208
+        },
+        {
+          "name": "Awake",
+          "token": "0x0600f81b",
+          "metadataOffset": 12421240
+        },
+        {
+          "name": "_GenerateSignalId",
+          "token": "0x0600f81c",
+          "metadataOffset": 12421272
+        },
+        {
+          "name": "_OnReceiveAttackFinishEvent",
+          "token": "0x0600f81d",
+          "metadataOffset": 12421304
+        },
+        {
+          "name": "_ApplyModifierToData",
+          "token": "0x0600f81e",
+          "metadataOffset": 12421336
+        },
+        {
+          "name": "PostprocessData",
+          "token": "0x0600f81f",
+          "metadataOffset": 12421368
+        },
+        {
+          "name": "SwitchSkillRangeIdModeIndex",
+          "token": "0x0600f820",
+          "metadataOffset": 12421400
+        },
+        {
+          "name": "SwitchSkillCharWordToPassiveType",
+          "token": "0x0600f821",
+          "metadataOffset": 12421432
+        },
+        {
+          "name": "ModifyCostMinSp",
+          "token": "0x0600f822",
+          "metadataOffset": 12421464
+        },
+        {
+          "name": "ModifyCastWithNoSp",
+          "token": "0x0600f823",
+          "metadataOffset": 12421496
+        },
+        {
+          "name": "_IsStackable",
+          "token": "0x0600f824",
+          "metadataOffset": 12421528
+        },
+        {
+          "name": "get_isAvailableToShowStackCount",
+          "token": "0x0600f825",
+          "metadataOffset": 12421560
+        },
+        {
+          "name": "get_hideHudSkillStackCount",
+          "token": "0x0600f826",
+          "metadataOffset": 12421592
+        },
+        {
+          "name": "ReplaceBeginAnim",
+          "token": "0x0600f827",
+          "metadataOffset": 12421624
+        },
+        {
+          "name": "ClearReplaceBeginAnim",
+          "token": "0x0600f828",
+          "metadataOffset": 12421656
+        },
+        {
+          "name": ".ctor",
+          "token": "0x0600f829",
+          "metadataOffset": 12421688
+        }
+      ]
+    },
+    {
+      "name": "Torappu.Battle.TeamSideEnemy",
+      "metadataOffset": 37059984,
+      "token": "0x020027cf",
+      "fields": [
+        "_hasSummonee",
+        "m_hasTargetInRange",
+        "m_teamSide",
+        "m_enemyTraceEnemyAbility",
+        "m_emptyCursor",
+        "m_oppositeSide",
+        "m_blockCircle",
+        "m_oppositeSideEntity",
+        "__Hotfix0_get_teamSide",
+        "__Hotfix0_get_oppositeSide",
+        "__Hotfix0_get_hasTargetInRange",
+        "__Hotfix0_get_hasSummoneeAfterDeath",
+        "__Hotfix0_get_sideTypeIndex",
+        "__Hotfix0_get_emptyCursor",
+        "__Hotfix0_get_moveCursor",
+        "__Hotfix0_get_enemyTraceEnemyAbility",
+        "__Hotfix0_set_enemyTraceEnemyAbility",
+        "__Hotfix0_get_usingTraceCursor",
+        "__Hotfix0_get_traceTarget",
+        "__Hotfix0_UpdateTargetInRange",
+        "__Hotfix0_Init",
+        "__Hotfix0_OnReset",
+        "__Hotfix0__SetSideData",
+        "_c__Hotfix0_ctor"
+      ],
+      "methods": [
+        {
+          "name": "get_teamSide",
+          "token": "0x060108f4",
+          "metadataOffset": 12559256
+        },
+        {
+          "name": "get_oppositeSide",
+          "token": "0x060108f5",
+          "metadataOffset": 12559288
+        },
+        {
+          "name": "get_hasTargetInRange",
+          "token": "0x060108f6",
+          "metadataOffset": 12559320
+        },
+        {
+          "name": "get_hasSummoneeAfterDeath",
+          "token": "0x060108f7",
+          "metadataOffset": 12559352
+        },
+        {
+          "name": "get_sideTypeIndex",
+          "token": "0x060108f8",
+          "metadataOffset": 12559384
+        },
+        {
+          "name": "get_emptyCursor",
+          "token": "0x060108f9",
+          "metadataOffset": 12559416
+        },
+        {
+          "name": "get_moveCursor",
+          "token": "0x060108fa",
+          "metadataOffset": 12559448
+        },
+        {
+          "name": "get_enemyTraceEnemyAbility",
+          "token": "0x060108fb",
+          "metadataOffset": 12559480
+        },
+        {
+          "name": "set_enemyTraceEnemyAbility",
+          "token": "0x060108fc",
+          "metadataOffset": 12559512
+        },
+        {
+          "name": "get_usingTraceCursor",
+          "token": "0x060108fd",
+          "metadataOffset": 12559544
+        },
+        {
+          "name": "get_traceTarget",
+          "token": "0x060108fe",
+          "metadataOffset": 12559576
+        },
+        {
+          "name": "UpdateTargetInRange",
+          "token": "0x060108ff",
+          "metadataOffset": 12559608
+        },
+        {
+          "name": "Init",
+          "token": "0x06010900",
+          "metadataOffset": 12559640
+        },
+        {
+          "name": "OnReset",
+          "token": "0x06010901",
+          "metadataOffset": 12559672
+        },
+        {
+          "name": "_SetSideData",
+          "token": "0x06010902",
+          "metadataOffset": 12559704
+        },
+        {
+          "name": ".ctor",
+          "token": "0x06010903",
+          "metadataOffset": 12559736
+        },
+        {
+          "name": "<>xLuaBaseProxy_get_sideTypeIndex",
+          "token": "0x06010904",
+          "metadataOffset": 12559768
+        },
+        {
+          "name": "<>xLuaBaseProxy_get_moveCursor",
+          "token": "0x06010905",
+          "metadataOffset": 12559800
+        },
+        {
+          "name": "<>xLuaBaseProxy_get_usingTraceCursor",
+          "token": "0x06010906",
+          "metadataOffset": 12559832
+        },
+        {
+          "name": "<>xLuaBaseProxy_get_traceTarget",
+          "token": "0x06010907",
+          "metadataOffset": 12559864
+        },
+        {
+          "name": "<>xLuaBaseProxy_Init",
+          "token": "0x06010908",
+          "metadataOffset": 12559896
+        },
+        {
+          "name": "<>xLuaBaseProxy_OnReset",
+          "token": "0x06010909",
+          "metadataOffset": 12559928
+        }
+      ]
+    }
+  ],
+  "recordedSimulatorSummary": {
+    "operators": {
+      "total": 431,
+      "registered": 431,
+      "skills": 949,
+      "missingSkills": 0
+    },
+    "enemies": {
+      "enemies": 2163,
+      "supported": 946,
+      "unsupported": 1217
+    },
+    "missingStageEnemyRecords": 0,
+    "stages": {
+      "total": 3936,
+      "public": 564,
+      "loadable": 1430,
+      "capabilityBlocked": 2506,
+      "testOnly": 341,
+      "ready": 567,
+      "blocked": 2464,
+      "nonCombat": 318,
+      "catalogue": 905,
+      "embedded": 1
+    },
+    "byMode": {
+      "main": {
+        "total": 564,
+        "public": 318,
+        "testOnly": 41,
+        "ready": 195,
+        "blocked": 10,
+        "loadable": 552,
+        "capabilityBlocked": 12
+      },
+      "sub": {
+        "total": 86,
+        "public": 38,
+        "testOnly": 11,
+        "ready": 35,
+        "blocked": 2,
+        "loadable": 84,
+        "capabilityBlocked": 2
+      },
+      "activity": {
+        "total": 2166,
+        "public": 151,
+        "testOnly": 282,
+        "ready": 255,
+        "blocked": 1478,
+        "loadable": 664,
+        "capabilityBlocked": 1502
+      },
+      "event": {
+        "total": 171,
+        "public": 0,
+        "testOnly": 0,
+        "ready": 0,
+        "blocked": 171,
+        "loadable": 0,
+        "capabilityBlocked": 171
+      },
+      "daily": {
+        "total": 35,
+        "public": 31,
+        "testOnly": 4,
+        "ready": 0,
+        "blocked": 0,
+        "loadable": 35,
+        "capabilityBlocked": 0
+      },
+      "campaign": {
+        "total": 35,
+        "public": 3,
+        "testOnly": 3,
+        "ready": 6,
+        "blocked": 23,
+        "loadable": 12,
+        "capabilityBlocked": 23
+      },
+      "integrated_strategies": {
+        "total": 525,
+        "public": 1,
+        "testOnly": 0,
+        "ready": 22,
+        "blocked": 502,
+        "loadable": 23,
+        "capabilityBlocked": 502
+      },
+      "contingency_contract": {
+        "total": 19,
+        "public": 0,
+        "testOnly": 0,
+        "ready": 1,
+        "blocked": 18,
+        "loadable": 1,
+        "capabilityBlocked": 18
+      },
+      "climb_tower": {
+        "total": 227,
+        "public": 22,
+        "testOnly": 0,
+        "ready": 53,
+        "blocked": 152,
+        "loadable": 59,
+        "capabilityBlocked": 168
+      },
+      "reclamation": {
+        "total": 106,
+        "public": 0,
+        "testOnly": 0,
+        "ready": 0,
+        "blocked": 106,
+        "loadable": 0,
+        "capabilityBlocked": 106
+      },
+      "guide": {
+        "total": 2,
+        "public": 0,
+        "testOnly": 0,
+        "ready": 0,
+        "blocked": 2,
+        "loadable": 0,
+        "capabilityBlocked": 2
+      }
+    }
+  },
+  "priorities": [
+    {
+      "kind": "branch-program",
+      "id": "Missing or unsupported stage branch binding",
+      "affectedStages": 815
+    },
+    {
+      "kind": "device",
+      "id": "Artifact Center",
+      "affectedStages": 179
+    },
+    {
+      "kind": "stage-rules",
+      "id": "Invalid or incompatible variant rule receipt",
+      "affectedStages": 154
+    },
+    {
+      "kind": "device",
+      "id": "Burdenbeast Traveler",
+      "affectedStages": 150
+    },
+    {
+      "kind": "enemy",
+      "id": "enemy_2119_dyshhj_2",
+      "affectedStages": 115
+    },
+    {
+      "kind": "enemy-alias",
+      "id": "Stage-local enemy has unimplemented definition fields",
+      "affectedStages": 114
+    },
+    {
+      "kind": "mode",
+      "id": "reclamation",
+      "affectedStages": 106
+    },
+    {
+      "kind": "device",
+      "id": "Statuegeist",
+      "affectedStages": 94
+    },
+    {
+      "kind": "stage-rules",
+      "id": "Invalid rune parameter: level_predefine_tokens_random_spawn_on_tile.tile",
+      "affectedStages": 92
+    },
+    {
+      "kind": "device",
+      "id": "Strange Gourd",
+      "affectedStages": 87
+    },
+    {
+      "kind": "device",
+      "id": "Magic Gourd",
+      "affectedStages": 86
+    },
+    {
+      "kind": "device",
+      "id": "Iron Gourd",
+      "affectedStages": 86
+    }
+  ],
+  "blockers": [
+    {
+      "id": "native-code",
+      "detail": "REA reports no configured native decompiler; formulas, rounding, scheduler ordering and compiled dispatch are not recovered."
+    },
+    {
+      "id": "opaque-tables",
+      "detail": "Non-JSON payload format is unidentified; three JSON level-named payloads are LevelScript graphs, not decoded map/wave records."
+    },
+    {
+      "id": "coverage-refresh",
+      "detail": "Read-only content inventory command failed because sibling arkpedia-data/source/data/stage-devices.json is absent. Recorded counts are not refreshed."
+    },
+    {
+      "id": "source-version",
+      "detail": "Base/update and simulator CN/Global sources have distinct identities; active runtime correspondence is unverified."
+    }
+  ],
+  "limitations": [
+    "Bundle counts include base/update copies, not unique entities or active content.",
+    "Eight components have null script references and remain unresolved.",
+    "External reference closure and animation/art payloads are incomplete.",
+    "REA directory inventory hit its traversal/probe budgets; focused extractors define their own explicit scope.",
+    "The 64 MiB REA MCP metadata report refusal is preserved. Direct REA decoder validation is separately labelled, not presented as MCP Evidence."
+  ]
+}

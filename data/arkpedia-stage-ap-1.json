@@ -1,0 +1,1538 @@
+{
+  "code": "AP-1",
+  "name": "Originium Mining Security",
+  "description": "Defend against enemies in a hostile environment.\n<Poison Haze> Operators lose HP constantly",
+  "battle": {
+    "max_life": 10,
+    "unit_limit": 8,
+    "initial_dp": 20,
+    "max_dp": 99,
+    "dp_per_second": 1,
+    "dp_recovery_interval_seconds": 1,
+    "max_play_time": -1
+  },
+  "mapTags": [],
+  "mapTagSource": null,
+  "geometry": {
+    "slug": "ap-1",
+    "rows": 8,
+    "cols": 10,
+    "tileLegend": [
+      {
+        "key": "tile_forbidden",
+        "height": "high",
+        "walkable": false,
+        "deployable": "none",
+        "flyable": true
+      },
+      {
+        "key": "tile_forbidden",
+        "height": "low",
+        "walkable": false,
+        "deployable": "none",
+        "flyable": true
+      },
+      {
+        "key": "tile_wall",
+        "height": "high",
+        "walkable": false,
+        "deployable": "ranged",
+        "flyable": true
+      },
+      {
+        "key": "tile_road",
+        "height": "low",
+        "walkable": true,
+        "deployable": "melee",
+        "flyable": true
+      },
+      {
+        "key": "tile_end",
+        "height": "low",
+        "walkable": true,
+        "deployable": "none",
+        "flyable": true
+      },
+      {
+        "key": "tile_start",
+        "height": "low",
+        "walkable": true,
+        "deployable": "none",
+        "flyable": true
+      },
+      {
+        "key": "tile_floor",
+        "height": "low",
+        "walkable": false,
+        "deployable": "none",
+        "flyable": true
+      },
+      {
+        "key": "tile_flystart",
+        "height": "high",
+        "walkable": false,
+        "deployable": "none",
+        "flyable": true
+      }
+    ],
+    "tileGrid": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4
+      ],
+      [
+        5,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4
+      ],
+      [
+        5,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        2,
+        0
+      ],
+      [
+        0,
+        2,
+        2,
+        2,
+        3,
+        3,
+        2,
+        2,
+        2,
+        0
+      ],
+      [
+        0,
+        6,
+        6,
+        2,
+        3,
+        3,
+        2,
+        6,
+        6,
+        0
+      ],
+      [
+        7,
+        6,
+        6,
+        2,
+        3,
+        3,
+        2,
+        6,
+        6,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        5,
+        5,
+        0,
+        7,
+        0,
+        0
+      ]
+    ],
+    "routes": [
+      {
+        "motion": null,
+        "placeholder": true,
+        "start": null,
+        "end": null,
+        "checkpoints": [],
+        "waits": []
+      },
+      {
+        "motion": "walk",
+        "start": {
+          "row": 3,
+          "col": 0
+        },
+        "end": {
+          "row": 2,
+          "col": 9
+        },
+        "checkpoints": [
+          {
+            "type": "move",
+            "position": {
+              "row": 3,
+              "col": 1
+            }
+          },
+          {
+            "type": "move",
+            "position": {
+              "row": 3,
+              "col": 5
+            }
+          },
+          {
+            "type": "move",
+            "position": {
+              "row": 2,
+              "col": 5
+            }
+          }
+        ],
+        "waits": []
+      },
+      {
+        "motion": "walk",
+        "start": {
+          "row": 3,
+          "col": 0
+        },
+        "end": {
+          "row": 2,
+          "col": 9
+        },
+        "checkpoints": [
+          {
+            "type": "move",
+            "position": {
+              "row": 3,
+              "col": 5
+            }
+          },
+          {
+            "type": "move",
+            "position": {
+              "row": 2,
+              "col": 5
+            }
+          }
+        ],
+        "waits": []
+      },
+      {
+        "motion": "walk",
+        "start": {
+          "row": 2,
+          "col": 0
+        },
+        "end": {
+          "row": 2,
+          "col": 9
+        },
+        "checkpoints": [
+          {
+            "type": "move",
+            "position": {
+              "row": 2,
+              "col": 5
+            }
+          }
+        ],
+        "waits": []
+      },
+      {
+        "motion": "walk",
+        "start": {
+          "row": 7,
+          "col": 4
+        },
+        "end": {
+          "row": 1,
+          "col": 9
+        },
+        "checkpoints": [
+          {
+            "type": "move",
+            "position": {
+              "row": 1,
+              "col": 4
+            }
+          }
+        ],
+        "waits": []
+      },
+      {
+        "motion": "walk",
+        "start": {
+          "row": 7,
+          "col": 5
+        },
+        "end": {
+          "row": 2,
+          "col": 9
+        },
+        "checkpoints": [
+          {
+            "type": "move",
+            "position": {
+              "row": 2,
+              "col": 5
+            }
+          }
+        ],
+        "waits": []
+      },
+      {
+        "motion": "fly",
+        "start": {
+          "row": 7,
+          "col": 7
+        },
+        "end": {
+          "row": 1,
+          "col": 9
+        },
+        "checkpoints": [
+          {
+            "type": "move",
+            "position": {
+              "row": 3,
+              "col": 6
+            }
+          }
+        ],
+        "waits": [
+          {
+            "type": "wait_for_seconds",
+            "after_checkpoint": 0,
+            "seconds": 3
+          }
+        ]
+      },
+      {
+        "motion": "fly",
+        "start": {
+          "row": 6,
+          "col": 0
+        },
+        "end": {
+          "row": 1,
+          "col": 9
+        },
+        "checkpoints": [
+          {
+            "type": "move",
+            "position": {
+              "row": 4,
+              "col": 3
+            }
+          }
+        ],
+        "waits": [
+          {
+            "type": "wait_for_seconds",
+            "after_checkpoint": 0,
+            "seconds": 4
+          }
+        ]
+      },
+      {
+        "motion": "walk",
+        "start": {
+          "row": 7,
+          "col": 5
+        },
+        "end": {
+          "row": 1,
+          "col": 9
+        },
+        "checkpoints": [
+          {
+            "type": "move",
+            "position": {
+              "row": 1,
+              "col": 5
+            }
+          }
+        ],
+        "waits": []
+      }
+    ],
+    "waves": [
+      {
+        "index": 0,
+        "duration": 83,
+        "pre_delay": 0,
+        "post_delay": 0,
+        "max_wait_for_next_wave": null,
+        "spawns": [
+          {
+            "enemy": "Hound",
+            "enemy_id": "enemy_1000_gopro",
+            "count": 1,
+            "time": 3,
+            "route": 1,
+            "fragment": 1
+          },
+          {
+            "enemy": "Originium Slug",
+            "enemy_id": "enemy_1007_slime",
+            "count": 2,
+            "time": 10,
+            "interval": 1,
+            "route": 2,
+            "fragment": 1
+          },
+          {
+            "enemy": "Originium Slug",
+            "enemy_id": "enemy_1007_slime",
+            "count": 2,
+            "time": 15,
+            "interval": 1,
+            "route": 3,
+            "fragment": 1
+          },
+          {
+            "enemy": "Originium Slug",
+            "enemy_id": "enemy_1007_slime",
+            "count": 2,
+            "time": 20,
+            "interval": 1,
+            "route": 3,
+            "fragment": 1
+          },
+          {
+            "enemy": "Hound",
+            "enemy_id": "enemy_1000_gopro",
+            "count": 2,
+            "time": 26,
+            "interval": 1,
+            "route": 2,
+            "fragment": 1
+          },
+          {
+            "enemy": "Soldier",
+            "enemy_id": "enemy_1002_nsabr",
+            "count": 1,
+            "time": 39,
+            "route": 4,
+            "fragment": 2
+          },
+          {
+            "enemy": "Soldier",
+            "enemy_id": "enemy_1002_nsabr",
+            "count": 2,
+            "time": 47,
+            "interval": 5,
+            "route": 5,
+            "fragment": 2
+          },
+          {
+            "enemy": "Monster",
+            "enemy_id": "enemy_1005_yokai",
+            "count": 1,
+            "time": 55,
+            "route": 6,
+            "fragment": 2
+          },
+          {
+            "enemy": "Monster",
+            "enemy_id": "enemy_1005_yokai",
+            "count": 1,
+            "time": 55,
+            "route": 7,
+            "fragment": 2
+          },
+          {
+            "enemy": "Originium Slug",
+            "enemy_id": "enemy_1007_slime",
+            "count": 3,
+            "time": 79,
+            "interval": 2,
+            "route": 8,
+            "fragment": 3
+          },
+          {
+            "enemy": "Originium Slug",
+            "enemy_id": "enemy_1007_slime",
+            "count": 3,
+            "time": 79,
+            "interval": 2,
+            "route": 2,
+            "fragment": 3
+          },
+          {
+            "enemy": "Originium Slug",
+            "enemy_id": "enemy_1007_slime",
+            "count": 2,
+            "time": 80,
+            "interval": 2,
+            "route": 4,
+            "fragment": 3
+          },
+          {
+            "enemy": "Originium Slug",
+            "enemy_id": "enemy_1007_slime",
+            "count": 2,
+            "time": 80,
+            "interval": 2,
+            "route": 3,
+            "fragment": 3
+          }
+        ]
+      }
+    ],
+    "spawnTiles": [
+      {
+        "key": "tile_start",
+        "row": 2,
+        "col": 0,
+        "routes": [
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "key": "tile_start",
+        "row": 3,
+        "col": 0,
+        "routes": [
+          1,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "key": "tile_flystart",
+        "row": 6,
+        "col": 0,
+        "routes": [
+          7
+        ]
+      },
+      {
+        "key": "tile_start",
+        "row": 7,
+        "col": 4,
+        "routes": [
+          4,
+          4
+        ]
+      },
+      {
+        "key": "tile_start",
+        "row": 7,
+        "col": 5,
+        "routes": [
+          5,
+          8
+        ]
+      },
+      {
+        "key": "tile_flystart",
+        "row": 7,
+        "col": 7,
+        "routes": [
+          6
+        ]
+      }
+    ],
+    "objectiveTiles": [
+      {
+        "key": "tile_end",
+        "row": 1,
+        "col": 9,
+        "routes": [
+          4,
+          6,
+          7,
+          8,
+          4
+        ]
+      },
+      {
+        "key": "tile_end",
+        "row": 2,
+        "col": 9,
+        "routes": [
+          1,
+          2,
+          3,
+          3,
+          2,
+          5,
+          2,
+          3
+        ]
+      }
+    ],
+    "enemyConfigurations": [
+      {
+        "enemy_id": "enemy_1000_gopro",
+        "slug": "hound",
+        "name": "Hound",
+        "database_level": 0
+      },
+      {
+        "enemy_id": "enemy_1002_nsabr",
+        "slug": "soldier",
+        "name": "Soldier",
+        "database_level": 0
+      },
+      {
+        "enemy_id": "enemy_1005_yokai",
+        "slug": "monster",
+        "name": "Monster",
+        "database_level": 0
+      },
+      {
+        "enemy_id": "enemy_1007_slime",
+        "slug": "originium_slug_enemy_1007_slime",
+        "name": "Originium Slug",
+        "database_level": 0
+      }
+    ],
+    "suppliedUnits": {
+      "fixed_squad": [],
+      "deployable_tokens": []
+    },
+    "hasConditionalSpawns": false
+  },
+  "devices": [],
+  "tokens": [],
+  "pathing": {
+    "schemaVersion": 1,
+    "syntheticRoutes": [],
+    "producer": "Arkpedia stage browser / buildPlaybackPaths",
+    "stage": "AP-1",
+    "geometryHash": "0292da6a0257b08158046a8f3ba8b2d6fddd52465e5c647507ae3edb38628260",
+    "moveScale": 0.65,
+    "paths": {
+      "1": {
+        "points": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            9,
+            2
+          ]
+        ],
+        "distances": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "length": 10,
+        "breaks": [],
+        "flying": false,
+        "holds": [],
+        "nodes": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            9,
+            2
+          ]
+        ]
+      },
+      "2": {
+        "points": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            9,
+            2
+          ]
+        ],
+        "distances": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "length": 10,
+        "breaks": [],
+        "flying": false,
+        "holds": [],
+        "nodes": [
+          [
+            0,
+            3
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            9,
+            2
+          ]
+        ]
+      },
+      "3": {
+        "points": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            9,
+            2
+          ]
+        ],
+        "distances": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "length": 9,
+        "breaks": [],
+        "flying": false,
+        "holds": [],
+        "nodes": [
+          [
+            0,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            9,
+            2
+          ]
+        ]
+      },
+      "4": {
+        "points": [
+          [
+            4,
+            7
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            9,
+            1
+          ]
+        ],
+        "distances": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "length": 11,
+        "breaks": [],
+        "flying": false,
+        "holds": [],
+        "nodes": [
+          [
+            4,
+            7
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            9,
+            1
+          ]
+        ]
+      },
+      "5": {
+        "points": [
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            9,
+            2
+          ]
+        ],
+        "distances": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "length": 9,
+        "breaks": [],
+        "flying": false,
+        "holds": [],
+        "nodes": [
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            9,
+            2
+          ]
+        ]
+      },
+      "6": {
+        "points": [
+          [
+            7,
+            7
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            9,
+            1
+          ]
+        ],
+        "distances": [
+          0,
+          4.123105625617661,
+          7.72865690108165
+        ],
+        "length": 7.72865690108165,
+        "breaks": [],
+        "flying": true,
+        "holds": [
+          {
+            "at": 4.123105625617661,
+            "seconds": 3,
+            "point": [
+              6,
+              3
+            ],
+            "tunnel": false
+          }
+        ],
+        "nodes": [
+          [
+            7,
+            7
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            9,
+            1
+          ]
+        ]
+      },
+      "7": {
+        "points": [
+          [
+            0,
+            6
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            9,
+            1
+          ]
+        ],
+        "distances": [
+          0,
+          3.6055512754639896,
+          10.313755207963359
+        ],
+        "length": 10.313755207963359,
+        "breaks": [],
+        "flying": true,
+        "holds": [
+          {
+            "at": 3.6055512754639896,
+            "seconds": 4,
+            "point": [
+              3,
+              4
+            ],
+            "tunnel": false
+          }
+        ],
+        "nodes": [
+          [
+            0,
+            6
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            9,
+            1
+          ]
+        ]
+      },
+      "8": {
+        "points": [
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            9,
+            1
+          ]
+        ],
+        "distances": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "length": 10,
+        "breaks": [],
+        "flying": false,
+        "holds": [],
+        "nodes": [
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            9,
+            1
+          ]
+        ]
+      }
+    }
+  },
+  "art": null,
+  "gates": null,
+  "fixedSquad": null,
+  "enemies": {
+    "enemy_1000_gopro": {
+      "key": "enemy_1000_gopro",
+      "prefabKey": "enemy_1000_gopro",
+      "name": "Hound",
+      "level": 0,
+      "rank": "NORMAL",
+      "applyWay": "MELEE",
+      "stats": {
+        "maxHp": 820,
+        "atk": 190,
+        "def": 0,
+        "res": 20,
+        "moveSpeed": 1.9,
+        "bat": 1.4,
+        "aspd": 100,
+        "rangeRadius": 0,
+        "rawRangeRadius": 0,
+        "blockCnt": 1,
+        "massLevel": 0,
+        "lpr": 1,
+        "hpRecoveryPerSec": 0,
+        "elementRes": 0,
+        "elementDmgRes": 0,
+        "hitRatePhys": 0,
+        "hitRateArts": 0,
+        "dmgType": "phys",
+        "dmgTypes": [
+          "phys"
+        ],
+        "motion": "WALK",
+        "immunities": {
+          "stun": false,
+          "silence": false,
+          "sleep": false,
+          "frozen": false,
+          "levitate": false
+        },
+        "otherImmunities": [],
+        "tauntLevel": 0
+      },
+      "abilities": [],
+      "talents": {
+        "bb": {},
+        "bbStr": {},
+        "groups": {}
+      },
+      "skills": [],
+      "notCountInTotal": false,
+      "tags": [
+        "infection"
+      ]
+    },
+    "enemy_1007_slime": {
+      "key": "enemy_1007_slime",
+      "prefabKey": "enemy_1007_slime",
+      "name": "Originium Slug",
+      "level": 0,
+      "rank": "NORMAL",
+      "applyWay": "MELEE",
+      "stats": {
+        "maxHp": 550,
+        "atk": 130,
+        "def": 0,
+        "res": 0,
+        "moveSpeed": 1,
+        "bat": 1.7,
+        "aspd": 100,
+        "rangeRadius": 0,
+        "rawRangeRadius": 0,
+        "blockCnt": 1,
+        "massLevel": 0,
+        "lpr": 1,
+        "hpRecoveryPerSec": 0,
+        "elementRes": 0,
+        "elementDmgRes": 0,
+        "hitRatePhys": 0,
+        "hitRateArts": 0,
+        "dmgType": "phys",
+        "dmgTypes": [
+          "phys"
+        ],
+        "motion": "WALK",
+        "immunities": {
+          "stun": false,
+          "silence": false,
+          "sleep": false,
+          "frozen": false,
+          "levitate": false
+        },
+        "otherImmunities": [],
+        "tauntLevel": 0
+      },
+      "abilities": [],
+      "talents": {
+        "bb": {},
+        "bbStr": {},
+        "groups": {}
+      },
+      "skills": [],
+      "notCountInTotal": false,
+      "tags": [
+        "infection"
+      ]
+    },
+    "enemy_1002_nsabr": {
+      "key": "enemy_1002_nsabr",
+      "prefabKey": "enemy_1002_nsabr",
+      "name": "Soldier",
+      "level": 0,
+      "rank": "NORMAL",
+      "applyWay": "MELEE",
+      "stats": {
+        "maxHp": 1650,
+        "atk": 200,
+        "def": 100,
+        "res": 0,
+        "moveSpeed": 1.1,
+        "bat": 2,
+        "aspd": 100,
+        "rangeRadius": 0,
+        "rawRangeRadius": 0,
+        "blockCnt": 1,
+        "massLevel": 1,
+        "lpr": 1,
+        "hpRecoveryPerSec": 0,
+        "elementRes": 0,
+        "elementDmgRes": 0,
+        "hitRatePhys": 0,
+        "hitRateArts": 0,
+        "dmgType": "phys",
+        "dmgTypes": [
+          "phys"
+        ],
+        "motion": "WALK",
+        "immunities": {
+          "stun": false,
+          "silence": false,
+          "sleep": false,
+          "frozen": false,
+          "levitate": false
+        },
+        "otherImmunities": [],
+        "tauntLevel": 0
+      },
+      "abilities": [],
+      "talents": {
+        "bb": {},
+        "bbStr": {},
+        "groups": {}
+      },
+      "skills": [],
+      "notCountInTotal": false,
+      "tags": []
+    },
+    "enemy_1005_yokai": {
+      "key": "enemy_1005_yokai",
+      "prefabKey": "enemy_1005_yokai",
+      "name": "Monster",
+      "level": 0,
+      "rank": "NORMAL",
+      "applyWay": "NONE",
+      "stats": {
+        "maxHp": 800,
+        "atk": 0,
+        "def": 50,
+        "res": 0,
+        "moveSpeed": 0.9,
+        "bat": 2.3,
+        "aspd": 100,
+        "rangeRadius": 0,
+        "rawRangeRadius": 0,
+        "blockCnt": 1,
+        "massLevel": 0,
+        "lpr": 1,
+        "hpRecoveryPerSec": 0,
+        "elementRes": 0,
+        "elementDmgRes": 0,
+        "hitRatePhys": 0,
+        "hitRateArts": 0,
+        "dmgType": "none",
+        "dmgTypes": [
+          "none"
+        ],
+        "motion": "FLY",
+        "immunities": {
+          "stun": false,
+          "silence": false,
+          "sleep": false,
+          "frozen": false,
+          "levitate": false
+        },
+        "otherImmunities": [],
+        "tauntLevel": 0
+      },
+      "abilities": [
+        {
+          "text": "Flying unit.",
+          "format": "NORMAL"
+        }
+      ],
+      "talents": {
+        "bb": {},
+        "bbStr": {},
+        "groups": {}
+      },
+      "skills": [],
+      "notCountInTotal": false,
+      "tags": [
+        "drone"
+      ]
+    }
+  },
+  "rules": {
+    "variant": null,
+    "source": {
+      "repository": "Kengxxiao/ArknightsGameData",
+      "commit": "a550f5e048bb94e7cdefc6eb97a4091f0c4c7add",
+      "path": "zh_CN/gamedata/levels/obt/weekly/level_weekly_toxic_1.json",
+      "sha256": "df8f9458d0bde63dc8d88a1d722cfee4818f9951ddd6e9ed300b3dc6768d81cb",
+      "gitBlob": "a267910ee802d4d359fd5b92e2fc1052c8870b5b",
+      "stageTable": {
+        "path": "zh_CN/gamedata/excel/stage_table.json",
+        "gitBlob": "02bb142f3c4a8ee547c9dac78e6552e0d9f8d9b0",
+        "sha256": "fb5761231abe236ba1ce9a0a73ddf5bdda9e0540795d9f3c53a0de026cbd2ce5",
+        "stageId": "wk_toxic_1",
+        "levelId": "Obt/Weekly/level_weekly_toxic_1"
+      }
+    },
+    "battle": {
+      "max_play_time": -1
+    },
+    "enemies": {},
+    "enemyAdd": {},
+    "hiddenGroups": {}
+  },
+  "environment": [
+    {
+      "kind": "periodic_damage",
+      "damage": 5,
+      "interval": 0.5
+    }
+  ],
+  "contentRuleRefresh": {
+    "schemaVersion": 1,
+    "source": {
+      "repository": "arkpedia/arkpedia-data",
+      "commit": "66232ee06377d791fb130248d680764c286e5c99",
+      "files": [
+        {
+          "path": "stages/ap-1.json",
+          "sha256": "dfef87a0d9fcfd32a468b24710f51ccb29bad648582a49d00022228a40695c6b"
+        },
+        {
+          "path": "stage-geometry/ap-1.json",
+          "sha256": "0292da6a0257b08158046a8f3ba8b2d6fddd52465e5c647507ae3edb38628260"
+        },
+        {
+          "path": "stage-devices.json",
+          "sha256": "ce327e4670a1e37ede4c0e0b269225ea549699f9b8a40158f08cb875e01ea274"
+        }
+      ],
+      "localFiles": [
+        {
+          "path": "data/stage-rules/ap-1.json",
+          "sha256": "0872988ed4fdc83c817b9bf11df297d7fcdb06a0bf6e9d8ce817157b00fca63a"
+        },
+        {
+          "path": "data/stage-rules/levels/27aac17d06485da72f4bbee28d993c89b51fdff0259f03cc041d4d8a19d6e4d5.json",
+          "sha256": "27aac17d06485da72f4bbee28d993c89b51fdff0259f03cc041d4d8a19d6e4d5"
+        },
+        {
+          "path": ".cache/arkpedia/original-level-blobs/a267910ee802d4d359fd5b92e2fc1052c8870b5b.json",
+          "sha256": "df8f9458d0bde63dc8d88a1d722cfee4818f9951ddd6e9ed300b3dc6768d81cb"
+        },
+        {
+          "path": ".cache/arkpedia/original-level-blobs/a267910ee802d4d359fd5b92e2fc1052c8870b5b.json",
+          "sha256": "df8f9458d0bde63dc8d88a1d722cfee4818f9951ddd6e9ed300b3dc6768d81cb"
+        },
+        {
+          "path": "data/arkpedia-environment-native-source.json",
+          "sha256": "f85082fa9b085a473e1424de3d2c6d0097ced0297de0636a62baf60789d76de2"
+        }
+      ]
+    },
+    "validation": {
+      "smoke": {
+        "seconds": 10,
+        "spawned": 1,
+        "errors": 0
+      },
+      "waveSchedule": {
+        "id": "ap-1",
+        "seconds": 98.93333333333334,
+        "spawned": 24,
+        "expected": 24,
+        "dynamicSpawns": 0,
+        "reason": "cleared",
+        "scope": "No-deployment route/wave sweep with raised life only, using the compiled stage time limit; not a playable clear or fidelity approval"
+      },
+      "browserStartup": {
+        "id": "ap-1",
+        "seconds": 20,
+        "errors": [],
+        "units": 5,
+        "canvas": true,
+        "scope": "Mobile landscape browser startup and canvas runtime; not a fidelity approval"
+      }
+    },
+    "changed": [
+      "rules",
+      "battle",
+      "environment"
+    ]
+  }
+}

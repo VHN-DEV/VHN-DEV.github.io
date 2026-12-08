@@ -1,0 +1,78 @@
+# Ink-Stained Archive (CCB#5-1, `level_crisis_v2_05-01`): the base level, and 旺财
+
+The Contingency Contract level of the ink event, opened as its **base level**: what the original level does with no contract chosen. The mode itself stays closed; this one level is opened by id. The printing, its characters, the Writing Knife and the event's enemies are in `docs/STAGE-INK-REVIEW.md`.
+
+- **Sources:** the level file at the pinned game-data commit (`zh_CN/gamedata/levels/obt/crisis/v2/level_crisis_v2_05-01.json`, receipt `data/stage-rules/level_crisis_v2_05-01.json`); its stage record and geometry in arkpedia-data (the data pin was moved to `621ead96` for it); `cc-stages.json` for its code.
+- **Code:** `build-stage.mjs` (`CONTRACT_BASE_LEVELS`, `stageModeOpen`, `contractStageSource`), `stage-ink.js` (`compileInkRule`'s three more keys, `inkContractBranch`), `stage-rules.js` (`char_cost_add`), `stage-branches.mjs` (the contract branch as a no-op), `enemy-wealth-features.js` and `arkpedia-enemy-wealth.js` (旺财).
+- **Opens:** `level_crisis_v2_05-01` (1,358 available).
+
+## What the base level is
+
+- **Field:** 8 by 12, with tunnels, a hole and a fence. Character tiles: two Wealth, one Mountain, the rest empty. Life 3, 10 DP at the start.
+- **Printing:** 18 of 38 SP at the start (first stamps at 20 s, then every 38 s). A Soldier tile summons one 操戈, not two (`camp_tile_summon_cnt`).
+- **Cards:** the Writing Knife for 10 DP (20 less 10, the level's `char_cost_add`), and the six character cards.
+- **Enemies sent:** 12 Serious 'Bitey' (`enemy_1123_spsbr_2`), 10 拔山, 9 挟潮·来, 4 云中墨贼·蚀, 4 浪里玄条: 39 in all. Their records are rewritten by the level: 操戈 3,500 HP / 300 ATK / 180 DEF, 挟潮 10,000 HP / 50 RES, 浪里玄条 29,000 HP, Serious 'Bitey' 3,500 HP / 330 ATK / speed 1.2, and a 饷事 gives 5 DP. Serious 'Bitey' also starts with neither of its two attributes here (`yinyang.dynamic` -1: its native start gives one only for 0 or 1). Nothing on this field gives an attribute, so its hits are never scaled by one: it is a plain enemy in this level.
+- **Not sent without a contract:** the level's five hidden groups (`thief1`, `thief2`, `bashan`, `fish`, `frog`: 3 + 2 more 云中墨贼, 2 more 拔山, 6 more 浪里玄条, and all five 旺财) and its branch `cai_fish` (one 浪里玄条).
+
+## 旺财 (`enemy_10058_cjfrog`, and 招财 `_2`)
+
+Only the level's contracts send it, but the level lists its record, so it is built.
+
+- It starts with one coin. With the coin its attack is a shot: ATK x 2 Physical (the Archive rewrites it to x 1.5, range 3.75) at a unit of the players' side on the ground within its range (2.5), landing 0.567 s into the 1.633 s clip.
+- Once a shot was fired it has no coin: it only fights what blocks it, at 100% ATK.
+- Its skill Prey (first after 2 s, then every 4 s, the clock running from the start): a 无谓 or 饮啄 within 1.5 is removed, and when the 2 s cast ends it has a coin again. Neither of those two is built, and the Archive has none.
+
+## Inferences, for the owner to check
+
+- **The base level.** A Contingency Contract level is never played with no contract in the game's ranking sense; this is the level as its file runs when no contract adds anything. Hidden groups are off unless a rule switches them on, as in every other level.
+- **`cai_fish`.** Nothing in the level or the printing system runs this branch, and no pinned buff template names it, so it is read as one of the contracts'. The site's contract archive (not a pinned source yet, see below) agrees: the contract 环境：浪中大鳞 (`char_tile_summon_1`) runs it each time a 饷事 reaches the objective, summoning one 浪里玄条. It never runs in the base level.
+- **`crisis_v2_comment` 1** in the rune changes nothing (a mark for the mode's own text).
+- **The name** "Ink-Stained Archive" is written in the simulator (`CONTRACT_BASE_LEVELS`): the data's `cc-stages.json` row has the code `CCB#5-1` and no name. If the row gets a name, that one is used.
+- **旺财:** it picks the latest-deployed unit in range (an enemy's ordinary order); the coin is spent when the shot is released, and kept if the target is gone before that; a removed 无谓/饮啄 is counted as killed, where PRTS says "as if it reached the end".
+- **浪里玄条 and tunnels:** its search for the next tile does not know tunnels. In this level its routes reach their checkpoints over the tiles themselves (checked by running the level).
+
+## The contracts (all 64 built)
+
+- **Source.** `data/arkpedia-ccb-contracts.json`: the level's slice of arkpedia-data `source/data/ccb/archive.json` at commit `3b6473b5b0` (branch `feat/ccb-helper-season5`), copied by `tools/arkpedia/ccb-contracts.mjs` with its origin and a digest. The archive is not on arkpedia-data `main`, so it cannot come through the stage library's data pin; when it is, read it from there and drop the copy. That commit is pushed and immutable, but a rebase of its branch could leave it unreachable. The slice was compared with the archive's own upstream (`pfyy/OpenBachelorS` `data/crisisV2/crisis_v2_season_5_1.json`): for this level a selector only ever carries its class mask, tile-kind mask and height mask, so nothing is lost.
+- **How a contract is compiled.** A contract is a list of runes. `shared/arkpedia/stage-contracts.js` turns each into a level rune (`contractRune`: the selector its kind is known with, or a refusal) and the one rule compiler reads it. At build time every contract is compiled against the level's own rules, and the stage carries the result (`stage.contracts`): each contract is `built`, with its runes, or carries the reason it is not.
+- **How a selection is applied.** `applyStageContracts(stage, ids, compileStageRules)` at battle creation: it recompiles the level's rules with the chosen contracts' runes and rewrites the stage's battle numbers, rules and token costs. It refuses an unknown id, a contract twice, two contracts of one group, two that exclude each other, a contract that is not built, and any changed rule it does not know how to hand to the engine. In the client the selection is the address parameter `contracts=` with the contracts' rune ids, comma-separated (for example `?stage=level_crisis_v2_05-01&contracts=global_lifepoint_1,char_hp_2`).
+- **In the client** the set is applied to the battle data as a whole (`applyContractsToData`): the stage and the enemy records the battle reads. A tile a contract closes is closed to the Knife and the cards too.
+- **Built:** Life Points 1 (`global_lifepoint_1`); natural DP at 1/1.333, 1/2, 1/4 of the rate (`global_costrecovery_1` to `_3`); squad of 10 or 7 (`global_squadnum_1`, `_2`); deployment limit less 2 or 4 (`global_pcharnum_1`, `_2`); redeployment time x1.75 (`char_respawntime_p2`); Guards and Supporters, or Casters and Specialists, at twice the DP (`char_cost_guard_1`, `char_cost_mage_1`); the Knife +10 DP (`tjgsd_cost_1`); the Mountain card +20 DP (`highland_losthp_1`); 3 or 6 tiles that take nothing (`forbid_location_1`, `_2`); every unit's HP or ATK less 20% or 30% (`char_hp_1`, `_2`, `char_atk_1`, `_2`).
+- **Built, enemy numbers:** every enemy's ATK +40% or +60% (`enemy_atk_1`, `_2`), HP +60% (`enemy_hp_1`), DEF +200 (`enemy_def_1`); 拔山 ATK +90% and HP +70% (`tjgdlb_atkhp_1`); 操戈 ATK and DEF +100% (`tjgxb_atkdef_1`), HP +120% (`tjgxb_hp_1`); 云中墨贼·蚀 ATK +100% (`tsz_atk_1`), HP +100% (`tsz_hp_1`), DEF +70% and RES +50 (`tsz_defres_1`); 挟潮·来 HP and ATK +100% (`tjgsfj_hpatk_1`); 浪里玄条 (and 旺财, once it is sent) ATK +100% (`lyfrog_atk_1`), DEF +300 and weight +2 (`lyfrog_defweight_1`); 浪里玄条 DEF +200 and RES +30 (`ly_defres_1`), weight +3 (`ly_weight_1`). They are written onto the level's compiled enemy records when the set is applied: each attribute x (1 + the sum of its scales), then + the additions.
+- **Built, more enemies:** two more 拔山 (`tjgdlb_hidden_1`), three 云中墨贼·蚀 on the field from the start (`tsz_hidden_1`), two more of them later (`tsz_hidden_2`), six more 浪里玄条 (`ly_hidden_1`), and the five 旺财 (`frog_hidden_1`): 57 enemies with all five. These are the level's hidden groups. The wave program is compiled by the stage's own wave compiler, once for every set of the five groups (31 besides the base), and a chosen set swaps in its waves, wave program, spawn tiles and paths; the build checks that nothing else differs. 旺财's record is in the stage with the level's rewriting: range 3.75, which is the 2.5 x 1.5 its contract's text speaks of, and a shot of ATK x1.5.
+- **Built, the printing's own:** a Soldier tile summons two 操戈 (`tjgxb_cnt_1`: the contract sets the printing rune's own `camp_tile_summon_cnt`, reaching it by the name `env_rune`); tiles (3,6) and (4,10) start as Soldier tiles (`char_tile_bing_1`); 浪里玄条's ATK +100% and the Knife no longer does anything to it (`ly_bookimmune_1`: `forbid_carp_being_erased`); every enemy's two elemental resistances +30 (`enemy_element_res_1`).
+- **Built, enemy buffs:** every enemy takes 25% or 35% less Physical damage (`enemy_physical_reduction_1`, `_2`) or Arts damage (`enemy_magical_reduction_1`, `_2`); 操戈 cannot be blocked (`tjgxb_immune_1`); 拔山 is immune to Stun, Freeze, Sleep and attraction and weighs 2 more (`tjgdlb_immune_1`); 云中墨贼·蚀 has the same immunities and HP +150% (`tsz_hp_immune_1`). The three global buffs and the three immunity abilities are reviewed from the client's own definitions (`data/arkpedia-native-stage-rules.json`, `stage-native-rules.js`): the damage buffs target the enemy side, so a 饷事 or 炊事 is not covered; their values add up inside one held buff, as the template does.
+- **Readings [inference]:** under `ly_bookimmune_1` the Knife on a 鱼 tile cuts nothing, leaves the tile as it is and comes back; the scales of this rune kind add up across contracts, the ones for every enemy and the ones for a named enemy together (the contracts' own text says "同类效果叠加" for the general ones); "every enemy" is every enemy record of the level, so a 饷事 has 4,800 HP under `enemy_hp_1` and the stamps' 3,000 no longer remove it, and a 操戈 a Soldier tile summons is scaled like one from a wave; the HP and ATK contracts scale operators and their summons as they are deployed, not the Ridge; "risk" in the client is the sum of the chosen contracts' scores, without the groups' bonuses; which contracts may be chosen together is the archive's `group` and `exclusion` (the upstream file also has a `mutexGroupKey` on each contract, which groups far more contracts than can be meant as exclusive, and is not used).
+
+## The last fourteen contracts
+
+Each is a buff the client defines (`data/arkpedia-native-stage-rules.json`, reviewed clause by clause in `stage-native-rules.js`: 22 prefabs, 15 templates) or a talent rewrite. The compiler reads the rune only in the form its contract has, and the companions of a contract come together or not at all.
+
+- **Extra deployment cost** (`extra_cost_1`, `_2`: 5 or 10 DP). `global_deploy_cost_post_delta` with the buff `common_apply_deploy_cost_post_delta` -> `rules.deployCostExtra`. After the card's own cost is paid, that much more is taken; with less left, all that is left; never below zero. Paid by an operator, a summon's card, the Knife and the character cards (the summon's card through `deployRegularSummon`; no test places one in this level).
+- **Vanguards bleed** (`char_deploy_bleed_1`): `rules.deployBleed`, 100 True damage with no source each second for 10 s after deployment. **Defenders are stunned** (`char_deploy_stun_1`): `rules.deployStun`, 10 s as they are placed.
+- **SP on character tiles** (`char_sp_reduce_1`): `rules.inkSpDown`, an operator deployed on a character tile recovers SP at half its rate for that deployment.
+- **The stamps stun** (`daily_stun_1`): `rules.inkStampStun`, an operator that takes the stamps' damage is stunned 10 s.
+- **The Knife's withdrawal** (`tjgsd_retreat_1`): `rules.inkKnifeWithdraw`, as the Knife leaves, the operators on the four tiles around it are removed.
+- **旺财 and 浪里玄条** (`lyfrog_hplife_1`): HP +150% and one more Life Point at the objective (`enemy_life_reduce_add`, written onto the records), one more Block to hold (`rules.enemyBlockVolume`), and the game's ordinary Resist for good (`rules.enemyStatusResistance`).
+- **云中墨贼·蚀 after a theft** (`tsz_aftersteal_1`, `_2`): `rules.inkThiefAfterSteal`, ATK +150% and its attack radius 2 longer, or ATK +120%. `enemy_mode_range_extendable` is accepted only with the longer reach.
+- **旺财's coins** (`frog_coin_1`): `rules.wealthCoins`, it starts with two coins (two shots before it fights in melee; a Prey still gives back one), DEF +80%.
+- **旺财's second target** (`frog_hp_1`): HP +100%, and the talent addition `Attack.attack@max_target` +1 with its two selector runes: each shot hits two targets.
+- **拔山 under the stamps** (`tjgdlb_tankreduce_1`): the talent addition `1.damage_scale` -0.2 (0.4 -> 0.2 of the stamps' damage), DEF +50%, RES +25.
+- **A 浪里玄条 for each 饷事 home** (`char_tile_summon_1`): `rules.inkExitBranch`. The level's branch `cai_fish` is now compiled like any other (one 浪里玄条 on the branch's own route, marked `unmanaged`), and a 饷事 that reaches the objective runs it (`StageBranchScheduler.advanceUnmanaged`). In the base level nothing runs it.
+- **Talent additions** are applied where the set is applied (`enemyWithTalents`): the build compiles an ability's parameters from the talents, so a contract's addition is written onto the compiled parameter and the record's talent together, after checking that the parameter still holds the talent's number (`TALENT_PARAMS`: 拔山's `scale`, 旺财's `targets`). A talent no ability is listed for leaves the contract not built.
+
+### Readings [inference], for the owner to check
+
+- **Extra cost:** the template leaves out a unit "freely spawned from the deck"; that is read as a placement some effect makes free, not as a card whose own cost is 0, so the character cards pay it too. The cards' shown cost does not include it.
+- **Bleed:** ten hits, the first one second after deployment.
+- **SP down:** `SP_RECOVER_RATIO` is read as a share of the rate (the text says -50%). Other places in the simulator read the same attribute as a flat amount off the rate; the two agree for an operator recovering 1 SP a second. "A character tile" is any tile of the printing, whatever is written on it, a Ridge's tile too; a move (the Friend tile) does not change it.
+- **The Knife's withdrawal:** the template kills (`InstantKill`, no rebirth) and the text says "forced retreat"; it is a death nothing brings back from, with no DP returned.
+- **Resist** also halves 浪里玄条's own 10 s stun when it is printed out (the engine's ordinary rule for a stun).
+- **The thief's bonus** comes as its cast ends (the game looks once a second); "reach" is its attack radius.
+- **旺财's second target** is the next unit of the same order when the shot begins; if it is gone by the release only the first is hit.
+- **The branch:** the buff's own template names a branch `branch_xuantiao`, which no level has; the contract's rune gives `branch_id` `cai_fish`, and that is the one run. Its 浪里玄条 is not in the stage's count, keeps the battle going while it lives, and costs its Life Points at the objective.
+
+## Checks
+
+- `test/arkpedia-stage-contracts.test.js`: all 64 built; each group's behaviour in a battle (the two tests for these fourteen: the players' side, and the last enemy contracts); the companions refused apart; the heaviest set run to its end.
+- `test/arkpedia-stage-ink-archive.test.js`: the rune's three keys; the Knife's cost rune; the contract branch's shape; the mode open for this level only, with its code and name; the base level's rules, rewritten records, cards and the exact 39 enemies of a whole run; one 操戈 for a Soldier tile and 5 DP for a carrier; 旺财's source review, its rewritten shot, its one coin, its melee state and Prey.

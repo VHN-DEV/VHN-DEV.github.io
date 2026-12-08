@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "source": {
+    "path": "D:/YostarGames/Arknights_EN/GameAssembly.dll",
+    "sha256": "496be6f7bfe29f4b42c2a62269199e6fed697183086be773885fbe26474d8a26"
+  },
+  "producer": "Unicorn original-instruction replay with synthetic initialized metadata and recording stubs",
+  "tests": {
+    "getterBranches": 2,
+    "signedPrefixBranches": 5,
+    "signedDefaultOptions": 1
+  },
+  "getterVectors": [
+    {
+      "hotfixPresent": false,
+      "returnsLiteralPointer": true,
+      "hotfixCalled": false
+    },
+    {
+      "hotfixPresent": true,
+      "returnsLiteralPointer": false,
+      "hotfixCalled": true
+    }
+  ],
+  "prefixVectors": [
+    {
+      "flags": 0,
+      "skipBytes": 0
+    },
+    {
+      "flags": 1,
+      "skipBytes": 0
+    },
+    {
+      "flags": 2,
+      "skipBytes": 128
+    },
+    {
+      "flags": 3,
+      "skipBytes": 128
+    },
+    {
+      "flags": 255,
+      "skipBytes": 128
+    }
+  ],
+  "signedDefaultOptions": 3,
+  "limitations": [
+    "Literal pointer is supplied to model metadata initialization; no account data or live key was read.",
+    "Hotfix delegate and stream reader are stubs; their internals and signature authenticity are not certified.",
+    "No live process, loaded Lua set or active callback execution was observed."
+  ]
+}

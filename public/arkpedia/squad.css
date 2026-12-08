@@ -1,0 +1,132 @@
+/* Squad board and operator picker on the briefing screen. Loaded after style.css. */
+.squad-section {
+  --gold: #edb857;
+  grid-column: 1 / -1;
+  min-width: 0;
+  border-top: 1px solid var(--hairline);
+  padding: 16px 0 4px;
+}
+.squad-section :is(.rarity-1, .rarity-2) { --rarity: #98a6aa; }
+.squad-section .rarity-3 { --rarity: #4fa9e2; }
+.squad-section .rarity-4 { --rarity: #b592e6; }
+.squad-section .rarity-5 { --rarity: #e9cf62; }
+.squad-section .rarity-6 { --rarity: #f29b3d; }
+.squad-section .squad-heading { flex-wrap: wrap; justify-content: flex-start; }
+.squad-heading h2, .squad-count { white-space: nowrap; }
+.squad-count { color: var(--muted); font: 600 12px ui-monospace, monospace; }
+.squad-actions { display: flex; gap: 8px; margin-left: auto; }
+.squad-section > .help { margin-top: 6px; }
+
+/* The stage list stays about as tall as the briefing, so the squad sits right under both. */
+.mission-layout .mission-list { max-height: clamp(220px, 44dvh, 420px); }
+
+/* Twelve regular slots and the support slot share one grid, so every card is the same size. */
+.squad-board { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 6px; align-items: start; margin-top: 12px; }
+.squad-operators, .squad-support { display: contents; }
+.squad-support > .squad-slot { grid-column: -2; grid-row: 1 / span var(--slot-rows, 1); margin-left: 6px; }
+.squad-board:has(.squad-operators.fixed) { grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); }
+.squad-empty { color: var(--muted); font-size: 13px; }
+.squad-slot { position: relative; min-width: 0; border: 1px solid transparent; border-radius: 4px; background: var(--paper); }
+.squad-slot.filled { border-bottom: 3px solid var(--rarity); }
+.squad-slot.editing { border-color: var(--accent); border-bottom-color: var(--rarity); }
+.squad-section .slot-main { display: block; width: 100%; min-height: 0; padding: 0; border: 0; border-radius: 3px; background: none; color: inherit; font: inherit; letter-spacing: 0; text-align: left; }
+.squad-section button.slot-main:hover { background: var(--control); }
+.slot-art { position: relative; display: block; aspect-ratio: 1; overflow: hidden; border-radius: 3px 3px 0 0; background: var(--control); }
+.slot-art > img:first-child { display: block; width: 100%; height: 100%; object-fit: cover; }
+.slot-art .slot-class { position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; padding: 2px; border-radius: 2px; background: #10171bd9; object-fit: contain; }
+.slot-art .slot-skill { position: absolute; right: 3px; bottom: 3px; width: 34%; max-width: 30px; aspect-ratio: 1; border: 1px solid #ffffff59; background: #10171b; object-fit: cover; }
+.slot-name, .slot-build { display: block; overflow: hidden; padding: 0 6px; }
+.slot-name { text-overflow: ellipsis; white-space: nowrap; }
+.slot-build span { display: inline-block; white-space: nowrap; }
+.slot-name { padding-top: 5px; color: var(--ink); font: 600 12px/1.25 Inter, system-ui, sans-serif; }
+.slot-build { padding-bottom: 5px; color: var(--muted); font: 10px/1.5 ui-monospace, monospace; }
+.squad-section button.slot-remove { position: absolute; top: -7px; right: -7px; display: grid; place-items: center; width: 24px; height: 24px; min-height: 0; padding: 0; border: 1px solid var(--hairline); border-radius: 50%; background: var(--bg); color: var(--ink); font: 16px/1 system-ui, sans-serif; opacity: 0; }
+.squad-slot:is(:hover, :focus-within) .slot-remove { opacity: 1; }
+.squad-section button.slot-remove:hover { border-color: #ffac96; color: #ffac96; }
+@media (hover: none) { .squad-section button.slot-remove { opacity: 1; } }
+.squad-section :is(button.squad-slot.empty, .squad-slot.locked) { display: grid; place-items: center; align-content: center; gap: 4px; width: 100%; height: 100%; min-height: 0; aspect-ratio: 5 / 7; padding: 4px; border: 1px dashed var(--hairline); background: transparent; color: var(--muted); font: 22px/1 system-ui, sans-serif; letter-spacing: 0; }
+.squad-section button.squad-slot.empty:hover { border-color: var(--accent); background: var(--paper); color: var(--accent); }
+.squad-section .squad-slot.locked { border-style: solid; opacity: .45; }
+.squad-section .squad-slot.support-slot { border-color: color-mix(in srgb, var(--gold) 55%, transparent); }
+.squad-section .squad-slot.support-slot.filled { border-bottom: 3px solid var(--rarity); }
+.slot-tag { position: absolute; z-index: 1; left: 50%; top: -8px; transform: translateX(-50%); padding: 2px 6px; border-radius: 2px; background: var(--bg); color: var(--gold); font: 700 11px/1 Rajdhani, system-ui, sans-serif; letter-spacing: .12em; text-align: center; text-transform: uppercase; }
+.slot-note { font: 11px/1.3 Inter, system-ui, sans-serif; text-align: center; }
+.squad-section #prep-error { margin-top: 8px; }
+
+/* Picker: the roster on the left, the selected operator on the right. */
+.squad-editor { margin-top: 12px; padding: 14px; border-radius: 4px; background: var(--paper); }
+.squad-editor:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(250px, 320px); gap: 18px; align-items: start; }
+.roster-panel { min-width: 0; }
+.roster-tools { display: grid; gap: 8px; }
+.roster-search { display: block; }
+.filter-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.squad-section button.filter-chip { min-height: 32px; padding: 4px 11px; border-radius: 16px; font: 600 12px/1 Inter, system-ui, sans-serif; letter-spacing: 0; }
+.squad-section button.filter-chip[data-rarity] { color: var(--rarity); }
+.squad-section button.class-chip { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border-radius: 4px; background: #233239; }
+.class-chip img { width: 24px; height: 24px; object-fit: contain; opacity: .6; }
+.squad-section button.filter-chip[aria-pressed="true"] { border-color: var(--accent); background: var(--active-surface); color: var(--accent); }
+.squad-section button.class-chip[aria-pressed="true"] { background: #1c4a45; }
+.class-chip[aria-pressed="true"] img { opacity: 1; }
+.pick-banner { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; padding: 8px 10px; border-left: 3px solid var(--gold); background: var(--control); color: var(--ink); font-size: 13px; line-height: 1.45; }
+.pick-banner[hidden] { display: none; }
+.squad-section .roster { grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 8px; height: clamp(260px, 50vh, 470px); margin: 10px 0 0; padding: 4px 8px 4px 4px; }
+.roster-cell { position: relative; min-width: 0; }
+.roster-cell[hidden] { display: none; }
+.squad-section button.roster-item { display: block; width: 100%; height: 100%; min-height: 0; padding: 0; overflow: hidden; border: 1px solid transparent; border-bottom: 3px solid var(--rarity); background: var(--control); letter-spacing: 0; text-align: center; }
+.squad-section button.roster-item:hover { border-color: var(--edge); border-bottom-color: var(--rarity); }
+.squad-section .roster-item img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.squad-section .roster-item span { display: block; padding: 4px 3px 5px; color: var(--ink); font: 600 11px/1.2 Inter, system-ui, sans-serif; overflow-wrap: break-word; hyphens: auto; }
+.squad-section .roster-item :is(br, small) { display: none; }
+.squad-section .in-squad .roster-item { border-color: var(--accent); border-bottom-color: var(--rarity); background: var(--active-surface); }
+.squad-section .is-support .roster-item { border-color: var(--gold); border-bottom-color: var(--rarity); }
+.squad-section button.roster-quick { position: absolute; top: 4px; right: 4px; display: grid; place-items: center; width: 26px; height: 26px; min-height: 0; padding: 0; border: 1px solid #ffffff59; border-radius: 50%; background: #10171be0; color: #fff; font: 600 16px/1 system-ui, sans-serif; }
+.squad-section button.roster-quick:hover { border-color: var(--accent); background: #1c4a45; }
+.squad-section .in-squad button.roster-quick { border-color: #66d6c7; background: #66d6c7; color: #102522; font-size: 13px; }
+.squad-section .is-support button.roster-quick { border-color: var(--gold); background: var(--gold); color: #2b1d00; font-size: 13px; }
+.picking-support .roster-cell:not(.is-support) button.roster-quick { border-color: var(--gold); color: var(--gold); }
+.squad-section .roster-empty { display: grid; justify-items: start; gap: 8px; }
+.squad-section .roster-empty[hidden] { display: none; }
+
+.detail-panel { position: sticky; top: 12px; display: grid; gap: 14px; min-width: 0; }
+.squad-section .build-heading { display: grid; grid-template-columns: 56px minmax(0, 1fr); justify-content: stretch; gap: 10px; margin-bottom: 10px; }
+.build-heading img { width: 56px; height: 56px; border-bottom: 3px solid var(--rarity); background: var(--control); object-fit: cover; }
+.build-title h3 { color: var(--ink); line-height: 1.15; overflow-wrap: anywhere; }
+.build-meta { color: var(--muted); font-size: 12px; }
+.build-stars { color: var(--rarity); letter-spacing: .05em; }
+.build-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.build-actions button { flex: 1 1 auto; }
+.squad-section .build-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.skill-picker { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+.squad-section button.skill-choice { display: grid; justify-items: center; align-content: start; gap: 5px; min-height: 0; padding: 7px 4px; border: 1px solid transparent; background: var(--control); letter-spacing: 0; }
+.skill-art { position: relative; display: grid; place-items: center; width: 48px; height: 48px; background: #10171b; }
+.skill-art img { width: 100%; height: 100%; object-fit: cover; }
+.skill-art b { position: absolute; left: 0; top: 0; padding: 1px 4px; background: #10171be0; color: #fff; font: 700 11px/1.3 Rajdhani, system-ui, sans-serif; }
+.skill-art img[hidden] + b, .skill-art b:only-child { position: static; background: none; font-size: 18px; }
+.skill-name { color: var(--muted); font: 500 11px/1.25 Inter, system-ui, sans-serif; text-align: center; overflow-wrap: break-word; hyphens: auto; }
+.squad-section button.skill-choice[aria-pressed="true"] { border-color: var(--accent); background: var(--active-surface); }
+.skill-choice[aria-pressed="true"] .skill-name { color: var(--ink); }
+.squad-section button.skill-choice:disabled { opacity: .4; }
+.support-card { display: grid; gap: 8px; padding-top: 12px; border-top: 1px solid var(--hairline); }
+.support-card .support { margin-top: 0; color: var(--gold); font-weight: 600; }
+
+@media (prefers-color-scheme: light) {
+  .squad-section { --gold: #8a5a00; }
+  .squad-section :is(.rarity-1, .rarity-2) { --rarity: #6f7f84; }
+  .squad-section .rarity-3 { --rarity: #1f7fbf; }
+  .squad-section .rarity-4 { --rarity: #7d55b8; }
+  .squad-section .rarity-5 { --rarity: #a37f00; }
+  .squad-section .rarity-6 { --rarity: #c26a00; }
+}
+@media (max-width: 1040px) {
+  .squad-board { --slot-rows: 2; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .squad-editor:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
+  .detail-panel { position: static; }
+}
+@media (max-width: 560px) {
+  .squad-board { --slot-rows: 3; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .squad-support > .squad-slot { margin-left: 2px; }
+  .squad-section .roster { grid-template-columns: repeat(auto-fill, minmax(66px, 1fr)); }
+  .squad-actions button { padding-inline: 10px; }
+}

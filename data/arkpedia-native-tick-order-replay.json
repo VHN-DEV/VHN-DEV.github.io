@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "source": {
+    "path": "D:/YostarGames/Arknights_EN/GameAssembly.dll",
+    "sha256": "496be6f7bfe29f4b42c2a62269199e6fed697183086be773885fbe26474d8a26"
+  },
+  "producer": "Unicorn original-instruction replay with allowlisted code and explicit stubs",
+  "tests": {
+    "clockInputs": 5,
+    "overrideRestoreCases": 25,
+    "defaultModeCases": 2,
+    "skillTickCases": 8,
+    "castCases": 4,
+    "pendingStartCases": 2
+  },
+  "clockVectors": [
+    {
+      "unityFixedDeltaFloat": 0.03333330154418945,
+      "deltaRaw": "143165440",
+      "halfRaw": "71582720"
+    },
+    {
+      "unityFixedDeltaFloat": 0.03333333507180214,
+      "deltaRaw": "143165584",
+      "halfRaw": "71582792"
+    },
+    {
+      "unityFixedDeltaFloat": 0.01666666753590107,
+      "deltaRaw": "71582792",
+      "halfRaw": "35791396"
+    },
+    {
+      "unityFixedDeltaFloat": 0.019999999552965164,
+      "deltaRaw": "85899344",
+      "halfRaw": "42949672"
+    },
+    {
+      "unityFixedDeltaFloat": 0.05000000074505806,
+      "deltaRaw": "214748368",
+      "halfRaw": "107374184"
+    }
+  ],
+  "defaultModeVectors": [
+    {
+      "stopFlag": 0,
+      "events": [
+        "battle-tick"
+      ]
+    },
+    {
+      "stopFlag": 1,
+      "events": []
+    }
+  ],
+  "skillTickVectors": [
+    {
+      "ownerPresent": false,
+      "behaviours": 0,
+      "events": []
+    },
+    {
+      "ownerPresent": false,
+      "behaviours": 1,
+      "events": []
+    },
+    {
+      "ownerPresent": false,
+      "behaviours": 2,
+      "events": []
+    },
+    {
+      "ownerPresent": false,
+      "behaviours": 3,
+      "events": []
+    },
+    {
+      "ownerPresent": true,
+      "behaviours": 0,
+      "events": [
+        "skill-OnTick"
+      ]
+    },
+    {
+      "ownerPresent": true,
+      "behaviours": 1,
+      "events": [
+        "skill-OnTick",
+        "behaviour-0-OnTick"
+      ]
+    },
+    {
+      "ownerPresent": true,
+      "behaviours": 2,
+      "events": [
+        "skill-OnTick",
+        "behaviour-0-OnTick",
+        "behaviour-1-OnTick"
+      ]
+    },
+    {
+      "ownerPresent": true,
+      "behaviours": 3,
+      "events": [
+        "skill-OnTick",
+        "behaviour-0-OnTick",
+        "behaviour-1-OnTick",
+        "behaviour-2-OnTick"
+      ]
+    }
+  ],
+  "castVectors": [
+    {
+      "available": false,
+      "doCastSucceeds": false,
+      "events": [
+        "IsAvailable"
+      ],
+      "returned": false
+    },
+    {
+      "available": false,
+      "doCastSucceeds": true,
+      "events": [
+        "IsAvailable"
+      ],
+      "returned": false
+    },
+    {
+      "available": true,
+      "doCastSucceeds": false,
+      "events": [
+        "IsAvailable",
+        "DoCast",
+        "behaviour-0-OnCastFailed",
+        "behaviour-1-OnCastFailed",
+        "behaviour-2-OnCastFailed"
+      ],
+      "returned": false
+    },
+    {
+      "available": true,
+      "doCastSucceeds": true,
+      "events": [
+        "IsAvailable",
+        "DoCast",
+        "OnCastSucceed"
+      ],
+      "returned": true
+    }
+  ],
+  "pendingStartVectors": [
+    {
+      "pending": false,
+      "events": [],
+      "cleared": true
+    },
+    {
+      "pending": true,
+      "events": [
+        "pending-start"
+      ],
+      "cleared": true
+    }
+  ],
+  "limitations": [
+    "Unity fixedDeltaTime getter is an input stub; runtime Lua writes are not observed.",
+    "Clock replay starts at 0x185a3e625, not the beginning of GlobalConsts .cctor.",
+    "Virtual callbacks only record order; their internal behavior and derived overrides are not replayed.",
+    "No live game, full frame/event ordering, exception path or hotfix parity established."
+  ]
+}

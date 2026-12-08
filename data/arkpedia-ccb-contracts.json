@@ -1,0 +1,2286 @@
+{
+ "schemaVersion": 1,
+ "source": {
+  "repository": "arkpedia/arkpedia-data",
+  "commit": "3b6473b5b09f5a659b3eb07bb50e8a53cd5d2ac1",
+  "branch": "feat/ccb-helper-season5",
+  "path": "source/data/ccb/archive.json",
+  "sha256": "f9843d388ab8b2f8ca06315a3d3e987efb9e7fd75a5c09cdd0cde83f27484550",
+  "upstream": "https://github.com/pfyy/OpenBachelorS/tree/5b879c824b1d2987a3b23def47a2a31945138057/data/crisisV2",
+  "locale": "zh_CN"
+ },
+ "digest": "34adc5bee6293087f3a3f984aab178e1ec64805fcab0d32e0829f7f14ea78aa2",
+ "levels": {
+  "level_crisis_v2_05-01": {
+   "season": {
+    "id": "crisis_v2_season_5_1",
+    "name": "Battleplan Inkwash",
+    "number": 5
+   },
+   "map": {
+    "id": "crisis_v2_05-01",
+    "name": "Ink-Stained Archive",
+    "originalName": "墨染书阁"
+   },
+   "groups": [
+    {
+     "id": "pack_1",
+     "name": "Hostile Forces",
+     "originalName": "恶敌",
+     "bonus": 10,
+     "contracts": [
+      {
+       "id": "node_1",
+       "runeId": "enemy_atk_1",
+       "name": "源石环境：刺激I",
+       "description": "所有敌人的攻击力+{atk:0%}（同类效果叠加）",
+       "score": 20,
+       "group": "enemy_atk",
+       "exclusion": null,
+       "effects": [
+        {
+         "key": "enemy_attribute_additive_mul",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "atk",
+           "value": 0.4
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_2",
+       "runeId": "enemy_atk_2",
+       "name": "源石环境：刺激II",
+       "description": "所有敌人的攻击力+{atk:0%}（同类效果叠加）",
+       "score": 30,
+       "group": "enemy_atk",
+       "exclusion": null,
+       "effects": [
+        {
+         "key": "enemy_attribute_additive_mul",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "atk",
+           "value": 0.6
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_3",
+       "runeId": "enemy_physical_reduction_1",
+       "name": "源石环境：硬化I",
+       "description": "所有敌人受到的物理伤害{damage_scale:0%}（同类效果叠加）",
+       "score": 10,
+       "group": "enemy_physical_reduction",
+       "exclusion": null,
+       "effects": [
+        {
+         "key": "env_gbuff_new_with_verify",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "key",
+           "valueStr": "enemy_damage_scale[phy][additive]"
+          },
+          {
+           "key": "damage_scale",
+           "value": -0.25
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_4",
+       "runeId": "enemy_physical_reduction_2",
+       "name": "源石环境：硬化II",
+       "description": "所有敌人受到的物理伤害{damage_scale:0%}（同类效果叠加）",
+       "score": 15,
+       "group": "enemy_physical_reduction",
+       "exclusion": null,
+       "effects": [
+        {
+         "key": "env_gbuff_new_with_verify",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "key",
+           "valueStr": "enemy_damage_scale[phy][additive]"
+          },
+          {
+           "key": "damage_scale",
+           "value": -0.35
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_5",
+       "runeId": "enemy_magical_reduction_1",
+       "name": "源石环境：干扰I",
+       "description": "所有敌人受到的法术伤害{damage_scale:0%}（同类效果叠加）",
+       "score": 10,
+       "group": "enemy_magical_reduction",
+       "exclusion": null,
+       "effects": [
+        {
+         "key": "env_gbuff_new_with_verify",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "key",
+           "valueStr": "enemy_damage_scale[mag][additive]"
+          },
+          {
+           "key": "damage_scale",
+           "value": -0.25
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_6",
+       "runeId": "enemy_magical_reduction_2",
+       "name": "源石环境：干扰II",
+       "description": "所有敌人受到的法术伤害{damage_scale:0%}（同类效果叠加）",
+       "score": 15,
+       "group": "enemy_magical_reduction",
+       "exclusion": null,
+       "effects": [
+        {
+         "key": "env_gbuff_new_with_verify",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "key",
+           "valueStr": "enemy_damage_scale[mag][additive]"
+          },
+          {
+           "key": "damage_scale",
+           "value": -0.35
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "pack_2",
+     "name": "Deterioration",
+     "originalName": "衰退",
+     "bonus": 10,
+     "contracts": [
+      {
+       "id": "node_8",
+       "runeId": "char_hp_1",
+       "name": "源石环境：侵蚀I",
+       "description": "所有我方单位的生命值{max_hp:0%}（同类效果叠加）",
+       "score": 20,
+       "group": "char_hp",
+       "exclusion": null,
+       "effects": [
+        {
+         "key": "char_attribute_additive_mul",
+         "selector": {
+          "professionMask": 1023,
+          "buildableMask": 3,
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "max_hp",
+           "value": -0.2
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_9",
+       "runeId": "char_hp_2",
+       "name": "源石环境：侵蚀II",
+       "description": "所有我方单位的生命值{max_hp:0%}（同类效果叠加）",
+       "score": 30,
+       "group": "char_hp",
+       "exclusion": null,
+       "effects": [
+        {
+         "key": "char_attribute_additive_mul",
+         "selector": {
+          "professionMask": 1023,
+          "buildableMask": 3,
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "max_hp",
+           "value": -0.3
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_11",
+       "runeId": "char_atk_1",
+       "name": "环境：高价值目标I",
+       "description": "所有我方单位的攻击力{atk:0%}（同类效果叠加）",
+       "score": 20,
+       "group": "char_atk",
+       "exclusion": null,
+       "effects": [
+        {
+         "key": "char_attribute_additive_mul",
+         "selector": {
+          "professionMask": 1023,
+          "buildableMask": 3,
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "atk",
+           "value": -0.2
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_12",
+       "runeId": "char_atk_2",
+       "name": "环境：高价值目标II",
+       "description": "所有我方单位的攻击力{atk:0%}（同类效果叠加）",
+       "score": 30,
+       "group": "char_atk",
+       "exclusion": null,
+       "effects": [
+        {
+         "key": "char_attribute_additive_mul",
+         "selector": {
+          "professionMask": 1023,
+          "buildableMask": 3,
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "atk",
+           "value": -0.3
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "pack_3",
+     "name": "Deprivation",
+     "originalName": "缺失",
+     "bonus": 10,
+     "contracts": [
+      {
+       "id": "node_13",
+       "runeId": "global_lifepoint_1",
+       "name": "目标：最后防线",
+       "description": "我方防御点可承受的敌方数量变为{value}",
+       "score": 30,
+       "group": "global_lifepoint_1",
+       "exclusion": null,
+       "effects": [
+        {
+         "key": "global_lifepoint",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "value",
+           "value": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_14",
+       "runeId": "global_costrecovery_1",
+       "name": "目标：深度渗透I",
+       "description": "部署费用的自然回复速度降低25%",
+       "score": 20,
+       "group": "global_costrecovery_1",
+       "exclusion": "exclude_1",
+       "effects": [
+        {
+         "key": "global_cost_recovery_mul",
+         "selector": {
+          "professionMask": 1023,
+          "buildableMask": 3,
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "scale",
+           "value": 1.333
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_15",
+       "runeId": "global_costrecovery_2",
+       "name": "目标：深度渗透II",
+       "description": "部署费用的自然回复速度降低50%",
+       "score": 30,
+       "group": "global_costrecovery_2",
+       "exclusion": "exclude_1",
+       "effects": [
+        {
+         "key": "global_cost_recovery_mul",
+         "selector": {
+          "professionMask": 1023,
+          "buildableMask": 3,
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "scale",
+           "value": 2
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_16",
+       "runeId": "extra_cost_1",
+       "name": "目标：泄压准备I",
+       "description": "我方单位在部署时将额外扣除{-value}点部署费用，不足时扣除所有剩余费用",
+       "score": 20,
+       "group": "extra_cost_1",
+       "exclusion": "exclude_2",
+       "effects": [
+        {
+         "key": "global_deploy_cost_post_delta",
+         "selector": {
+          "professionMask": 1023,
+          "buildableMask": 3,
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "value",
+           "value": -5
+          },
+          {
+           "key": "min_cost",
+           "value": 0
+          }
+         ]
+        },
+        {
+         "key": "env_gbuff_new_with_verify",
+         "selector": {
+          "professionMask": 1023,
+          "buildableMask": 3,
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "key",
+           "valueStr": "common_apply_deploy_cost_post_delta"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_17",
+       "runeId": "extra_cost_2",
+       "name": "目标：泄压准备II",
+       "description": "我方单位在部署时将额外扣除{-value}点部署费用，不足时扣除所有剩余费用",
+       "score": 30,
+       "group": "extra_cost_2",
+       "exclusion": "exclude_2",
+       "effects": [
+        {
+         "key": "global_deploy_cost_post_delta",
+         "selector": {
+          "professionMask": 1023,
+          "buildableMask": 3,
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "value",
+           "value": -10
+          },
+          {
+           "key": "min_cost",
+           "value": 0
+          }
+         ]
+        },
+        {
+         "key": "env_gbuff_new_with_verify",
+         "selector": {
+          "professionMask": 1023,
+          "buildableMask": 3,
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "key",
+           "valueStr": "common_apply_deploy_cost_post_delta"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_18",
+       "runeId": "char_respawntime_p2",
+       "name": "目标：效率低下I",
+       "description": "我方所有单位再部署时间延长75%",
+       "score": 30,
+       "group": "char_respawntime_p2",
+       "exclusion": null,
+       "effects": [
+        {
+         "key": "char_respawntime_mul",
+         "selector": {
+          "professionMask": 1023,
+          "buildableMask": 3,
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "scale",
+           "value": 1.75
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_19",
+       "runeId": "global_squadnum_2",
+       "name": "目标：隐秘行动II",
+       "description": "最多可编入{value}名干员进入作战",
+       "score": 30,
+       "group": "global_squadnum_2",
+       "exclusion": "exclude_3",
+       "effects": [
+        {
+         "key": "global_squad_num_limit",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "value",
+           "value": 7
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_20",
+       "runeId": "global_squadnum_1",
+       "name": "目标：隐秘行动I",
+       "description": "最多可编入{value}名干员进入作战",
+       "score": 10,
+       "group": "global_squadnum_1",
+       "exclusion": "exclude_3",
+       "effects": [
+        {
+         "key": "global_squad_num_limit",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "value",
+           "value": 10
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_21",
+       "runeId": "global_pcharnum_1",
+       "name": "环境：交战区I",
+       "description": "可同时部署的单位数量减少至7",
+       "score": 10,
+       "group": "global_pcharnum_1",
+       "exclusion": "exclude_3",
+       "effects": [
+        {
+         "key": "global_placable_char_num_add",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "value",
+           "value": -2
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_22",
+       "runeId": "global_pcharnum_2",
+       "name": "环境：交战区II",
+       "description": "可同时部署的单位数量减少至5",
+       "score": 30,
+       "group": "global_pcharnum_2",
+       "exclusion": "exclude_3",
+       "effects": [
+        {
+         "key": "global_placable_char_num_add",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "value",
+           "value": -4
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_35",
+       "runeId": "global_costrecovery_3",
+       "name": "目标：深度渗透III",
+       "description": "部署费用的自然回复速度降低75%",
+       "score": 40,
+       "group": "global_costrecovery_3",
+       "exclusion": "exclude_1",
+       "effects": [
+        {
+         "key": "global_cost_recovery_mul",
+         "selector": {
+          "professionMask": 1023,
+          "buildableMask": 3,
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "scale",
+           "value": 4
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "pack_4",
+     "name": "Pressure",
+     "originalName": "重压",
+     "bonus": 5,
+     "contracts": [
+      {
+       "id": "node_24",
+       "runeId": "tjgdlb_immune_1",
+       "name": "拔山：巍然",
+       "description": "<拔山>获得晕眩、冰冻、沉睡、诱导抗性，且重量+2",
+       "score": 10,
+       "group": "tjgdlb_immune_1",
+       "exclusion": null,
+       "effects": [
+        {
+         "key": "enemy_dynamic_ability_new",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "enemy",
+           "valueStr": "enemy_10166_tjgdlb"
+          },
+          {
+           "key": "key",
+           "valueStr": "stunimmue"
+          }
+         ]
+        },
+        {
+         "key": "enemy_dynamic_ability_new",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "enemy",
+           "valueStr": "enemy_10166_tjgdlb"
+          },
+          {
+           "key": "key",
+           "valueStr": "frozenimmue"
+          }
+         ]
+        },
+        {
+         "key": "enemy_abnormal_immune",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "sleeping",
+           "value": 1
+          },
+          {
+           "key": "enemy",
+           "valueStr": "enemy_10166_tjgdlb"
+          }
+         ]
+        },
+        {
+         "key": "enemy_weight_add",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "enemy",
+           "valueStr": "enemy_10166_tjgdlb"
+          },
+          {
+           "key": "value",
+           "value": 2
+          }
+         ]
+        },
+        {
+         "key": "enemy_dynamic_ability_new",
+         "selector": {},
+         "blackboard": [
+          {
+           "key": "enemy",
+           "valueStr": "enemy_10166_tjgdlb"
+          },
+          {
+           "key": "key",
+           "valueStr": "AttractedImmune"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_25",
+       "runeId": "tjgdlb_hidden_1",
+       "name": "拔山：叠嶂",
+       "description": "战斗中出现额外的<拔山>",
+       "score": 10,
+       "group": "tjgdlb_hidden_1",
+       "exclusion": null,
+       "effects": [
+        {
+         "key": "level_hidden_group_enable",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "key",
+           "valueStr": "bashan"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_26",
+       "runeId": "tjgdlb_atkhp_1",
+       "name": "拔山：盖世",
+       "description": "<拔山>的攻击力+90%，最大生命值+70%",
+       "score": 20,
+       "group": "tjgdlb_atkhp_1",
+       "exclusion": null,
+       "effects": [
+        {
+         "key": "enemy_attribute_additive_mul",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "enemy",
+           "valueStr": "enemy_10166_tjgdlb"
+          },
+          {
+           "key": "atk",
+           "value": 0.9
+          },
+          {
+           "key": "max_hp",
+           "value": 0.7
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_27",
+       "runeId": "tjgdlb_tankreduce_1",
+       "name": "拔山：重器",
+       "description": "<拔山>的防御力+50%，法术抗性+25，受到拓印的伤害降低至20%",
+       "score": 10,
+       "group": "tjgdlb_tankreduce_1",
+       "exclusion": null,
+       "effects": [
+        {
+         "key": "enemy_talent_blackb_add",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "1.damage_scale",
+           "value": -0.2
+          },
+          {
+           "key": "enemy",
+           "valueStr": "enemy_10166_tjgdlb"
+          }
+         ]
+        },
+        {
+         "key": "enemy_attribute_additive_mul",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "enemy",
+           "valueStr": "enemy_10166_tjgdlb"
+          },
+          {
+           "key": "def",
+           "value": 0.5
+          }
+         ]
+        },
+        {
+         "key": "enemy_attribute_add",
+         "selector": {},
+         "blackboard": [
+          {
+           "key": "enemy",
+           "valueStr": "enemy_10166_tjgdlb"
+          },
+          {
+           "key": "magic_resistance",
+           "value": 25
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "pack_5",
+     "name": "Cold Steel",
+     "originalName": "金戈寒兵",
+     "bonus": 5,
+     "contracts": [
+      {
+       "id": "node_28",
+       "runeId": "tjgxb_cnt_1",
+       "name": "环境：战事影印",
+       "description": "\"兵\"产生的<操戈>数量+1",
+       "score": 10,
+       "group": "tjgxb_cnt_1",
+       "exclusion": null,
+       "effects": [
+        {
+         "key": "assign_other_rune_blackb",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "rune_alias",
+           "valueStr": "env_rune"
+          },
+          {
+           "key": "camp_tile_summon_cnt",
+           "value": 2
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_30",
+       "runeId": "tjgxb_immune_1",
+       "name": "操戈：急行",
+       "description": "<操戈>变为不可阻挡",
+       "score": 10,
+       "group": "tjgxb_immune_1",
+       "exclusion": null,
+       "effects": [
+        {
+         "key": "env_gbuff_new_with_verify",
+         "selector": {},
+         "blackboard": [
+          {
+           "key": "enemy",
+           "valueStr": "enemy_10164_tjgxb"
+          },
+          {
+           "key": "key",
+           "valueStr": "enemy_block_free"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_31",
+       "runeId": "tjgxb_atkdef_1",
+       "name": "操戈：迎战",
+       "description": "<操戈>的攻击力+100%，防御力+100%",
+       "score": 20,
+       "group": "tjgxb_atkdef_1",
+       "exclusion": null,
+       "effects": [
+        {
+         "key": "enemy_attribute_additive_mul",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "enemy",
+           "valueStr": "enemy_10164_tjgxb"
+          },
+          {
+           "key": "atk",
+           "value": 1
+          },
+          {
+           "key": "def",
+           "value": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_32",
+       "runeId": "tjgxb_hp_1",
+       "name": "操戈：覆甲",
+       "description": "<操戈>的最大生命值+120%",
+       "score": 10,
+       "group": "tjgxb_hp_1",
+       "exclusion": null,
+       "effects": [
+        {
+         "key": "enemy_attribute_additive_mul",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "enemy",
+           "valueStr": "enemy_10164_tjgxb"
+          },
+          {
+           "key": "max_hp",
+           "value": 1.2
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "pack_6",
+     "name": "Restrictions",
+     "originalName": "约束",
+     "bonus": 10,
+     "contracts": [
+      {
+       "id": "node_33",
+       "runeId": "char_tile_bing_1",
+       "name": "环境：泼墨成书",
+       "description": "战斗开始时字块上出现额外\"兵\"字",
+       "score": 10,
+       "group": "char_tile_bing_1",
+       "exclusion": null,
+       "effects": [
+        {
+         "key": "map_tile_blackb_assign",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "zi_tile_type",
+           "valueStr": "Camp"
+          },
+          {
+           "key": "location",
+           "valueStr": "(3,6)|(4,10)"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_34",
+       "runeId": "char_cost_guard_1",
+       "name": "目标：应急合约",
+       "description": "近卫和辅助干员的部署费用提升至2倍",
+       "score": 20,
+       "group": "char_cost_guard_1",
+       "exclusion": "exclude_4",
+       "effects": [
+        {
+         "key": "char_cost_mul",
+         "selector": {
+          "professionMask": 17,
+          "buildableMask": 3,
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "scale",
+           "value": 2
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_36",
+       "runeId": "char_cost_mage_1",
+       "name": "目标：应急合约",
+       "description": "术师和特种干员的部署费用提升至2倍",
+       "score": 20,
+       "group": "char_cost_mage_1",
+       "exclusion": "exclude_4",
+       "effects": [
+        {
+         "key": "char_cost_mul",
+         "selector": {
+          "professionMask": 96,
+          "buildableMask": 3,
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "scale",
+           "value": 2
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_37",
+       "runeId": "forbid_location_1",
+       "name": "环境：字数溢出I",
+       "description": "地图中3个位置无法部署",
+       "score": 10,
+       "group": "forbid_location_1",
+       "exclusion": "exclude_5",
+       "effects": [
+        {
+         "key": "global_forbid_location",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "location",
+           "valueStr": "(6,5)|(4,10)|(5,9)"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_38",
+       "runeId": "forbid_location_2",
+       "name": "环境：字数溢出II",
+       "description": "地图中6个位置无法部署",
+       "score": 20,
+       "group": "forbid_location_2",
+       "exclusion": "exclude_5",
+       "effects": [
+        {
+         "key": "global_forbid_location",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "location",
+           "valueStr": "(6,5)|(4,10)|(5,9)|(5,10)|(5,6)|(3,6)"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_41",
+       "runeId": "char_tile_summon_1",
+       "name": "环境：浪中大鳞",
+       "description": "<饷事>进入目标点后，立刻召唤一只<浪里玄条>",
+       "score": 20,
+       "group": "char_tile_summon_1",
+       "exclusion": null,
+       "effects": [
+        {
+         "key": "env_gbuff_new_with_verify",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "enemy",
+           "valueStr": "enemy_3012_tjgcb"
+          },
+          {
+           "key": "branch_id",
+           "valueStr": "cai_fish"
+          },
+          {
+           "key": "key",
+           "valueStr": "crisisv2_05_trigger_branch_on_reach_exit"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_43",
+       "runeId": "tjgsd_cost_1",
+       "name": "环境：古卷难易",
+       "description": "<书刀>费用+10",
+       "score": 10,
+       "group": "tjgsd_cost_1",
+       "exclusion": null,
+       "effects": [
+        {
+         "key": "char_cost_add",
+         "selector": {
+          "professionMask": 256,
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "char",
+           "valueStr": "trap_286_tjgsd"
+          },
+          {
+           "key": "value",
+           "value": 10
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_69",
+       "runeId": "char_sp_reduce_1",
+       "name": "环境：无底墨沼",
+       "description": "部署于字块上的友方干员自然回复技力-50%",
+       "score": 10,
+       "group": "char_sp_reduce_1",
+       "exclusion": "exclude_7",
+       "effects": [
+        {
+         "key": "env_gbuff_new_with_verify",
+         "selector": {
+          "professionMask": 639,
+          "buildableMask": 3,
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "key",
+           "valueStr": "crisisv2_05_sp_recovery_down"
+          },
+          {
+           "key": "SP_RECOVER_RATIO",
+           "value": -0.5
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_72",
+       "runeId": "daily_stun_1",
+       "name": "环境：笔力千钧",
+       "description": "拓印使字块上所有干员晕眩10秒",
+       "score": 10,
+       "group": "daily_stun_1",
+       "exclusion": "exclude_7",
+       "effects": [
+        {
+         "key": "env_gbuff_new_with_verify",
+         "selector": {
+          "professionMask": 639,
+          "buildableMask": 3,
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "key",
+           "valueStr": "crisisv2_05_stun_on_hit_by_print"
+          },
+          {
+           "key": "duration",
+           "value": 10
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "pack_7",
+     "name": "Rampage",
+     "originalName": "猖獗",
+     "bonus": 10,
+     "contracts": [
+      {
+       "id": "node_45",
+       "runeId": "tsz_hidden_2",
+       "name": "云中墨贼·蚀：贼众蜂起",
+       "description": "战斗中出现额外的<云中墨贼·蚀>",
+       "score": 10,
+       "group": "tsz_hidden_2",
+       "exclusion": null,
+       "effects": [
+        {
+         "key": "level_hidden_group_enable",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "key",
+           "valueStr": "thief2"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_46",
+       "runeId": "tsz_atk_1",
+       "name": "云中墨贼·蚀：夺神刺",
+       "description": "<云中墨贼·蚀>攻击力+100%",
+       "score": 20,
+       "group": "tsz_atk_1",
+       "exclusion": null,
+       "effects": [
+        {
+         "key": "enemy_attribute_additive_mul",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "enemy",
+           "valueStr": "enemy_10169_tjgtsz_2"
+          },
+          {
+           "key": "atk",
+           "value": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_47",
+       "runeId": "tsz_defres_1",
+       "name": "云中墨贼·蚀：黑罩衣",
+       "description": "<云中墨贼·蚀>防御力+70%，法术抗性+50",
+       "score": 10,
+       "group": "tsz_defres_1",
+       "exclusion": null,
+       "effects": [
+        {
+         "key": "enemy_attribute_additive_mul",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "enemy",
+           "valueStr": "enemy_10169_tjgtsz_2"
+          },
+          {
+           "key": "def",
+           "value": 0.7
+          }
+         ]
+        },
+        {
+         "key": "enemy_attribute_add",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "enemy",
+           "valueStr": "enemy_10169_tjgtsz_2"
+          },
+          {
+           "key": "magic_resistance",
+           "value": 50
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_48",
+       "runeId": "tsz_hidden_1",
+       "name": "云中墨贼·蚀：宵小聚集",
+       "description": "地图初始存在3个<云中墨贼·蚀>",
+       "score": 10,
+       "group": "tsz_hidden_1",
+       "exclusion": null,
+       "effects": [
+        {
+         "key": "level_hidden_group_enable",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "key",
+           "valueStr": "thief1"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_49",
+       "runeId": "tsz_hp_1",
+       "name": "云中墨贼·蚀：铁胆身",
+       "description": "<云中墨贼·蚀>最大生命值+100%",
+       "score": 10,
+       "group": "tsz_hp_1",
+       "exclusion": "exclude_6",
+       "effects": [
+        {
+         "key": "enemy_attribute_additive_mul",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "enemy",
+           "valueStr": "enemy_10169_tjgtsz_2"
+          },
+          {
+           "key": "max_hp",
+           "value": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_50",
+       "runeId": "tsz_hp_immune_1",
+       "name": "云中墨贼·蚀：无阻魂",
+       "description": "<云中墨贼·蚀>最大生命值+150%，获得晕眩、冰冻、沉睡、诱导抗性",
+       "score": 20,
+       "group": "tsz_hp_immune_1",
+       "exclusion": "exclude_6",
+       "effects": [
+        {
+         "key": "enemy_attribute_additive_mul",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "enemy",
+           "valueStr": "enemy_10169_tjgtsz_2"
+          },
+          {
+           "key": "max_hp",
+           "value": 1.5
+          }
+         ]
+        },
+        {
+         "key": "enemy_dynamic_ability_new",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "enemy",
+           "valueStr": "enemy_10169_tjgtsz_2"
+          },
+          {
+           "key": "key",
+           "valueStr": "stunimmue"
+          }
+         ]
+        },
+        {
+         "key": "enemy_dynamic_ability_new",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "enemy",
+           "valueStr": "enemy_10169_tjgtsz_2"
+          },
+          {
+           "key": "key",
+           "valueStr": "frozenimmue"
+          }
+         ]
+        },
+        {
+         "key": "enemy_abnormal_immune",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "sleeping",
+           "value": 1
+          },
+          {
+           "key": "enemy",
+           "valueStr": "enemy_10169_tjgtsz_2"
+          }
+         ]
+        },
+        {
+         "key": "enemy_dynamic_ability_new",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "enemy",
+           "valueStr": "enemy_10169_tjgtsz_2"
+          },
+          {
+           "key": "key",
+           "valueStr": "AttractedImmune"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_51",
+       "runeId": "tsz_aftersteal_2",
+       "name": "云中墨贼·蚀：盗兵锋",
+       "description": "<云中墨贼·蚀>成功偷书之后，攻击力+120%",
+       "score": 10,
+       "group": "tsz_aftersteal_2",
+       "exclusion": "exclude_6",
+       "effects": [
+        {
+         "key": "env_gbuff_new_with_verify",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "key",
+           "valueStr": "crisisv2_05_tjgtsz_check_erase_mode"
+          },
+          {
+           "key": "enemy",
+           "valueStr": "enemy_10169_tjgtsz_2"
+          },
+          {
+           "key": "atk",
+           "value": 1.2
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_52",
+       "runeId": "tsz_aftersteal_1",
+       "name": "云中墨贼·蚀：窃长卷",
+       "description": "<云中墨贼·蚀>成功偷书之后，攻击力+150%，攻击距离增加",
+       "score": 20,
+       "group": "tsz_aftersteal_1",
+       "exclusion": "exclude_6",
+       "effects": [
+        {
+         "key": "env_gbuff_new_with_verify",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "key",
+           "valueStr": "crisisv2_05_tjgtsz_check_erase_mode"
+          },
+          {
+           "key": "enemy",
+           "valueStr": "enemy_10169_tjgtsz_2"
+          },
+          {
+           "key": "atk",
+           "value": 1.5
+          },
+          {
+           "key": "ABILITY_RANGE_FORWARD_EXTEND",
+           "value": 2
+          }
+         ]
+        },
+        {
+         "key": "enemy_mode_range_extendable",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "enemy",
+           "valueStr": "enemy_10169_tjgtsz_2"
+          },
+          {
+           "key": "mode",
+           "value": 1
+          },
+          {
+           "key": "range_extendable",
+           "value": 1
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "pack_8",
+     "name": "Calamity",
+     "originalName": "招灾",
+     "bonus": 10,
+     "contracts": [
+      {
+       "id": "node_54",
+       "runeId": "frog_hidden_1",
+       "name": "旺财：聚宝之术",
+       "description": "战斗中开始出现<旺财>，<旺财>吐出铜币的攻击距离变为1.5倍",
+       "score": 20,
+       "group": "frog_hidden_1",
+       "exclusion": null,
+       "effects": [
+        {
+         "key": "level_hidden_group_enable",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "key",
+           "valueStr": "frog"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_55",
+       "runeId": "lyfrog_defweight_1",
+       "name": "环境：坚沉化物",
+       "description": "<旺财>和<浪里玄条>的防御力+300，重量+2",
+       "score": 10,
+       "group": "lyfrog_defweight_1",
+       "exclusion": null,
+       "effects": [
+        {
+         "key": "enemy_attribute_add",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "enemy",
+           "valueStr": "enemy_10058_cjfrog"
+          },
+          {
+           "key": "def",
+           "value": 300
+          }
+         ]
+        },
+        {
+         "key": "enemy_weight_add",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "enemy",
+           "valueStr": "enemy_10058_cjfrog"
+          },
+          {
+           "key": "value",
+           "value": 2
+          }
+         ]
+        },
+        {
+         "key": "enemy_attribute_add",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "enemy",
+           "valueStr": "enemy_10168_tjgly"
+          },
+          {
+           "key": "def",
+           "value": 300
+          }
+         ]
+        },
+        {
+         "key": "enemy_weight_add",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "enemy",
+           "valueStr": "enemy_10168_tjgly"
+          },
+          {
+           "key": "value",
+           "value": 2
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_56",
+       "runeId": "ly_bookimmune_1",
+       "name": "浪里玄条：简牍蚀刻",
+       "description": "<浪里玄条>的攻击力+100%并且不再受到<书刀>影响",
+       "score": 15,
+       "group": "ly_bookimmune_1",
+       "exclusion": null,
+       "effects": [
+        {
+         "key": "assign_other_rune_blackb",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "rune_alias",
+           "valueStr": "env_rune"
+          },
+          {
+           "key": "forbid_carp_being_erased",
+           "value": 1
+          }
+         ]
+        },
+        {
+         "key": "enemy_attribute_additive_mul",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "enemy",
+           "valueStr": "enemy_10168_tjgly"
+          },
+          {
+           "key": "atk",
+           "value": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_57",
+       "runeId": "ly_hidden_1",
+       "name": "浪里玄条：洄游集群",
+       "description": "战斗中出现额外的<浪里玄条>",
+       "score": 20,
+       "group": "ly_hidden_1",
+       "exclusion": null,
+       "effects": [
+        {
+         "key": "level_hidden_group_enable",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "key",
+           "valueStr": "fish"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_58",
+       "runeId": "lyfrog_atk_1",
+       "name": "环境：暴起化物",
+       "description": "<旺财>和<浪里玄条>的攻击力+100%",
+       "score": 15,
+       "group": "lyfrog_atk_1",
+       "exclusion": null,
+       "effects": [
+        {
+         "key": "enemy_attribute_additive_mul",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "enemy",
+           "valueStr": "enemy_10058_cjfrog"
+          },
+          {
+           "key": "atk",
+           "value": 1
+          }
+         ]
+        },
+        {
+         "key": "enemy_attribute_additive_mul",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "enemy",
+           "valueStr": "enemy_10168_tjgly"
+          },
+          {
+           "key": "atk",
+           "value": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_59",
+       "runeId": "ly_defres_1",
+       "name": "浪里玄条：磐石之皮",
+       "description": "<浪里玄条>的防御力+200，法术抗性+30",
+       "score": 10,
+       "group": "ly_defres_1",
+       "exclusion": null,
+       "effects": [
+        {
+         "key": "enemy_attribute_add",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "enemy",
+           "valueStr": "enemy_10168_tjgly"
+          },
+          {
+           "key": "def",
+           "value": 200
+          },
+          {
+           "key": "magic_resistance",
+           "value": 30
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_60",
+       "runeId": "lyfrog_hplife_1",
+       "name": "环境：墨中巨物",
+       "description": "<旺财>和<浪里玄条>的最大生命值+150%，进入目标点扣除生命值+1，获得抵抗，阻挡所需阻挡数+1",
+       "score": 20,
+       "group": "lyfrog_hplife_1",
+       "exclusion": null,
+       "effects": [
+        {
+         "key": "enemy_attribute_additive_mul",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "enemy",
+           "valueStr": "enemy_10058_cjfrog"
+          },
+          {
+           "key": "max_hp",
+           "value": 1.5
+          }
+         ]
+        },
+        {
+         "key": "enemy_attribute_additive_mul",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "enemy",
+           "valueStr": "enemy_10168_tjgly"
+          },
+          {
+           "key": "max_hp",
+           "value": 1.5
+          }
+         ]
+        },
+        {
+         "key": "enemy_life_reduce_add",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "enemy",
+           "valueStr": "enemy_10058_cjfrog"
+          },
+          {
+           "key": "life_point",
+           "value": 1
+          }
+         ]
+        },
+        {
+         "key": "enemy_life_reduce_add",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "enemy",
+           "valueStr": "enemy_10168_tjgly"
+          },
+          {
+           "key": "life_point",
+           "value": 1
+          }
+         ]
+        },
+        {
+         "key": "env_gbuff_new_with_verify",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "enemy",
+           "valueStr": "enemy_10058_cjfrog"
+          },
+          {
+           "key": "block_volume",
+           "value": 1
+          },
+          {
+           "key": "key",
+           "valueStr": "enemy_add_block_volume"
+          }
+         ]
+        },
+        {
+         "key": "env_gbuff_new_with_verify",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "enemy",
+           "valueStr": "enemy_10168_tjgly"
+          },
+          {
+           "key": "block_volume",
+           "value": 1
+          },
+          {
+           "key": "key",
+           "valueStr": "enemy_add_block_volume"
+          }
+         ]
+        },
+        {
+         "key": "env_gbuff_new_with_verify",
+         "selector": {},
+         "blackboard": [
+          {
+           "key": "enemy",
+           "valueStr": "enemy_10058_cjfrog"
+          },
+          {
+           "key": "key",
+           "valueStr": "enemy_status_resistance"
+          }
+         ]
+        },
+        {
+         "key": "env_gbuff_new_with_verify",
+         "selector": {},
+         "blackboard": [
+          {
+           "key": "enemy",
+           "valueStr": "enemy_10168_tjgly"
+          },
+          {
+           "key": "key",
+           "valueStr": "enemy_status_resistance"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_61",
+       "runeId": "frog_hp_1",
+       "name": "旺财：分舌之术",
+       "description": "<旺财>的最大生命值+100%，远程伤害可以同时攻击2个目标",
+       "score": 10,
+       "group": "frog_hp_1",
+       "exclusion": null,
+       "effects": [
+        {
+         "key": "enemy_talent_blackb_add",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "enemy",
+           "valueStr": "enemy_10058_cjfrog"
+          },
+          {
+           "key": "Attack.attack@max_target",
+           "value": 1
+          }
+         ]
+        },
+        {
+         "key": "enemy_reuse_existent_selector",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "enemy",
+           "valueStr": "enemy_10058_cjfrog"
+          },
+          {
+           "key": "ability_hierarchy",
+           "valueStr": "Modes/Default/Body/Attack"
+          },
+          {
+           "key": "selector_hierarchy",
+           "valueStr": "Modes/Default/Body/Attack/Selector"
+          }
+         ]
+        },
+        {
+         "key": "enemy_attribute_additive_mul",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "enemy",
+           "valueStr": "enemy_10058_cjfrog"
+          },
+          {
+           "key": "max_hp",
+           "value": 1
+          }
+         ]
+        },
+        {
+         "key": "enemy_change_select_target_source",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "enemy",
+           "valueStr": "enemy_10058_cjfrog"
+          },
+          {
+           "key": "ability_hierarchy",
+           "valueStr": "Modes/Default/Body/Attack"
+          },
+          {
+           "key": "select_target_source",
+           "value": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_62",
+       "runeId": "frog_coin_1",
+       "name": "旺财：生财之术",
+       "description": "<旺财>的防御力+80%，初始携带2个铜币",
+       "score": 10,
+       "group": "frog_coin_1",
+       "exclusion": null,
+       "effects": [
+        {
+         "key": "env_gbuff_new_with_verify",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "enemy",
+           "valueStr": "enemy_10058_cjfrog"
+          },
+          {
+           "key": "key",
+           "valueStr": "crisisv2_05_cjfrog_switch_mode_multiple_times"
+          },
+          {
+           "key": "coin_count",
+           "value": 2
+          }
+         ]
+        },
+        {
+         "key": "enemy_attribute_additive_mul",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "enemy",
+           "valueStr": "enemy_10058_cjfrog"
+          },
+          {
+           "key": "def",
+           "value": 0.8
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_75",
+       "runeId": "ly_weight_1",
+       "name": "浪里玄条：玄铁之骨",
+       "description": "<浪里玄条>的重量+3",
+       "score": 10,
+       "group": "ly_weight_1",
+       "exclusion": null,
+       "effects": [
+        {
+         "key": "enemy_weight_add",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "enemy",
+           "valueStr": "enemy_10168_tjgly"
+          },
+          {
+           "key": "value",
+           "value": 3
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "pack_9",
+     "name": "Adaptation",
+     "originalName": "应变",
+     "bonus": 0,
+     "contracts": [
+      {
+       "id": "node_39",
+       "runeId": "char_deploy_bleed_1",
+       "name": "环境：夺神之墨",
+       "description": "先锋干员部署后每秒流失100点生命值，持续10秒",
+       "score": 10,
+       "group": "char_deploy_bleed_1",
+       "exclusion": null,
+       "effects": [
+        {
+         "key": "env_gbuff_new_with_verify",
+         "selector": {
+          "professionMask": 512,
+          "buildableMask": 3,
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "key",
+           "valueStr": "character_deploy_bleed"
+          },
+          {
+           "key": "value",
+           "value": 100
+          },
+          {
+           "key": "duration",
+           "value": 10
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_40",
+       "runeId": "char_deploy_stun_1",
+       "name": "环境：负荷超限",
+       "description": "重装干员部署后晕眩10秒",
+       "score": 10,
+       "group": "char_deploy_stun_1",
+       "exclusion": null,
+       "effects": [
+        {
+         "key": "env_gbuff_new_with_verify",
+         "selector": {
+          "professionMask": 4,
+          "buildableMask": 3,
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "key",
+           "valueStr": "character_deploy_stun"
+          },
+          {
+           "key": "stun",
+           "value": 10
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_65",
+       "runeId": "tjgsd_retreat_1",
+       "name": "环境：重新誊录",
+       "description": "部署<书刀>后，强制撤退<书刀>周围4格的所有友方干员",
+       "score": 10,
+       "group": "tjgsd_retreat_1",
+       "exclusion": null,
+       "effects": [
+        {
+         "key": "env_gbuff_new_with_verify",
+         "selector": {
+          "professionMask": 256,
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "key",
+           "valueStr": "crisisv2_05_withdraw_surrounded_character"
+          },
+          {
+           "key": "char",
+           "valueStr": "trap_286_tjgsd"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_66",
+       "runeId": "tjgsfj_hpatk_1",
+       "name": "挟潮·来：锐利字迹",
+       "description": "<挟潮·来>的生命值+100%，攻击力+100%",
+       "score": 10,
+       "group": "tjgsfj_hpatk_1",
+       "exclusion": null,
+       "effects": [
+        {
+         "key": "enemy_attribute_additive_mul",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "enemy",
+           "valueStr": "enemy_10167_tjgsfj_2"
+          },
+          {
+           "key": "max_hp",
+           "value": 1
+          },
+          {
+           "key": "atk",
+           "value": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_67",
+       "runeId": "enemy_hp_1",
+       "name": "源石环境：活性I",
+       "description": "所有敌人生命值+60%",
+       "score": 20,
+       "group": "enemy_hp_1",
+       "exclusion": null,
+       "effects": [
+        {
+         "key": "enemy_attribute_additive_mul",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "max_hp",
+           "value": 0.6
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_68",
+       "runeId": "highland_losthp_1",
+       "name": "环境：崎岖难行",
+       "description": "“山”的部署费用+20",
+       "score": 10,
+       "group": "highland_losthp_1",
+       "exclusion": null,
+       "effects": [
+        {
+         "key": "char_cost_add",
+         "selector": {
+          "professionMask": 256,
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "char",
+           "valueStr": "trap_292_zishan"
+          },
+          {
+           "key": "value",
+           "value": 20
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_70",
+       "runeId": "enemy_def_1",
+       "name": "反装甲I",
+       "description": "所有敌人的防御力+{def}",
+       "score": 10,
+       "group": "enemy_def_1",
+       "exclusion": null,
+       "effects": [
+        {
+         "key": "enemy_attribute_add",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "def",
+           "value": 200
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "node_73",
+       "runeId": "enemy_element_res_1",
+       "name": "源石环境：无畏",
+       "description": "所有敌人的元素抗性+30，损伤抵抗+30\r\n",
+       "score": 10,
+       "group": "enemy_element_res_1",
+       "exclusion": null,
+       "effects": [
+        {
+         "key": "enemy_attribute_add",
+         "selector": {
+          "heightTypeMask": 3
+         },
+         "blackboard": [
+          {
+           "key": "EP_DAMAGE_RESISTANCE",
+           "value": 30
+          },
+          {
+           "key": "EP_RESISTANCE",
+           "value": 30
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

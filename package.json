@@ -1,0 +1,80 @@
+{
+  "name": "arkpedia-stage-simulator",
+  "version": "0.1.3",
+  "private": true,
+  "description": "Data-driven Arknights stage simulator for Arkpedia",
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/sganggs/Stronghold-Protocol#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arkpedia/arkpedia-stage-simulator.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sganggs/Stronghold-Protocol/issues"
+  },
+  "keywords": [
+    "arknights",
+    "auto-chess",
+    "tower-defense",
+    "co-op",
+    "browser-game",
+    "fan-game"
+  ],
+  "type": "module",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node --test",
+    "vendor": "node tools/vendor.mjs",
+    "build-data": "node tools/build-data.mjs",
+    "assets": "node tools/vendor.mjs && node tools/fetch-assets.mjs",
+    "postinstall": "node tools/vendor.mjs",
+    "setup": "node tools/setup.mjs",
+    "doctor": "node tools/doctor.mjs",
+    "launch": "node scripts/launch.mjs",
+    "start:arkpedia": "node scripts/start-arkpedia.mjs",
+    "build:arkpedia-data": "node tools/arkpedia/build-mvp.mjs --refresh",
+    "coverage:arkpedia": "node tools/arkpedia/coverage.mjs",
+    "audit:arkpedia-behaviors": "node tools/arkpedia/behavior-audit.mjs",
+    "test:arkpedia": "node --test test/arkpedia-*.test.js",
+    "check:arkpedia-enemies": "node tools/arkpedia/enemy-support.mjs --check",
+    "check:arkpedia-stages": "node tools/arkpedia/stage-index.mjs --check",
+    "coverage:arkpedia-stages": "node tools/arkpedia/stage-coverage.mjs",
+    "bench:arkpedia": "node tools/arkpedia/benchmark-stage.mjs",
+    "audit:arkpedia-devices": "node tools/arkpedia/device-audit.mjs",
+    "coverage:arkpedia-assets": "node tools/arkpedia/asset-coverage.mjs",
+    "sync:arkpedia-canonical": "node tools/arkpedia/sync-canonical-enemies.mjs",
+    "refresh:arkpedia-enemies": "node tools/arkpedia/canonical-enemy-records.mjs",
+    "content": "node tools/arkpedia/content.mjs",
+    "content:inventory": "node tools/arkpedia/content-inventory.mjs",
+    "content:library": "node tools/arkpedia/stage-library.mjs",
+    "content:library:check": "node tools/arkpedia/check-stage-library.mjs",
+    "content:library:review": "node tools/arkpedia/review-stage-library.mjs",
+    "content:operators": "node tools/arkpedia/operator-library.mjs",
+    "content:operators:check": "node tools/arkpedia/operator-library.mjs --check",
+    "content:runtime": "node tools/arkpedia/operator-runtime-index.mjs",
+    "content:runtime:check": "node tools/arkpedia/operator-runtime-index.mjs --check",
+    "content:devices": "node tools/arkpedia/device-runtime.mjs",
+    "content:devices:check": "node tools/arkpedia/device-runtime.mjs --check",
+    "content:rules": "node tools/arkpedia/stage-rule-receipt.mjs",
+    "content:rules:batch": "node tools/arkpedia/stage-rule-batch.mjs",
+    "content:enemy-records": "node tools/arkpedia/enemy-records.mjs",
+    "content:buff-programs": "node tools/arkpedia/native-buff-programs.mjs",
+    "content:buff-programs:check": "node tools/arkpedia/native-buff-programs.mjs --check"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "htm": "^3.1.1",
+    "pixi-spine": "^4.0.6",
+    "pixi.js": "^7.4.2",
+    "preact": "^10.29.8",
+    "three": "^0.186.1",
+    "ws": "^8.22.0"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^25.12.0"
+  }
+}

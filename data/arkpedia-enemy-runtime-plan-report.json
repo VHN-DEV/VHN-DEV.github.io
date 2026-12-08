@@ -1,0 +1,1456 @@
+{
+  "schemaVersion": 1,
+  "scope": "Compiled execution plans for already-admitted records; source admission remains separate. Plans belong in shared enemy-definition components, not a duplicated global payload.",
+  "source": {
+    "data/arkpedia-enemy-records.json": "b75ba11f79473268f8408b28df67165101997fbf8ec8bdcfaa6f68354111b3a8",
+    "data/arkpedia-enemy-support.json": "f2e449484cc540ba5ce414fccddab47baa85107105e2cf3e7a97dd5e573d77f4",
+    "shared/arkpedia/enemy-runtime-compiler.js": "277cdbe67612b39a03bc0ea0cf9dc57a96a05c877e85b3083d5dd2ac67e34bf6",
+    "shared/arkpedia/enemy-runtime-plan.js": "854942a6ddfceb1af2a6dba4ba19a9c3fb2db65122e1789e3ebe8186c908471f",
+    "shared/arkpedia/behavior.js": "88b4616bf16a17e2a29153b48ae04e0a4f7b2bcebc28214bce3e98c104cef712",
+    "shared/arkpedia/behavior-native-compiler.js": "718ae4f625a406cd8bbee2fd9014f2b4d38f5415c0cda900bc48238e299dd501",
+    "shared/arkpedia/behavior-program.js": "8f1545ded28d8900adc3099d63d4a50e56c42cc5eab78d8a0a21dd392e44c9ea",
+    "shared/arkpedia/native-buff-programs.js": "296020ee84efe2c7c08606a1232055f8a4702b9c2afc43b0a39df22d2fd33a4d",
+    "shared/arkpedia/enemy-gnawbeast-features.js": "876b3886d3e21d15c1b39b5bbbd355c86375ac33b8e02804e017ca70f34a0c99",
+    "shared/arkpedia/enemy-zealous-extra-features.js": "9804a812fb3a1d24b5170bf8e53bba0805ddcd3c9b5bc68ed7721bcf9bc7e0c6",
+    "shared/arkpedia/enemy-inspiration-features.js": "acdbd7afa4b1d07a26afe3f5fdc9a43959dc13ad02c11dd8f10ae9d193a65a23",
+    "shared/arkpedia/enemy-siegebreaker-features.js": "1fad499ff58dd72cf818ad7c4109b0fb73d72e2b8fa675549bb53773f64b39bd",
+    "data/arkpedia-siegebreaker-animations.json": "6e0c5138e3b8a567a4bc032cd1884787eeda691b4b50826d365564099d137f4b",
+    "shared/arkpedia/enemy-ordinary-body-contract.js": "a0f54543e344a7ef0620be11248f38476922398a6cd078e665c4eec28de13502",
+    "shared/arkpedia/enemy-tree-shield-features.js": "d7bdc24c6b35a9b5ea7765aab629959604c7ba43379530b71d9d08de8f8bae49",
+    "data/arkpedia-tree-shield-animations.json": "5ee2f1713838fc7242402b58e44fefc53f2099bcb6474730b79d0ec41f49181c",
+    "shared/arkpedia/enemy-weaksauce-features.js": "26bb491e10c9b9472daf75d3e26108bde887820d608bddabfb82e192627d3951",
+    "shared/arkpedia/enemy-night-crawler-features.js": "bd01404a6a90f7ebc5ee14a5dc8d4cac43136059e77ddab566f527e06b9eba48",
+    "shared/arkpedia/enemy-expletive-features.js": "214426bfba6c104f4179ad5c054bcb01e5ea8f22e988867e4331659f50deb289",
+    "data/arkpedia-expletives-animations.json": "b321c04861802413787c7997809b690ca6d6253798246d8869a3bb2180612d3f",
+    "shared/arkpedia/enemy-redmark-features.js": "73cf2fc31e4399c83ff90e72bbcb07fbefed87ccd3b5c3bbd304a344419ca98a",
+    "shared/arkpedia/enemy-marked-target-contract.js": "b59ea8d04c389700b12abaa164312fc655256a896c58d07f07b5b6f81424d55a",
+    "data/arkpedia-redmark-animations.json": "d04a845187715b680330a0b81c13999b18e680327158030e90cc71b507ddf299",
+    "shared/arkpedia/enemy-silvernwhite-features.js": "72d80bac1fc96fbae3a87582d153106f0038398edcc12b73e5d963a1b7df05af",
+    "shared/arkpedia/enemy-night-archer-features.js": "c53b224d27fda2cc38d4947db83b09c82e964c06a8de4009ccb88ba54539ea32",
+    "data/arkpedia-night-archers-animations.json": "883a2c1629807c33f25e3947803dc45ae81bfef9eedc1bf44902b29393bbd691",
+    "shared/arkpedia/enemy-ordinary-projectile-contract.js": "843ea219ed401c3d0e582b73cb42603a667e37e299f34fd3f4c7dfafafc326b4",
+    "shared/arkpedia/enemy-cosmetic-marker-contract.js": "44e615a165d2f1680e4764469f7045d249616a6ef98ad03f7e521228cc40c6fa",
+    "shared/arkpedia/environment-conditions.js": "acaeb57a0a36b3128be852a565f1cf3a82fdf89130ed349bc9b69467834778a7",
+    "shared/arkpedia/enemy-mode-program-contract.js": "4b96369988a81f9975c09be069f59f93ad0526818429af31619c9a025a839ddf",
+    "shared/arkpedia/enemy-blight-archer-features.js": "1bfa44f92c9d85070d459a775bf1bcb1ceccf140f4dca99cb1814d5ac7aa1236",
+    "data/arkpedia-blight-archers-animations.json": "4c80da86186727b66b2a1b0262309bd190a935df2a4be204fd2a7d85fb8121ff",
+    "shared/arkpedia/enemy-funlive-caster-features.js": "1f10a38c891424e3419e93f81a6eb2dc338e3a56f0ebdbc70b1f3606fb1fe284",
+    "data/arkpedia-funlive-caster-animations.json": "3e5316d8127e0b8971cefd52f2aa8c9f452e106453da85ceb255d16df9db5759",
+    "shared/arkpedia/enemy-energy-features.js": "21da11d4740cc817c208111d7004901b337f4b81a7c64986d5cd3c36a76d4ad7",
+    "data/arkpedia-energy-basics-animations.json": "53244542b0ec521da04fce4070ea09f113f1e48fd9c27a2ba454eef8913af882",
+    "data/arkpedia-energy-grenadiers-animations.json": "9e5550727c758cf0e8a3f2e9358cfe0e978771d4401c1f1d5dfc4cb0f34eaa50",
+    "data/arkpedia-energy-siphons-animations.json": "5c4f075e1c1f10f1e4f6864aad80ccb5c6b234c2f90e9bb0ce85ea934897763a",
+    "shared/arkpedia/enemy-energy-siphon-contract.js": "d2d029a20a92dadf09afe90d651b3524f83e2f4d0e6f629616d57b68a1f63f81",
+    "shared/arkpedia/enemy-blocker-features.js": "22507c8a88885b966543ae0f6bb4fcb97af5c879dce82b76b4033faadee7af3f",
+    "shared/arkpedia/enemy-radioactive-features.js": "c50eeae26926c642bd74b92aac80ad7cbac81b8527fe0d2612cbc10f62a9632b",
+    "data/arkpedia-radioactive-slugs-animations.json": "c0aa6e030a2bf1c4328dfe674c7e529cc63da021240a542483def1270ea2c188",
+    "shared/arkpedia/enemy-energy-grant-contract.js": "d3e76793c56e74660b49a19cead2dbba55582c04adc2b42ffd7dbdc04c13f574",
+    "shared/arkpedia/enemy-energy-gunner-contract.js": "31809ac6e1ac2de3d1ae3a0b5e2f532725992359bcdbf7c578416b6be95a9fe8",
+    "data/arkpedia-energy-gunners-animations.json": "17caac935a705b985a41b962254f9a2453f6e947ae4d323748f506e7ac848dca",
+    "shared/arkpedia/enemy-device-sp-selector-contract.js": "9f282dc2ad607b443988cbe4e72e88fd578bfb04f5aff6819d19fe944cdab72e",
+    "shared/arkpedia/enemy-talent-binding-contract.js": "855c0e3148345fb22f53bcd5692d9be0c703e5e678285e536f837e572eb636c1",
+    "shared/arkpedia/enemy-route-summon-contract.js": "002431eb089c864499ed33056c7da3ae083bc419f462d3274148809dbf06385a",
+    "shared/arkpedia/enemy-hui-ming-features.js": "a6c2be4e3fff694ac5982602dffd94eefc448db3863ed637f160f50253669f85",
+    "data/arkpedia-hui-ming-animations.json": "b9070b1cfe0732f8ee5a776103d562dbe6eed3b519aa6c65d5ad87b56addb886",
+    "shared/arkpedia/enemy-father-agenir-features.js": "d63e6c305fd050a4d25153f3e2518cd4a2779656d62266bcb7bf06f033abfaaa",
+    "data/arkpedia-father-agenir-animations.json": "ff7d331703bff483b763249d8e680abf14ca698608e036328ffcef3a58b9f951",
+    "shared/arkpedia/enemy-rapid-crossbowman-features.js": "499b4d4cf10fa6b162dd83392c8d0722474d279706ed50dc50202c4a1fcc8a39",
+    "data/arkpedia-rapid-crossbowmen-animations.json": "1e6cc3d8c85eb8c3a7b28d1b43758478091632164557da962859b5ab41220d72",
+    "server/sim/content/arkpedia-enemy-straight-shot.js": "683b2569d85280bbb6242cfdb5bb21b963e06cdd71a840cd3306595018377409",
+    "shared/arkpedia/enemy-crossbowman-ambusher-features.js": "508bcbf88783216e44dc3c0ce28643ea0f4efeca6e5ec996b2a7f22da818b3e1",
+    "data/arkpedia-crossbowman-ambushers-animations.json": "0f0ccc7a998f1ca84a4733ff68556bf82437426355742970eee706df2798b55f",
+    "shared/arkpedia/enemy-straight-shot-features.js": "591eb8c6b277986a040c55ec49d7f19f514d498a47d29b3cc456510eab80956d",
+    "shared/arkpedia/enemy-mateo-guard-features.js": "b2ef8aceffd4c94b94857fe7f34c8fd788645cb1b8783664d12a341d925c087d",
+    "data/arkpedia-mateo-guards-animations.json": "5ba9d45769f03ef63330aad75832510001b669390524bb682c6d9715c6f94f15",
+    "shared/arkpedia/enemy-shanhaizhong-assassin-features.js": "ee7cdee337b73b5a3672a5cfbef7ba27a3d69852485e06ee208aef1b9f557a83",
+    "data/arkpedia-shanhaizhong-assassins-animations.json": "a4151f12a6e9573826784a33023204eff2cd22e77c80fbf5a3d1c8fa8dc0a326",
+    "server/sim/content/arkpedia-enemy-invisible-strike.js": "13f3acd895b5e8655bbe8de80e9068efb0b254bba378844c35fdbb22b1892154",
+    "shared/arkpedia/enemy-nova-knight-features.js": "baa45ecbc66cda7a8ccedf8fcb640d7517b1785b1041f2091a86e1a6755bb3c7",
+    "data/arkpedia-nova-knights-animations.json": "9260ed48177b9560d833c8f547cb08d57341b395752c1d25ceadc7b6ff9d372a",
+    "server/sim/content/arkpedia-enemy-charged-burst.js": "83b9ba478e95174b927049bf6114835b4c069a3ec18dc7a819c0db8fc28e446b",
+    "shared/arkpedia/enemy-dylnpp-features.js": "76267db202a502a8f42880e17dd07ff86bf3d3a4341e770670149ee75da14fca",
+    "data/arkpedia-dylnpp-animations.json": "fffa37160f4afc209dacce5bb2daa7523c4b20d4b6d0fe9825776ad965bd8d55",
+    "server/sim/content/arkpedia-enemy-damage-count-burst.js": "f5cb6205470896cfd978818d4afeec2f0ef142d1ebc9f126a2e3df223aaacdb4",
+    "shared/arkpedia/enemy-direswine-features.js": "58fc4fa91f8a55d4b3b7db0d99a4b9251770b906092b133fd190d11f2b2cd16e",
+    "data/arkpedia-direswine-animations.json": "6199b63182d0c9de84962dc7961bd0b0ca51a0360de16f9a0af451d834fe941e",
+    "server/sim/content/arkpedia-enemy-direswine.js": "a76e36993942d87b55d21efc4dbd3ccadcb759470263d2b46a44eb45627fb652",
+    "shared/arkpedia/enemy-icefield-arts-features.js": "faab5c319ff553bf2c1188317aad6e62318c855c06af4a1dbbf8e22c8bc07821",
+    "data/arkpedia-icefield-arts-animations.json": "c392bf9b11bbbe98be45a0b594394b7e6b801ac1099b5f6690abfbdf5d609ee9",
+    "server/sim/content/arkpedia-enemy-death-blast.js": "fca735b37aa8890fd8778eb2d3d688dfc91ec9b09a760f7e6f66f1ce15cb7129",
+    "shared/arkpedia/enemy-emperors-blade-features.js": "7dc4329ff6aff4eff8449d4efaef0cfbf24f47d96cbc659c4acc68501e5e9ddd",
+    "data/arkpedia-emperors-blade-animations.json": "67e7567b1e20053dcb4805cdcf0fe634ab7a9eca981a2431c9acca5fd839e699",
+    "server/sim/content/arkpedia-enemy-emperors-blade.js": "58d3881c6942191386c27640b0dd9955ff21ea94225562eb80a4aea98887c597",
+    "shared/arkpedia/enemy-andoain-features.js": "1236859d957f99d80c8fd1de09ae6d4dc8cbf6e2eeb08c288f7e8db920bf4079",
+    "data/arkpedia-andoain-animations.json": "1c9ef60b45789aaf70804c520f633eee13c2367d823f8dc82edfdcb4da5be3b3",
+    "server/sim/content/arkpedia-enemy-andoain.js": "0b54f6ddad25207d87dde7f6e024d34936873d392257f71cc9ec522426664457",
+    "shared/arkpedia/enemy-the-leader-features.js": "96c4498c67e564d056ce4e380ab7724fc87e642765ddca293badbd1b5f618110",
+    "data/arkpedia-the-leader-animations.json": "c549a478c0a544c28c1e56f6e8675f978d45180408c7d1f408619a99c63a0455",
+    "server/sim/content/arkpedia-enemy-the-leader.js": "f08d8475e1be87e408b296cc72ef7a9e537303f99d60fc791cf292fe775e67f1",
+    "shared/arkpedia/enemy-mandragora-features.js": "52318cb22f5894dc31210a6117b1493a27a9944eff55b1a79772d0557909a549",
+    "data/arkpedia-mandragora-animations.json": "40aeb968999a3419f38ad634a5fcc77e8b2700d77c5b00695371d08df9c5cc70",
+    "server/sim/content/arkpedia-enemy-mandragora.js": "71bb9f3234d8e01629f97ecf07905db0c175df4888eee70a3fcce48dd68045db",
+    "shared/arkpedia/enemy-awaken-boss-features.js": "e40cf5b3d879cd962bb0603cae64b0fa0b1af3748e77ec2ac18a00cc4f8c25ba",
+    "data/arkpedia-awaken-animations.json": "5f2be553669713eecd3295b73e9ed546cdb04ca222650b52a9640a620aeed061",
+    "server/sim/content/arkpedia-enemy-awaken.js": "e8da3806a5b0d2920e013bbefb4baf8049b18a5d6314db34ec8bd2773abab101",
+    "shared/arkpedia/enemy-mephisto-features.js": "9e889ab5b3d735f59b72a41fe202ab38de026e6bb47963d62d9a7a7fdab0870e",
+    "data/arkpedia-mephisto-animations.json": "2a737d7b35a5ee14b47c2c1b629abf0e6c1bd972e1ffb9c796d036e9cb07fac2",
+    "shared/arkpedia/enemy-big-ugly-thing-features.js": "8f542040252671ea26391b5bd100962d6169c59da07915863045d74697f9bb71",
+    "data/arkpedia-big-ugly-thing-animations.json": "2af1fa883ee892734c5170890c99b25d8175fd0d2947b87a100053ad1dd1cff0",
+    "server/sim/content/arkpedia-enemy-mephisto.js": "eba5a4cd11dfae82ffdd2e393db9e61ad7d785abab76c522927f4ff1e8703e8c",
+    "server/sim/content/arkpedia-enemy-big-ugly-thing.js": "b8336c24ce80309b6a2804575c9101cc6a0d6625d16855839cac566e3eb5c4e3",
+    "shared/arkpedia/enemy-manfred-features.js": "55bba4f8f81f8331ea4a917740033876164be8b8da7570c1457f1e39484a7b98",
+    "data/arkpedia-manfred-animations.json": "173bb6e0c4fe843d5e33cee2430042f6e98f2c56cd428301c6c32f3533ef9cff",
+    "server/sim/content/arkpedia-enemy-manfred.js": "0373bb2e22460e6851d8415b0d6537d4811bcf6ba92e98941361de8e9077b9a6",
+    "shared/arkpedia/enemy-cocoon-cage-features.js": "1063c2d81ffdfb173ae187b3e95d516dbc593668324229bf754215372f986de3",
+    "server/sim/content/arkpedia-enemy-cocoon-cage.js": "03b17030f90124d0e8459629c63d09c89fecee3f739dcda3226aab7560508ee2",
+    "shared/arkpedia/enemy-theresa-features.js": "39e66f4632b90849900269378d6a360028ac6a03a41a4b0844fce712d70b8377",
+    "data/arkpedia-theresa-animations.json": "4d7c8f26d274251759dd72d62aa0c927ae982ff0fcd69984ddc3c67dcd5e7e4e",
+    "server/sim/content/arkpedia-enemy-theresa.js": "bb82b02c6c321fb34899cea301d2875a903f4032186d596d8418594dfbbd5d17",
+    "shared/arkpedia/enemy-patriot-features.js": "3360e1bf15f2e3ab56743b5941f868ea82a279095cc87ad8918e91dc872062e1",
+    "data/arkpedia-patriot-animations.json": "d3da861ee1c455323a8ad014dfad31f20f1890492d335869a2db635af5c493af",
+    "server/sim/content/arkpedia-enemy-patriot.js": "dc173aaa761466437ae65512ee84c77f646cfaa63e3567d28ff9f8102a4685fc",
+    "shared/arkpedia/enemy-talulah-features.js": "83277b44206bf5778e6eb4d4e18f2ea2964cf6782d7b4852d024ffb6e9eb94f7",
+    "data/arkpedia-talulah-animations.json": "bc929a4f3187bdf32cc9ac3dc81efba853c979d4890e8ac4e7875058acd5eeb5",
+    "server/sim/content/arkpedia-enemy-talulah.js": "3ed522497f17b75f6d70b5b1ccdda96390950365ac2f9d42dbc8092f7532937d",
+    "shared/arkpedia/enemy-talulah-fighter-features.js": "92ee38a2a209a1b8004cb5c3af2dd6363c2b1547dc50d6892baf1de28c7c27f7",
+    "data/arkpedia-talulah-fighter-animations.json": "4797f0fb69582868c19eb83beaab4d689e77749fb5b64088a2084fde62550681",
+    "server/sim/content/arkpedia-enemy-talulah-fighter.js": "1dffadfaa1b8a7ef1ab2bbfc0fcc943ea33659a09af2c4dcab4ae655647770a6",
+    "shared/arkpedia/enemy-frostnova-features.js": "41e902f022c518815780c49c5293be63713585657fcc5728b4505ae481f125bb",
+    "data/arkpedia-frostnova-animations.json": "d0a0ff51b5f02317ecfac46288186e71f7dc5538c7c9f907205fe12c5e76771b",
+    "shared/arkpedia/enemy-embald-features.js": "d57123f7a02dc230db2f978a1afc34fab3f09b32faf609e85e15010b38b8d906",
+    "data/arkpedia-embald-animations.json": "3a6f29ef98c871146fffdd24c669505db137395617ce925e00615c067122cd84",
+    "server/sim/content/arkpedia-enemy-embald.js": "79ba4996fd38217b4341c301134f23cba0fd49dafcc40378a97d8031d7febf41",
+    "shared/arkpedia/enemy-phantom-midboss-features.js": "8cd5d9f781e06f0985aa19c960a1784686567bdad348c7837f1acf0497380a00",
+    "shared/arkpedia/enemy-basorobeast-features.js": "ed22bdc1c2001a7b163742463b3a0651f44ba21bde3153bb459abf4b28d12949",
+    "shared/arkpedia/enemy-fieldmus-features.js": "9726a3400c37c0c7830169c2bafaf887c79ab6e2c771244bfe330adfee80c5f3",
+    "shared/arkpedia/enemy-city-defender-features.js": "b44d5986706d1ce56b21e6d0e4da486909f2ca0fdcef6a8b4b072862f2d788ff",
+    "shared/arkpedia/enemy-drifter-features.js": "3cc7c3cb9a959d4e3221c25f2a0cfd6d6b675910922d93029a92109ebd3ce9f6",
+    "shared/arkpedia/enemy-crossroads-features.js": "028254b731b8d93d98bb0a56b558f334b03c078accaa06902ce121d5f8347b87",
+    "shared/arkpedia/enemy-hoarder-features.js": "e3e6edac45ea48e23bdac128dc8fc8868ff4e936c61155b762c157640923a9ff",
+    "shared/arkpedia/enemy-cleanup-squad-features.js": "4cfb6485c0582e22da9066c69041d54ad393bacd95f27429a970a2b352c70e64",
+    "shared/arkpedia/enemy-burn-slug-features.js": "05a00c1d3f3f4c62513c9aebddc70c280092c457599cc67916b0fb7fcddd6c17",
+    "shared/arkpedia/enemy-nethersea-features.js": "d2b7d349116ee3192e6e7d2777ead9d2b05107e61d9981189e71027da4b5a5aa",
+    "shared/arkpedia/enemy-yumen-features.js": "72d7549bd30897741d583d2ff1ab5186c09a9517ff9009d5eae061a655dd5e74",
+    "shared/arkpedia/enemy-holy-escort-features.js": "eb9b4d665aab223f1bc7189f017fac327974bac4d92c29ff6af3b7cf5f627f4c",
+    "shared/arkpedia/enemy-abandoned-features.js": "539c9c619cdbf56093ca8c44355f85ea23736fb2f0e50bd1b7bd8e6fe06bbfb6",
+    "shared/arkpedia/enemy-herald-features.js": "7f1f831f25a2aee2989e29097dda610e1a855d2e29e557faf92e3992dfab6758",
+    "shared/arkpedia/enemy-vcblva-features.js": "3206f79029d3aa1a09c13088b559f7292c24d4395621b5bb591dce5d12f4027b",
+    "data/arkpedia-vcblva-animations.json": "e0fd821ce9b1b1404e04c92715a85f0b96cedc685dc4c6a088a75a963c13df2b",
+    "shared/arkpedia/enemy-leafcarpet-features.js": "28d42a4478ef5322490e95d8a3ab426c92b40309d7180b3e9735ebe23fcdd79a",
+    "data/arkpedia-leafcarpet-animations.json": "5545b077a0cd8a4bdacc487561ce1dab54fcb968d661bce9d7097be76fa889dc",
+    "shared/arkpedia/enemy-uproar-features.js": "2b428b85362f7dfe271e26785928f65ec1012129e300bf1cffebf55cf4fe65db",
+    "data/arkpedia-uproar-animations.json": "c0b2476aca88de35f4a9dd6a6a6462b5567d184d7ae9ebf1933eba2637f16292",
+    "shared/arkpedia/enemy-rusthammer-features.js": "a3e5aa91428356efb71fbe2df7076d7845302539bb30d980d109a8f5e6d143e5",
+    "data/arkpedia-rusthammer-animations.json": "4434b6149980d923174bf67267106090549e9250320a824d43b78035603a9a16",
+    "shared/arkpedia/enemy-gravestone-features.js": "742b742881ed35353fc4cdca852b0facf9741c0cb74ffd4cdb2cd5d49b760c45",
+    "data/arkpedia-gravestone-animations.json": "d842a4d922b9136ef0a3e947607a3bf5338934d571ce74ce4ade0a99ba5005d0",
+    "shared/arkpedia/enemy-faust-features.js": "3b11578a395c6dfd54ca83bd4d0960c50badfd402135c909ce157409fd3b8f4d",
+    "data/arkpedia-faust-animations.json": "bd4396d1f9322b3f391a4694097527d8fc6348cc9f67a7746c5b257b0f582644",
+    "shared/arkpedia/enemy-reunion-mephisto-features.js": "18e9eb16909054e86bc8e38ad1c17b8d961c0e879020cfc948b940bafb1e890b",
+    "data/arkpedia-mephi-animations.json": "3bbc75dad0d4f7f6c8e1230dad3227dc013bb9bc517b6b85533e05b02e9f6e81",
+    "shared/arkpedia/enemy-wintersscar-features.js": "ffeda7a4fad36b6eb27e93686c20a766c3b01cca83e86f1789c53d66c309852d",
+    "data/arkpedia-wintersscar-animations.json": "565776ee39a2fa7d429fb1780e82206ff34f0d2e5523e84f47929e6884553a88",
+    "server/sim/content/arkpedia-enemy-wintersscar.js": "95ab906161b844cd523cdc5502fe92b728bc83034b89ba090c731f0f399d7be0",
+    "shared/arkpedia/enemy-artillery-charge-features.js": "0481865065102a4669d10de8f291d6098839b215cd891aec0b443bcc8a8e9421",
+    "data/arkpedia-lost-colossus-animations.json": "e4a3824c44d893146b361da1246027b4f166ecde9148a6a488793db5b08a7593",
+    "data/arkpedia-jetman-animations.json": "29157c4bbee6e152b47578127882c8cef65ceac45b542053adc47b50fe3881d1",
+    "data/arkpedia-wandering-puppet-animations.json": "17e6be1a9193b8eef83910537bb1c3d390944ee9edc307156e2286d5f0605886",
+    "server/sim/content/arkpedia-enemy-frostnova.js": "4a4c88e4d5018ac5b24e97a27ec8cb02483404360eea6c2034376ae9cf32912d",
+    "shared/arkpedia/enemy-famiglia-limo-features.js": "8bf9666540fad1d8540f8731cb3967dc22a1808d0b22679cb95703bedc16a29f",
+    "data/arkpedia-famiglia-limos-animations.json": "bf8cc05e58d1249a25ab0c8433c3a278c58ff778e6d658dca770eef9688a1e16",
+    "shared/arkpedia/enemy-famiglia-caster-features.js": "d8bafc9875c23e0ff7f7c6a27a7af1c65bcb263b905ffb95d5ece41cf271ea82",
+    "data/arkpedia-famiglia-casters-animations.json": "c44e33231b6d094c2ad2a3b3c139d849f28d5787f3e3f4f2849d14e024173d47",
+    "shared/arkpedia/enemy-famiglia-capo-features.js": "f9b44e75ffa5224381c6162807cde71f818cfeb24f95a07a3b6a723449087f97",
+    "data/arkpedia-famiglia-capos-animations.json": "453e48cc323fedd4c81138050424f8687d0eb7f29221ca329239b29b741d47bc",
+    "shared/arkpedia/enemy-famiglia-silencer-features.js": "09ecc4c7b1f01ed800d1382adc729ce541e2629e38abcceda835a3d54c815b05",
+    "data/arkpedia-famiglia-silencers-animations.json": "0dd3ed38573b19492365207d2c809c73095175e96995c00f3402de87abeced09",
+    "shared/arkpedia/enemy-famiglia-crossbow-features.js": "e319078ca44290bf28613f2622c6bff6640e71564c03891a636e9a017538babe",
+    "data/arkpedia-famiglia-crossbows-animations.json": "989019ef0e10018cbefdb26f0fc7511133e6dce46d2780169da4333246f7d118",
+    "shared/arkpedia/enemy-famiglia-basic-features.js": "aef12e24e3d32b82fa1d7cf1c3c286ec161b43b112b40245b3e51f30af79b6ca",
+    "data/arkpedia-famiglia-basics-animations.json": "1566c50c15e3b31c0eea77ed4788ea9a6178dc7b2cfe7ff2f8ab7d06aad11c71",
+    "shared/arkpedia/enemy-skz-ro4-features.js": "52d39f317684e4f98c2df91842229194e51e29d60a4f0983dd537d309b1fa74e"
+  },
+  "summary": {
+    "records": 1051,
+    "entries": 1072,
+    "abilities": 1003,
+    "traits": 74,
+    "properties": 6,
+    "serializedBytes": 326954,
+    "plansSha256": "9095f334f6004ab30a18ff57f35558a5d0fe079c5c7f3f2fa3847bce6cd4f6d0",
+    "kinds": [
+      {
+        "kind": "abandonedSplash",
+        "instances": 2
+      },
+      {
+        "kind": "allyDeathStacks",
+        "instances": 4
+      },
+      {
+        "kind": "almot",
+        "instances": 1
+      },
+      {
+        "kind": "altarKeeper",
+        "instances": 2
+      },
+      {
+        "kind": "ammoAttack",
+        "instances": 8
+      },
+      {
+        "kind": "ammoSummoner",
+        "instances": 2
+      },
+      {
+        "kind": "ammoTheftAttack",
+        "instances": 2
+      },
+      {
+        "kind": "andoain",
+        "instances": 2
+      },
+      {
+        "kind": "animatedMeleeAttack",
+        "instances": 20
+      },
+      {
+        "kind": "animatedProjectileAttack",
+        "instances": 3
+      },
+      {
+        "kind": "antiWitchcraftBomb",
+        "instances": 1
+      },
+      {
+        "kind": "armyCommand",
+        "instances": 2
+      },
+      {
+        "kind": "artificerArtilleryCharge",
+        "instances": 2
+      },
+      {
+        "kind": "aspdDown",
+        "instances": 2
+      },
+      {
+        "kind": "atkup",
+        "instances": 19
+      },
+      {
+        "kind": "atkUpStacks",
+        "instances": 2
+      },
+      {
+        "kind": "aura",
+        "instances": 4
+      },
+      {
+        "kind": "awaken",
+        "instances": 2
+      },
+      {
+        "kind": "axeRamp",
+        "instances": 1
+      },
+      {
+        "kind": "beachBus",
+        "instances": 2
+      },
+      {
+        "kind": "beacon",
+        "instances": 1
+      },
+      {
+        "kind": "bigUglyThing",
+        "instances": 2
+      },
+      {
+        "kind": "blackSnake",
+        "instances": 2
+      },
+      {
+        "kind": "bladeKnight",
+        "instances": 3
+      },
+      {
+        "kind": "bleed",
+        "instances": 4
+      },
+      {
+        "kind": "bleedFeature",
+        "instances": 2
+      },
+      {
+        "kind": "blink",
+        "instances": 5
+      },
+      {
+        "kind": "blockDamageUp",
+        "instances": 1
+      },
+      {
+        "kind": "blockedAttackMode",
+        "instances": 2
+      },
+      {
+        "kind": "blockedCartBlast",
+        "instances": 2
+      },
+      {
+        "kind": "blockedDeathSummons",
+        "instances": 2
+      },
+      {
+        "kind": "blockedDef",
+        "instances": 4
+      },
+      {
+        "kind": "blockedDuel",
+        "instances": 2
+      },
+      {
+        "kind": "blockedMeleeProjectileAttack",
+        "instances": 2
+      },
+      {
+        "kind": "blockedMeleeProjectileModes",
+        "instances": 2
+      },
+      {
+        "kind": "blockedRes",
+        "instances": 2
+      },
+      {
+        "kind": "blockerBlockUp",
+        "instances": 4
+      },
+      {
+        "kind": "blockReductionOnHit",
+        "instances": 2
+      },
+      {
+        "kind": "blockWeight",
+        "instances": 10
+      },
+      {
+        "kind": "bloodCollector",
+        "instances": 2
+      },
+      {
+        "kind": "bloodLord",
+        "instances": 2
+      },
+      {
+        "kind": "bloodLordTwo",
+        "instances": 2
+      },
+      {
+        "kind": "bmbmot",
+        "instances": 4
+      },
+      {
+        "kind": "bombard",
+        "instances": 2
+      },
+      {
+        "kind": "bombCarrier",
+        "instances": 1
+      },
+      {
+        "kind": "bombStopAura",
+        "instances": 2
+      },
+      {
+        "kind": "bombtail",
+        "instances": 2
+      },
+      {
+        "kind": "boneguard",
+        "instances": 2
+      },
+      {
+        "kind": "bothSidesDeathBlast",
+        "instances": 2
+      },
+      {
+        "kind": "brokenBlades",
+        "instances": 2
+      },
+      {
+        "kind": "buildingAttack",
+        "instances": 2
+      },
+      {
+        "kind": "burningReedsAttack",
+        "instances": 4
+      },
+      {
+        "kind": "burningShell",
+        "instances": 2
+      },
+      {
+        "kind": "cannoneer",
+        "instances": 2
+      },
+      {
+        "kind": "cardBoom",
+        "instances": 2
+      },
+      {
+        "kind": "cardinalSplash",
+        "instances": 3
+      },
+      {
+        "kind": "causticSlug",
+        "instances": 2
+      },
+      {
+        "kind": "channelledSpEmitter",
+        "instances": 2
+      },
+      {
+        "kind": "chargedMeleeBuffProgram",
+        "instances": 2
+      },
+      {
+        "kind": "chargedMeleeStun",
+        "instances": 2
+      },
+      {
+        "kind": "chargedStatusProjectile",
+        "instances": 2
+      },
+      {
+        "kind": "chargedTileBurst",
+        "instances": 4
+      },
+      {
+        "kind": "chargeRift",
+        "instances": 2
+      },
+      {
+        "kind": "cityDefenderBlock",
+        "instances": 2
+      },
+      {
+        "kind": "cleanupSquad",
+        "instances": 4
+      },
+      {
+        "kind": "cocoonCage",
+        "instances": 1
+      },
+      {
+        "kind": "coldAttack",
+        "instances": 4
+      },
+      {
+        "kind": "companion",
+        "instances": 4
+      },
+      {
+        "kind": "contactBuffProgram",
+        "instances": 1
+      },
+      {
+        "kind": "crash",
+        "instances": 2
+      },
+      {
+        "kind": "crimsonFormation",
+        "instances": 1
+      },
+      {
+        "kind": "crossroads",
+        "instances": 2
+      },
+      {
+        "kind": "crowdDirectionalGuard",
+        "instances": 8
+      },
+      {
+        "kind": "damageAdaptation",
+        "instances": 2
+      },
+      {
+        "kind": "damageCountBurst",
+        "instances": 3
+      },
+      {
+        "kind": "damageShare",
+        "instances": 2
+      },
+      {
+        "kind": "damageStatDecay",
+        "instances": 2
+      },
+      {
+        "kind": "damaztiCluster",
+        "instances": 6
+      },
+      {
+        "kind": "damaztiDecoy",
+        "instances": 2
+      },
+      {
+        "kind": "deathAreaBuff",
+        "instances": 1
+      },
+      {
+        "kind": "deathBoom",
+        "instances": 9
+      },
+      {
+        "kind": "deathConversionAura",
+        "instances": 2
+      },
+      {
+        "kind": "deathEnergyPulse",
+        "instances": 2
+      },
+      {
+        "kind": "deathEye",
+        "instances": 2
+      },
+      {
+        "kind": "deathSpawn",
+        "instances": 23
+      },
+      {
+        "kind": "deathSpawnDelayed",
+        "instances": 13
+      },
+      {
+        "kind": "decodeBasis",
+        "instances": 3
+      },
+      {
+        "kind": "defDownOnHit",
+        "instances": 9
+      },
+      {
+        "kind": "deployDenyZone",
+        "instances": 1
+      },
+      {
+        "kind": "depositor",
+        "instances": 1
+      },
+      {
+        "kind": "direswineRush",
+        "instances": 2
+      },
+      {
+        "kind": "distortionDecay",
+        "instances": 2
+      },
+      {
+        "kind": "dorothyTraps",
+        "instances": 2
+      },
+      {
+        "kind": "dpDrain",
+        "instances": 2
+      },
+      {
+        "kind": "dreadkazBirth",
+        "instances": 1
+      },
+      {
+        "kind": "drifter",
+        "instances": 2
+      },
+      {
+        "kind": "droneArtilleryCharge",
+        "instances": 2
+      },
+      {
+        "kind": "drown",
+        "instances": 2
+      },
+      {
+        "kind": "eblanaReveal",
+        "instances": 1
+      },
+      {
+        "kind": "elementOnHit",
+        "instances": 13
+      },
+      {
+        "kind": "embald",
+        "instances": 1
+      },
+      {
+        "kind": "emberRebirth",
+        "instances": 4
+      },
+      {
+        "kind": "emperorsBlade",
+        "instances": 2
+      },
+      {
+        "kind": "enemyDefAura",
+        "instances": 3
+      },
+      {
+        "kind": "energyRangedEmitter",
+        "instances": 2
+      },
+      {
+        "kind": "environmentStatBonus",
+        "instances": 2
+      },
+      {
+        "kind": "epochGuard",
+        "instances": 1
+      },
+      {
+        "kind": "epochMark",
+        "instances": 1
+      },
+      {
+        "kind": "evade",
+        "instances": 6
+      },
+      {
+        "kind": "exhaustedFlame",
+        "instances": 2
+      },
+      {
+        "kind": "fieldmus",
+        "instances": 2
+      },
+      {
+        "kind": "firelightSpecOps",
+        "instances": 3
+      },
+      {
+        "kind": "firewallBoss",
+        "instances": 3
+      },
+      {
+        "kind": "firstAttack",
+        "instances": 1
+      },
+      {
+        "kind": "firstSplash",
+        "instances": 2
+      },
+      {
+        "kind": "flamecaller",
+        "instances": 2
+      },
+      {
+        "kind": "flamerazer",
+        "instances": 2
+      },
+      {
+        "kind": "fluxColossus",
+        "instances": 2
+      },
+      {
+        "kind": "fluxConditionalAttack",
+        "instances": 4
+      },
+      {
+        "kind": "fluxFieldCaster",
+        "instances": 2
+      },
+      {
+        "kind": "fluxSaxophonist",
+        "instances": 2
+      },
+      {
+        "kind": "fluxSplashCaster",
+        "instances": 2
+      },
+      {
+        "kind": "fluxViolinist",
+        "instances": 2
+      },
+      {
+        "kind": "fragmentDeath",
+        "instances": 4
+      },
+      {
+        "kind": "frostNova",
+        "instances": 2
+      },
+      {
+        "kind": "gertrude",
+        "instances": 2
+      },
+      {
+        "kind": "gertrudeImage",
+        "instances": 1
+      },
+      {
+        "kind": "globalEnemyStatDebuff",
+        "instances": 2
+      },
+      {
+        "kind": "gravestone",
+        "instances": 1
+      },
+      {
+        "kind": "heavyPowerArmor",
+        "instances": 2
+      },
+      {
+        "kind": "heraldDevour",
+        "instances": 2
+      },
+      {
+        "kind": "hitShield",
+        "instances": 2
+      },
+      {
+        "kind": "hoarderSplit",
+        "instances": 2
+      },
+      {
+        "kind": "hover",
+        "instances": 53
+      },
+      {
+        "kind": "huiMingAttribute",
+        "instances": 16
+      },
+      {
+        "kind": "huiMingBlast",
+        "instances": 2
+      },
+      {
+        "kind": "huiMingChargedShift",
+        "instances": 2
+      },
+      {
+        "kind": "identityLock",
+        "instances": 2
+      },
+      {
+        "kind": "imperialShell",
+        "instances": 2
+      },
+      {
+        "kind": "inkArcher",
+        "instances": 2
+      },
+      {
+        "kind": "inkCarrier",
+        "instances": 1
+      },
+      {
+        "kind": "inkCook",
+        "instances": 1
+      },
+      {
+        "kind": "inkFish",
+        "instances": 2
+      },
+      {
+        "kind": "inkGiver",
+        "instances": 2
+      },
+      {
+        "kind": "inkThief",
+        "instances": 2
+      },
+      {
+        "kind": "inkWarden",
+        "instances": 2
+      },
+      {
+        "kind": "inkWriter",
+        "instances": 4
+      },
+      {
+        "kind": "inspiredTargets",
+        "instances": 2
+      },
+      {
+        "kind": "interferedShot",
+        "instances": 2
+      },
+      {
+        "kind": "intrusiveCall",
+        "instances": 1
+      },
+      {
+        "kind": "invisibleDrain",
+        "instances": 2
+      },
+      {
+        "kind": "invisibleStrike",
+        "instances": 2
+      },
+      {
+        "kind": "jesselton",
+        "instances": 2
+      },
+      {
+        "kind": "jetman",
+        "instances": 1
+      },
+      {
+        "kind": "knightPair",
+        "instances": 4
+      },
+      {
+        "kind": "lampBearer",
+        "instances": 2
+      },
+      {
+        "kind": "lancerCharge",
+        "instances": 2
+      },
+      {
+        "kind": "lasso",
+        "instances": 3
+      },
+      {
+        "kind": "lastBoss",
+        "instances": 1
+      },
+      {
+        "kind": "layeredBarrier",
+        "instances": 4
+      },
+      {
+        "kind": "leafcarpetRush",
+        "instances": 1
+      },
+      {
+        "kind": "leakArtsShot",
+        "instances": 2
+      },
+      {
+        "kind": "leakDrinker",
+        "instances": 2
+      },
+      {
+        "kind": "leakHeal",
+        "instances": 2
+      },
+      {
+        "kind": "leakOnDeath",
+        "instances": 2
+      },
+      {
+        "kind": "leakSeeker",
+        "instances": 2
+      },
+      {
+        "kind": "leakSource",
+        "instances": 1
+      },
+      {
+        "kind": "leakSplit",
+        "instances": 2
+      },
+      {
+        "kind": "leakThorns",
+        "instances": 2
+      },
+      {
+        "kind": "leakTripleHit",
+        "instances": 2
+      },
+      {
+        "kind": "loggedEnemyBody",
+        "instances": 6
+      },
+      {
+        "kind": "lostColossus",
+        "instances": 1
+      },
+      {
+        "kind": "mandragora",
+        "instances": 2
+      },
+      {
+        "kind": "manfred",
+        "instances": 2
+      },
+      {
+        "kind": "markedEnemyDamageShare",
+        "instances": 2
+      },
+      {
+        "kind": "markedMeleeProjectileAttack",
+        "instances": 2
+      },
+      {
+        "kind": "markedRangedMeleeAttack",
+        "instances": 2
+      },
+      {
+        "kind": "markerStatBonus",
+        "instances": 6
+      },
+      {
+        "kind": "meleeAttackScale",
+        "instances": 2
+      },
+      {
+        "kind": "mephisto",
+        "instances": 2
+      },
+      {
+        "kind": "mimicMachine",
+        "instances": 2
+      },
+      {
+        "kind": "minerBarrier",
+        "instances": 4
+      },
+      {
+        "kind": "minerEngage",
+        "instances": 12
+      },
+      {
+        "kind": "minerGuerrilla",
+        "instances": 1
+      },
+      {
+        "kind": "mireWalker",
+        "instances": 2
+      },
+      {
+        "kind": "missileBarrage",
+        "instances": 2
+      },
+      {
+        "kind": "mudrock",
+        "instances": 2
+      },
+      {
+        "kind": "mutantSpider",
+        "instances": 2
+      },
+      {
+        "kind": "nativeCircleStatAura",
+        "instances": 2
+      },
+      {
+        "kind": "nativeEnergyMeter",
+        "instances": 12
+      },
+      {
+        "kind": "nativeEnergySiphon",
+        "instances": 2
+      },
+      {
+        "kind": "nativePrisoner",
+        "instances": 4
+      },
+      {
+        "kind": "nativeStealth",
+        "instances": 4
+      },
+      {
+        "kind": "nearbyDepartureGains",
+        "instances": 2
+      },
+      {
+        "kind": "netherseaPredator",
+        "instances": 2
+      },
+      {
+        "kind": "netherseaSpewer",
+        "instances": 2
+      },
+      {
+        "kind": "neutralPreference",
+        "instances": 2
+      },
+      {
+        "kind": "neutralShot",
+        "instances": 4
+      },
+      {
+        "kind": "norportIdentity",
+        "instances": 9
+      },
+      {
+        "kind": "oneiros",
+        "instances": 1
+      },
+      {
+        "kind": "oneShotHpBuff",
+        "instances": 2
+      },
+      {
+        "kind": "orderedProtection",
+        "instances": 2
+      },
+      {
+        "kind": "ordinaryAttackStatus",
+        "instances": 4
+      },
+      {
+        "kind": "pairedBlockerBuffs",
+        "instances": 4
+      },
+      {
+        "kind": "pancho",
+        "instances": 2
+      },
+      {
+        "kind": "passiveEnemyBody",
+        "instances": 8
+      },
+      {
+        "kind": "patriot",
+        "instances": 2
+      },
+      {
+        "kind": "periodicLoss",
+        "instances": 9
+      },
+      {
+        "kind": "periodicSpawn",
+        "instances": 4
+      },
+      {
+        "kind": "permanentStatusResistance",
+        "instances": 8
+      },
+      {
+        "kind": "phalanxAura",
+        "instances": 2
+      },
+      {
+        "kind": "pollutedDie",
+        "instances": 2
+      },
+      {
+        "kind": "pollutionArts",
+        "instances": 2
+      },
+      {
+        "kind": "pompeii",
+        "instances": 2
+      },
+      {
+        "kind": "porcelainCaster",
+        "instances": 2
+      },
+      {
+        "kind": "portalCardRemoval",
+        "instances": 1
+      },
+      {
+        "kind": "powerArmorDriver",
+        "instances": 6
+      },
+      {
+        "kind": "powerArmorEngineer",
+        "instances": 2
+      },
+      {
+        "kind": "prisoner",
+        "instances": 8
+      },
+      {
+        "kind": "prisonerAttackSpeedAura",
+        "instances": 2
+      },
+      {
+        "kind": "profaneChimera",
+        "instances": 2
+      },
+      {
+        "kind": "programmedProjectileModes",
+        "instances": 11
+      },
+      {
+        "kind": "projectileBoxAttack",
+        "instances": 2
+      },
+      {
+        "kind": "projectileBurst",
+        "instances": 4
+      },
+      {
+        "kind": "projectileSingleAttack",
+        "instances": 2
+      },
+      {
+        "kind": "prtsProp",
+        "instances": 1
+      },
+      {
+        "kind": "prtsSource",
+        "instances": 2
+      },
+      {
+        "kind": "pulseCaster",
+        "instances": 3
+      },
+      {
+        "kind": "pulseCharged",
+        "instances": 3
+      },
+      {
+        "kind": "purifyingFlame",
+        "instances": 2
+      },
+      {
+        "kind": "rampagingBeast",
+        "instances": 2
+      },
+      {
+        "kind": "ratKing",
+        "instances": 2
+      },
+      {
+        "kind": "rearWeakness",
+        "instances": 2
+      },
+      {
+        "kind": "reborn",
+        "instances": 1
+      },
+      {
+        "kind": "rebornDamageRes",
+        "instances": 4
+      },
+      {
+        "kind": "rechargingBarrierAura",
+        "instances": 3
+      },
+      {
+        "kind": "reedsStealth",
+        "instances": 2
+      },
+      {
+        "kind": "refraction",
+        "instances": 18
+      },
+      {
+        "kind": "requiredBlock",
+        "instances": 5
+      },
+      {
+        "kind": "reunionMephisto",
+        "instances": 2
+      },
+      {
+        "kind": "revealCamouflage",
+        "instances": 1
+      },
+      {
+        "kind": "revenantFirst",
+        "instances": 2
+      },
+      {
+        "kind": "revenantSecond",
+        "instances": 2
+      },
+      {
+        "kind": "ropeBreakableDodge",
+        "instances": 2
+      },
+      {
+        "kind": "rotEater",
+        "instances": 1
+      },
+      {
+        "kind": "runWhenHit",
+        "instances": 4
+      },
+      {
+        "kind": "rusthammerWarrior",
+        "instances": 3
+      },
+      {
+        "kind": "sandwalker",
+        "instances": 2
+      },
+      {
+        "kind": "secondaryAreaAttack",
+        "instances": 2
+      },
+      {
+        "kind": "seedSummoner",
+        "instances": 1
+      },
+      {
+        "kind": "selectedAuraDeathSp",
+        "instances": 2
+      },
+      {
+        "kind": "selectedDeathSp",
+        "instances": 4
+      },
+      {
+        "kind": "selectedSpLink",
+        "instances": 2
+      },
+      {
+        "kind": "selfDestruct",
+        "instances": 2
+      },
+      {
+        "kind": "selfFear",
+        "instances": 8
+      },
+      {
+        "kind": "selfSplash",
+        "instances": 1
+      },
+      {
+        "kind": "sentinelAlarm",
+        "instances": 2
+      },
+      {
+        "kind": "shamanDeath",
+        "instances": 2
+      },
+      {
+        "kind": "singleGrenadeInfantry",
+        "instances": 2
+      },
+      {
+        "kind": "skzirnAutomaton",
+        "instances": 1
+      },
+      {
+        "kind": "sniperPrisoner",
+        "instances": 2
+      },
+      {
+        "kind": "soulHusk",
+        "instances": 2
+      },
+      {
+        "kind": "soulRemnant",
+        "instances": 2
+      },
+      {
+        "kind": "sparedCivilian",
+        "instances": 1
+      },
+      {
+        "kind": "spilot",
+        "instances": 1
+      },
+      {
+        "kind": "splashCorrosion",
+        "instances": 4
+      },
+      {
+        "kind": "splashMelee",
+        "instances": 2
+      },
+      {
+        "kind": "stageOutcomeCounter",
+        "instances": 22
+      },
+      {
+        "kind": "stagePresenceGauge",
+        "instances": 1
+      },
+      {
+        "kind": "stageSupplyDrop",
+        "instances": 2
+      },
+      {
+        "kind": "standbyRevive",
+        "instances": 4
+      },
+      {
+        "kind": "statMarkerAura",
+        "instances": 2
+      },
+      {
+        "kind": "steamKnight",
+        "instances": 3
+      },
+      {
+        "kind": "steamRage",
+        "instances": 2
+      },
+      {
+        "kind": "steamTank",
+        "instances": 2
+      },
+      {
+        "kind": "stoneRevive",
+        "instances": 2
+      },
+      {
+        "kind": "stopCost",
+        "instances": 2
+      },
+      {
+        "kind": "stormAura",
+        "instances": 2
+      },
+      {
+        "kind": "straightShot",
+        "instances": 6
+      },
+      {
+        "kind": "stumpShredder",
+        "instances": 2
+      },
+      {
+        "kind": "stunAttack",
+        "instances": 4
+      },
+      {
+        "kind": "stuporCore",
+        "instances": 2
+      },
+      {
+        "kind": "sudaram",
+        "instances": 2
+      },
+      {
+        "kind": "suicideBoom",
+        "instances": 2
+      },
+      {
+        "kind": "swim",
+        "instances": 2
+      },
+      {
+        "kind": "taggedProjectile",
+        "instances": 2
+      },
+      {
+        "kind": "talulah",
+        "instances": 2
+      },
+      {
+        "kind": "talulahFighter",
+        "instances": 1
+      },
+      {
+        "kind": "talulahFighterStory",
+        "instances": 1
+      },
+      {
+        "kind": "targetPriority",
+        "instances": 4
+      },
+      {
+        "kind": "taunt",
+        "instances": 5
+      },
+      {
+        "kind": "tauntEnemy",
+        "instances": 2
+      },
+      {
+        "kind": "teapot",
+        "instances": 2
+      },
+      {
+        "kind": "theLeader",
+        "instances": 2
+      },
+      {
+        "kind": "theresa",
+        "instances": 2
+      },
+      {
+        "kind": "theresis",
+        "instances": 1
+      },
+      {
+        "kind": "tileDenied",
+        "instances": 2
+      },
+      {
+        "kind": "timedStatBuff",
+        "instances": 3
+      },
+      {
+        "kind": "times",
+        "instances": 16
+      },
+      {
+        "kind": "unbalancedPeriodicDamage",
+        "instances": 4
+      },
+      {
+        "kind": "unblockedSanctuary",
+        "instances": 6
+      },
+      {
+        "kind": "uproarArrowRain",
+        "instances": 1
+      },
+      {
+        "kind": "vampireOnHit",
+        "instances": 5
+      },
+      {
+        "kind": "vesperwing",
+        "instances": 2
+      },
+      {
+        "kind": "virtualImage",
+        "instances": 2
+      },
+      {
+        "kind": "visibilityAura",
+        "instances": 2
+      },
+      {
+        "kind": "wallbreaker",
+        "instances": 2
+      },
+      {
+        "kind": "wanderingPuppet",
+        "instances": 1
+      },
+      {
+        "kind": "warSorcerer",
+        "instances": 1
+      },
+      {
+        "kind": "wastelandRobber",
+        "instances": 2
+      },
+      {
+        "kind": "wealthFrog",
+        "instances": 2
+      },
+      {
+        "kind": "whispererChannel",
+        "instances": 2
+      },
+      {
+        "kind": "wintersScar",
+        "instances": 2
+      },
+      {
+        "kind": "wintersScarStory",
+        "instances": 1
+      },
+      {
+        "kind": "witherCasterChannel",
+        "instances": 2
+      },
+      {
+        "kind": "witherDevourer",
+        "instances": 2
+      },
+      {
+        "kind": "witherTank",
+        "instances": 2
+      },
+      {
+        "kind": "yurodstvo",
+        "instances": 2
+      }
+    ]
+  }
+}

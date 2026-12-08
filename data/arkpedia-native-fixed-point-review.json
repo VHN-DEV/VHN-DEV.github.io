@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "producer": "Unicorn 2.1.4",
+  "scope": "Controlled replay of original FP multiply and Round machine instructions only",
+  "source": {
+    "path": "D:/YostarGames/Arknights_EN/GameAssembly.dll",
+    "sha256": "496be6f7bfe29f4b42c2a62269199e6fed697183086be773885fbe26474d8a26"
+  },
+  "format": "signed Q32.32",
+  "tests": {
+    "multiplyCases": 2129,
+    "roundCases": 2294
+  },
+  "multiply": {
+    "address": "0x185a3b800",
+    "ranges": [
+      {
+        "start": "0x185a3b800",
+        "end": "0x185a3b830",
+        "fileOffset": 94609920,
+        "codeSha256": "573f2bfeb6b013e9b63329330feeb506e3c24c90c7ec2ceebfcda3980df8dea4"
+      }
+    ],
+    "rule": "signed64((a*b) arithmetic_shift_right 32)"
+  },
+  "rounding": {
+    "address": "0x185a3c840",
+    "ranges": [
+      {
+        "start": "0x185a3c840",
+        "end": "0x185a3c8e9",
+        "fileOffset": 94614080,
+        "codeSha256": "63b7d43c1a30a465c3bf12920626d35bf2c2d768cff5880b17daf1c23dafe7f3"
+      }
+    ],
+    "rule": "Nearest integer; exact halves choose even; result remains Q32.32"
+  },
+  "tieVectors": [
+    {
+      "inputRaw": "-15032385536",
+      "roundedRaw": "-17179869184",
+      "roundedInteger": -4
+    },
+    {
+      "inputRaw": "-10737418240",
+      "roundedRaw": "-8589934592",
+      "roundedInteger": -2
+    },
+    {
+      "inputRaw": "-6442450944",
+      "roundedRaw": "-8589934592",
+      "roundedInteger": -2
+    },
+    {
+      "inputRaw": "-2147483648",
+      "roundedRaw": "0",
+      "roundedInteger": 0
+    },
+    {
+      "inputRaw": "2147483648",
+      "roundedRaw": "0",
+      "roundedInteger": 0
+    },
+    {
+      "inputRaw": "6442450944",
+      "roundedRaw": "8589934592",
+      "roundedInteger": 2
+    },
+    {
+      "inputRaw": "10737418240",
+      "roundedRaw": "8589934592",
+      "roundedInteger": 2
+    },
+    {
+      "inputRaw": "15032385536",
+      "roundedRaw": "17179869184",
+      "roundedInteger": 4
+    }
+  ],
+  "limitations": [
+    "Metadata/class-init state is stubbed, FP.One is supplied as 2^32.",
+    "No game process, skill execution, runtime hotfix or frame parity was observed.",
+    "Division, special sentinels and overflow policies of other functions are not certified."
+  ]
+}
