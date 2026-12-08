@@ -20,14 +20,15 @@ const host = process.env.HOST || "127.0.0.1",
 const localAssets = ['127.0.0.1', 'localhost', '::1'].includes(host)
   ? createLocalAssets(existsSync(path.join(root, 'local-assets/arkpedia-sd-assets'))
     ? path.join(root, 'local-assets/arkpedia-sd-assets') : path.resolve(root, '../arkpedia-sd-assets')) : null;
-// Interface art (portraits, icons) from local clones of the image/skin repos, read
+// Interface art (portraits, icons, dorm chibis) from local clones of these repos, read
 // as Git blobs at the requested pin. A pin missing locally redirects to GitHub.
-const interfaceRepos = localAssets ? ['arkpedia-image-assets', 'arkpedia-skin-assets']
+const INTERFACE_OWNERS = { 'arkpedia-image-assets': 'arkpedia', 'arkpedia-skin-assets': 'arkpedia', 'Ark-Models': 'isHarryh' };
+const interfaceRepos = localAssets ? Object.keys(INTERFACE_OWNERS)
   .filter(name => existsSync(path.join(root, 'local-assets', name, '.git'))) : [];
-const interfaceLocal = Object.fromEntries(interfaceRepos.map(name => [`arkpedia/${name}`, `/arkpedia-interface/${name}/`]));
+const interfaceLocal = Object.fromEntries(interfaceRepos.map(name => [`${INTERFACE_OWNERS[name]}/${name}`, `/arkpedia-interface/${name}/`]));
 const git = promisify(execFile);
 async function serveInterfaceAsset(req, res, url) {
-  const match = /^\/arkpedia-interface\/([a-z-]+)\/([a-f0-9]{40})\/(.+)$/.exec(url.pathname);
+  const match = /^\/arkpedia-interface\/([A-Za-z-]+)\/([a-f0-9]{40})\/(.+)$/.exec(url.pathname);
   if (!match || !interfaceRepos.includes(match[1])) return false;
   let file = '';
   try { file = decodeURIComponent(match[3]); } catch { /* rejected below */ }
@@ -40,7 +41,7 @@ async function serveInterfaceAsset(req, res, url) {
     bytes = (await git('git', ['cat-file', 'blob', `${match[2]}:${file}`],
       { cwd: path.join(root, 'local-assets', match[1]), encoding: 'buffer', maxBuffer: 64 * 1024 * 1024 })).stdout;
   } catch {
-    res.writeHead(302, { Location: `https://raw.githubusercontent.com/arkpedia/${match[1]}/${match[2]}/${match[3]}` });
+    res.writeHead(302, { Location: `https://raw.githubusercontent.com/${INTERFACE_OWNERS[match[1]]}/${match[1]}/${match[2]}/${match[3]}` });
     res.end(); return true;
   }
   res.writeHead(200, { 'Content-Type': MIME[path.extname(file)], 'Content-Length': bytes.length,

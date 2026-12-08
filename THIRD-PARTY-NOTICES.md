@@ -44,7 +44,9 @@ All names, characters, artwork, Spine models, UI graphics, music, sound effects 
 「卫戍协议：盟约」 are © Shanghai Hypergryph Network Technology Co., Ltd. (上海鹰角网络科技有限公司) and its licensors
 (Yostar and others). They are **not** licensed under the GPL and this project grants no rights to them; see
 [NOTICE.md](NOTICE.md) for the non-commercial terms. Community mirrors used by `tools/fetch-assets.mjs` /
-`tools/build-data.mjs`: [Kengxxiao/ArknightsGameData](https://github.com/Kengxxiao/ArknightsGameData),
+`tools/build-data.mjs` / `tools/arkpedia/build-profiles.mjs` (handbook profiles and dorm chibis of the Arkpedia operator page):
+[Kengxxiao/ArknightsGameData](https://github.com/Kengxxiao/ArknightsGameData),
+[Kengxxiao/ArknightsGameData_YoStar](https://github.com/Kengxxiao/ArknightsGameData_YoStar),
 [yuanyan3060/ArknightsGameResource](https://github.com/yuanyan3060/ArknightsGameResource),
 [fexli/ArknightsResource](https://github.com/fexli/ArknightsResource),
 [isHarryh/Ark-Models](https://github.com/isHarryh/Ark-Models),

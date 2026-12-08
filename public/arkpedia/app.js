@@ -414,14 +414,35 @@ function filterRoster() {
     chip.setAttribute('aria-pressed', String(chip.dataset.profession ? rosterFilter.professions.has(chip.dataset.profession)
       : chip.dataset.rarity ? rosterFilter.rarities.has(Number(chip.dataset.rarity)) : rosterFilter.inSquad));
 }
-function showOperatorPage(op, build) {
+// Handbook profile, archetype names and dorm chibis for the operator page (tools/arkpedia/build-profiles.mjs).
+let profileCatalogue = null, profileRequest = null;
+function loadProfiles() {
+  return profileRequest ??= fetch('/data/arkpedia-profiles.json').then(r => r.ok ? r.json() : null).catch(() => null)
+    .then(catalogue => profileCatalogue = catalogue?.schemaVersion === 1 ? catalogue : null);
+}
+// Ark-Models paths contain '#', so they bypass interfaceAssetUrl; same local-or-GitHub rule.
+function dormUrl(path) {
+  const { repository, commit } = profileCatalogue.dorm, local = data.interfaceLocal?.[repository];
+  const base = local === `/arkpedia-interface/${repository.split('/')[1]}/` ? local : `https://raw.githubusercontent.com/${repository}/`;
+  return `${base}${commit}/${path.split('/').map(encodeURIComponent).join('/')}`;
+}
+async function showOperatorPage(op, build) {
   const art = skinCatalogue?.art?.[op.id]
     ?? [{ name: 'Base', portrait: `${rarityFolder(op)}-star-skins/${operatorAssetName(op.name)} - Base.webp`, icon: null, outfit: null }];
+  await loadProfiles();
+  const profile = profileCatalogue?.operators?.[op.id] ?? null;
   try {
-    openOperatorPage({ op, build, data, art, outfit: skinFor(op.id)?.variant ?? null,
+    openOperatorPage({ op, build, data, art, outfit: skinFor(op.id)?.variant ?? null, profile,
       classIcon: classIcon(op), className: classNames[op.profession] ?? op.profession,
-      imageUrl: imageAsset, skinUrl: path => interfaceAssetUrl(data, "arkpedia/arkpedia-skin-assets", path),
-      skillIcon: skill => skillIconOf(op, skill), rangeHtml: rangeDiagram, loadPixi,
+      archetype: profileCatalogue?.archetypes?.[op.subProfessionId] ?? null,
+      skinUrl: path => interfaceAssetUrl(data, "arkpedia/arkpedia-skin-assets", path),
+      skillIcon: skill => skillIconOf(op, skill), loadPixi,
+      dormFor(variant) {
+        const dorm = profile?.dorm;
+        if (!dorm) return null;
+        const path = (variant && dorm.outfits[variant.replace(/^website_/, '').toLowerCase()]) || dorm.default;
+        return { skel: dormUrl(`${path}.skel`), atlas: dormUrl(`${path}.atlas`), texture: dormUrl(`${path}.png`) };
+      },
       async modelFor(variant, facing) {
         const key = `operator/${op.id}/default/${facing}`, outfit = variant && skinCatalogue?.operators?.[op.id]?.find(skin => skin.variant === variant);
         // ensureModels restores the default record a previous battle's outfit may have replaced.

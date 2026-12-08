@@ -15,7 +15,7 @@ Open `http://127.0.0.1:3182/arkpedia/` (or set `PORT` to use another port). Choo
 
 On the battlefield, select an operator, tap a highlighted tile and choose a facing arrow. **Play** starts the clock, **1× / 2×** changes speed, and **Paths** shows the incoming routes. The result offers a retry and the next available story stage. **Next stage** carries your squad, builds, and support into the next briefing when its rules allow them. Browse missions and edit your squad in either orientation. Battle requires a landscape window. Rotating to portrait pauses combat and cancels unconfirmed placements. Return to landscape and press **Play** to continue.
 
-In the operator picker, **Outfit** chooses one of the operator's outfits for the portrait, icon and battle chibi. The choice is kept per operator in this browser and is visual only: outfits keep the default model's animation roles and deploy length, so combat is unchanged. **Details** opens the operator page: an artwork gallery (base, elite and outfit art) with the full image, the animated chibi from the front or back with any of its clips, stats by Elite, level, potential and full trust with the attack range, every skill at levels 1–7 and masteries, talents, potentials and the trust bonus. Changes there are a preview only and leave the squad build as it is, except **Use in battle** under an outfit's art, which selects that outfit. `node tools/arkpedia/build-skins.mjs` regenerates `data/arkpedia-skins.json` from local clones of the asset repositories.
+In the operator picker, **Outfit** chooses one of the operator's outfits for the portrait, icon and battle chibi. The choice is kept per operator in this browser and is visual only: outfits keep the default model's animation roles and deploy length, so combat is unchanged. **Details** opens the operator page: the portrait with its base, elite and outfit art, archetype, handbook profile and physical exam, trait, and the animated chibi in battle (front or back) or in the dorm, where a click plays the next clip. Below are stats by Elite, level, potential and full trust with the attack range, every skill at levels 1–7 and masteries, and the talents, potentials and trust bonus. Changes there are a preview only and leave the squad build as it is, except **Use … in battle** under an outfit, which selects it. CN-only operators show their Chinese handbook text with English labels. `node tools/arkpedia/build-skins.mjs` regenerates `data/arkpedia-skins.json` from local clones of the asset repositories; `node tools/arkpedia/build-profiles.mjs` regenerates `data/arkpedia-profiles.json` from the pinned game-data tables and the Ark-Models clone.
 
 Run the story-player browser check against a running local server with `ARKPEDIA_REVIEW_CHROME=/path/to/chrome node tools/arkpedia/review-story-player.mjs`. Set `ARKPEDIA_REVIEW_ORIGIN` for a custom host or port. The check deploys operators, clears 0-1, opens 0-2 and restarts it using only the player controls.
 
@@ -30,9 +30,10 @@ mkdir local-assets && cd local-assets
 git clone --no-checkout https://github.com/arkpedia/arkpedia-sd-assets.git     # chibi models, stage art, effects
 git clone --no-checkout https://github.com/arkpedia/arkpedia-image-assets.git  # icons
 git clone --no-checkout https://github.com/arkpedia/arkpedia-skin-assets.git   # portraits
+git clone --no-checkout --depth 1 https://github.com/isHarryh/Ark-Models.git   # dorm chibis
 ```
 
-Only the Git object stores are read, at the pinned revisions, so `--no-checkout` is enough. `local-assets/` is ignored by Git: the artwork stays out of this repository. A pin missing from a clone of the image or skin repository redirects to GitHub; run `git fetch` in that clone to update it.
+Only the Git object stores are read, at the pinned revisions, so `--no-checkout` is enough. The folders look empty in a file manager: the data is in each hidden `.git`. `local-assets/` is ignored by Git: the artwork stays out of this repository. A pin missing from a clone of the image or skin repository redirects to GitHub; run `git fetch` in that clone to update it.
 
 ## Data
 
