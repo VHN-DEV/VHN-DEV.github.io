@@ -65,8 +65,9 @@ export function createLocalAssets(assetRoot) {
   return {
     snapshot,
     async library(index, modelCommits, stageArtCommit = null) {
-      const pins = [...modelCommits, stageArtCommit].filter(Boolean);
-      await register([index.common.sd.commit, ...pins]);
+      // The library's own revision also pins stage art and gates (withLocalArtBase reads these bases).
+      const pins = [index.common.sd.commit, ...modelCommits, stageArtCommit].filter(Boolean);
+      await register(pins);
       const common = await snapshot({ ...index.common, stage: {} });
       // Transport configuration belongs to the mutable bootstrap. Model
       // components remain byte-identical to their published hashes.
