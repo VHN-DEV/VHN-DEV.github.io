@@ -41,16 +41,7 @@ export async function decodeNativeEffectAnimations(spec) {
   };
   const types = {1:'GameObject',4:'Transform',23:'MeshRenderer',96:'TrailRenderer',120:'LineRenderer',199:'ParticleSystemRenderer'};
   const transforms = {1:'m_LocalPosition',2:'m_LocalRotation',3:'m_LocalScale',4:'localEulerAnglesRaw'};
-  function property(component, binding) {
-    if (binding.typeID === 4) return transforms[binding.attribute];
-    if (binding.typeID === 1 && binding.customType === 0 && binding.attribute === crc32('m_IsActive')) return 'm_IsActive';
-    if ((binding.typeID === 120 && binding.customType === 29 || binding.typeID === 96 && binding.customType === 30)
-      && binding.attribute === crc32('m_Parameters.widthMultiplier')) {
-      assert(records[component]?.type === types[binding.typeID]
-        && Number.isFinite(records[component].data.m_Parameters?.widthMultiplier), 'Missing original line width');
-      return 'm_Parameters.widthMultiplier';
-    }
-    assert(binding.customType === 22, `Unsupported native property binding ${binding.typeID}/${binding.customType}/${binding.attribute}`);
+  function materialNames(component) {
     const names = new Set();
     for (const material of refs(component, 'm_Materials')) {
       assert(material && records[material]?.type === 'Material', 'Unresolved animated material');
@@ -60,7 +51,27 @@ export async function decodeNativeEffectAnimations(spec) {
       // the material serializes them inside that texture's m_TexEnvs entry.
       for (const [name] of saved.m_TexEnvs) names.add(name + '_ST');
     }
-    const matches = [...names].filter(n => (crc32(n) & 0x0fffffff) === (binding.attribute & 0x0fffffff));
+    return names;
+  }
+  function property(component, binding) {
+    if (binding.typeID === 4) return transforms[binding.attribute];
+    // Legacy float curves name their property (material._TintColor.a, m_IsActive) instead of hashing it.
+    if (typeof binding.property === 'string') {
+      if (binding.typeID === 1 && binding.property === 'm_IsActive') return 'm_IsActive';
+      const name = /^material\.(\w+)(\.[rgbaxyzw])?$/.exec(binding.property)?.[1];
+      if (name && materialNames(component).has(name)) return binding.property;
+      if (spec.ignoreMissingPaths) return null; // Unity skips a property its materials lack
+      throw new Error(`Unresolved legacy animated property ${binding.property} on ${component}`);
+    }
+    if (binding.typeID === 1 && binding.customType === 0 && binding.attribute === crc32('m_IsActive')) return 'm_IsActive';
+    if ((binding.typeID === 120 && binding.customType === 29 || binding.typeID === 96 && binding.customType === 30)
+      && binding.attribute === crc32('m_Parameters.widthMultiplier')) {
+      assert(records[component]?.type === types[binding.typeID]
+        && Number.isFinite(records[component].data.m_Parameters?.widthMultiplier), 'Missing original line width');
+      return 'm_Parameters.widthMultiplier';
+    }
+    assert(binding.customType === 22, `Unsupported native property binding ${binding.typeID}/${binding.customType}/${binding.attribute}`);
+    const matches = [...materialNames(component)].filter(n => (crc32(n) & 0x0fffffff) === (binding.attribute & 0x0fffffff));
     if (!matches.length && spec.ignoreMissingPaths) return null; // Unity skips a property its materials lack
     assert(matches.length === 1, `Unresolved/ambiguous animated property ${binding.attribute} on ${component}`);
     const suffix = binding.attribute & 0x80000000 ? '' : '.' +
@@ -105,6 +116,8 @@ export async function decodeNativeEffectAnimations(spec) {
     const legacy = record.type === 'Animation', controllers = legacy ? [] : refs(key, 'm_Controller');
     // Preserve animators without a controller in the original source pack.
     if (!legacy && !controllers.length) continue;
+    // A legacy Animation without clips animates nothing.
+    if (legacy && !refs(key, 'm_Animations').length && !refs(key, 'm_Animation').length) continue;
     const controller = legacy ? null : one(key, 'm_Controller'), go = one(key, 'm_GameObject'), paths = new Map(), literalPaths = new Map();
     function walk(tr, relative, ancestors) {
       assert(!ancestors.has(tr), 'Cyclic animation hierarchy');
@@ -146,7 +159,8 @@ export async function decodeNativeEffectAnimations(spec) {
         assert(node, `Unresolved animation path ${binding.path} in ${key}`);
         const targets = binding.typeID === 1 ? [node.gameObject] :
           components(node.gameObject).filter(k => records[k]?.type === types[binding.typeID]);
-        if (!targets.length && spec.ignoreMissingPaths) return {ignored:{reason:'missing-component', typeID:binding.typeID}};
+        if (!targets.length && spec.ignoreMissingPaths)
+          return {ignored:{reason:types[binding.typeID] ? 'missing-component' : 'unsupported-component', typeID:binding.typeID}};
         assert(targets.length === 1, 'Missing/ambiguous animated component');
         const animated = property(targets[0], binding);
         if (animated === null) return {ignored:{reason:'missing-material-property', attribute:binding.attribute}};

@@ -29,7 +29,34 @@ test('legacy Loop clips repeat and unsupported legacy inputs fail explicitly', (
   assert.equal(clip.loop, true);
   assert.ok(Math.abs(sampleEffectClip(clip, 1.25)[0] - sampleEffectClip(clip, .25)[0]) < 1e-12);
   assert.throws(() => decodeEffectClip(legacy({m_WrapMode: 4, m_PositionCurves: clip.bindings.length ? [{path: '', curve: {m_Curve: [key(0, {x: 0, y: 0, z: 0})]}}] : []})), /wrap mode/);
-  assert.throws(() => decodeEffectClip(legacy({m_FloatCurves: [{}], m_PositionCurves: [{path: '', curve: {m_Curve: [key(0, {x: 0, y: 0, z: 0})]}}]})), /m_FloatCurves/);
+  assert.throws(() => decodeEffectClip(legacy({m_FloatCurves: [{path: '', attribute: 'x', classID: 114, script: {m_PathID: '7'}, curve: {m_Curve: []}}]})), /float curve/);
+});
+
+test('legacy float curves animate one named property per key value', () => {
+  const k = (time, value) => ({time, weightedMode: 0, value, inSlope: 0, outSlope: 0});
+  const clip = decodeEffectClip(legacy({m_FloatCurves: [
+    {path: 'a', attribute: 'material._TintColor.a', classID: 23, script: {m_PathID: '0'}, curve: {m_Curve: [k(0, 1), k(.5, 0)]}},
+    {path: 'b', attribute: 'm_IsActive', classID: 1, script: {m_PathID: '0'}, curve: {m_Curve: [k(0, 0), {...k(.2, 1), inSlope: Infinity}]}},
+  ]}));
+  assert.deepEqual(clip.bindings.map(b => [b.path, b.typeID, b.property, b.size]), [['a', 23, 'material._TintColor.a', 1], ['b', 1, 'm_IsActive', 1]]);
+  assert.equal(clip.stop, .5);
+  assert.deepEqual(sampleEffectClip(clip, .25), [.5, 1]); // flat tangents: the Hermite midpoint; m_IsActive steps
+  assert.equal(sampleEffectClip(clip, .1)[1], 0);
+  assert.deepEqual(sampleEffectClip(clip, 1), [0, 1]);
+});
+
+test('a clip of constant curves stores only the terminal sentinel and may be zero-length', () => {
+  const constant = stop => decodeEffectClip({m_Name: 'pose', m_Legacy: false, m_RotationCurves: [], m_CompressedRotationCurves: [], m_EulerCurves: [],
+    m_PositionCurves: [], m_ScaleCurves: [], m_FloatCurves: [], m_PPtrCurves: [], m_MuscleClip: {m_StartTime: 0, m_StopTime: stop, m_LoopTime: true, m_Clip: {data: {
+      m_StreamedClip: {curveCount: 0, data: [0x7f800000, 0]}, m_DenseClip: {m_CurveCount: 0, m_SampleArray: []}, m_ConstantClip: {data: [1, 2, 3]}}}},
+    m_ClipBindingConstant: {genericBindings: [{path: 1, typeID: 4, attribute: 1, customType: 0, isPPtrCurve: false, isIntCurve: false, script: {m_PathID: '0'}}],
+      pptrCurveMapping: []}});
+  for (const stop of [0, 1]) {
+    const clip = constant(stop);
+    assert.equal(clip.stop, stop);
+    for (const t of [0, .5, 2]) assert.deepEqual(sampleEffectClip(clip, t), [1, 2, 3]);
+  }
+  assert.throws(() => constant(-1), /clip clock/);
 });
 
 test('a stripped clip without curves animates nothing over its clock', () => {
