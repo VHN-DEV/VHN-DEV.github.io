@@ -1,0 +1,63 @@
+# Publishes the Arkpedia stage simulator as a static site at the root of https://vhn-dev.github.io/
+# (the client uses absolute paths such as /data/ and /vendor/, so it cannot live under a sub-path).
+# Original battle effects are game art and never committed: they come from the release asset
+# native-effects.tar.gz (tag native-effects), packed from local-assets/native-effects:
+#   tar -czf native-effects.tar.gz -C local-assets/native-effects .
+name: Pages
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install (postinstall copies public/vendor)
+        run: npm ci --omit=dev --no-audit --no-fund
+
+      - name: Assemble the mounts server/index.js serves
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir _site
+          cp -r public/. _site/
+          cp -r data _site/data
+          cp -r shared _site/shared
+          cp -r server/sim _site/sim
+          find _site/sim -type f \( ! -name '*.js' -o -iname nodedata.js \) -delete
+          # browsers opening / go to the simulator, as the server's redirect does
+          printf '<!doctype html><meta http-equiv="refresh" content="0; url=/arkpedia/">\n' > _site/index.html
+          mkdir _site/arkpedia-native-effects
+          if gh release download native-effects -R "$GITHUB_REPOSITORY" -p native-effects.tar.gz; then
+            tar -xzf native-effects.tar.gz -C _site/arkpedia-native-effects
+          else
+            echo "::warning::No native-effects release asset: deploying without original battle effects"
+          fi
+
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
+
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
