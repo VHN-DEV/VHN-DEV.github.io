@@ -190,6 +190,10 @@ export class StageRenderer {
   entry(key) {
     return modelEntry(this.data.sd,key);
   }
+  // The 1-based number of a unit's equipped skill in its operator record, 0 when unknown.
+  skillNumber(unit) {
+    return (this.data.operators[unit.defId]?.skills.findIndex(skill => skill.id === unit.skill?.id) ?? -1) + 1;
+  }
   nativeEffectPasses() {
     return [this.nativeEffects, ...(this.externalNativeEffects ? [] : this.ownedNativeEffects.values())].filter(Boolean);
   }
@@ -775,6 +779,8 @@ export class StageRenderer {
         if (ev[0] === "skill" && ev[2] === 1) {
           const unit = battle.units.find(u => u.id === ev[1]);
           if (unit) this.skillParticles?.trigger(unit);
+          const skill = unit ? this.skillNumber(unit) : 0;
+          if (skill) for (const [key, pass] of this.ownedNativeEffects) if (key.startsWith('operators:')) pass.cast(unit, skill);
         }
         // A blast the battle reports (an Originium Altar's pulse, an Ice Crystal, an enemy's death area, a device going
         // off): without it the damage lands with nothing on the board to explain it.
@@ -785,7 +791,8 @@ export class StageRenderer {
         const u = battle.units.find((u) => u.id === ev[1]),
           target = battle.units.find((u) => u.id === ev[2]);
         v?.actor.attack?.(u?.s.interval || 1, false, ev[4]);
-        if (u && target) for (const [key, pass] of this.ownedNativeEffects) if (key.startsWith('operators:')) pass.attack(u, target);
+        if (u && target) for (const [key, pass] of this.ownedNativeEffects) if (key.startsWith('operators:'))
+          pass.attack(u, target, u.skill?.active ? this.skillNumber(u) : 0);
         if (u && target && u.def.position === "RANGED" && !ev[4]?.projectile)
           this.effects.push({
             source: u,

@@ -29,12 +29,18 @@ async function createEffectPlayer(entry) {
     loadTexture: e => new T.TextureLoader().loadAsync(dir + e.path)});
   const scene = new T.Scene(), live = new Set();
   let closed = false;
-  // Roots for an attack: skill N's in its skill clips (when it has them), attack 1's otherwise.
-  function rootsFor(clip, kind) {
+  // Roots of one kind for skill N (its clips, or the battle while it is active), else for the
+  // first attack. Any prefix and either order (attack_01_hit, attack_hit_01, skill2_hit);
+  // facing variants (_up, _down, _back...) only when a root has no plain form.
+  function rootsFor(clip, kind, fallback = true) {
     const skill = /skill/i.test(clip ?? '') ? clip.match(/\d/)?.[0] ?? '1' : null;
-    // Any prefix: some bundles name their roots after another key than the bundle's.
-    const pick = base => entry.roots.filter(r => new RegExp(`(^|_)${base}_${kind}(_\\w+)?$`).test(r));
-    return skill && pick(`skill_0${skill}`).length ? pick(`skill_0${skill}`) : pick('attack_01');
+    const pick = base => {
+      const all = entry.roots.filter(r => new RegExp(`(^|_)${base}_${kind}(_\\w+)?$`).test(r));
+      const plain = all.filter(r => !/_(up|down|back|front|left|right)(_|$)/.test(r));
+      return plain.length ? plain : all;
+    };
+    const own = skill ? pick(`skill_?0?${skill}`) : [];
+    return own.length || !fallback ? own : pick('attack(_01)?');
   }
   async function spawn(root, samples, born) {
     const fx = await library.create(root, {allowBlocked: true});
@@ -47,17 +53,24 @@ async function createEffectPlayer(entry) {
     scene,
     get size() { return live.size; },
     // from/to: source-space points [column, height, row]; now: the caller's clock. Settles once spawned.
-    attack(clip, from, to, now) {
+    // clips: the clip (skill) naming each kind's roots, {start, trail, hit}, or one for all.
+    attack(clips, from, to, now) {
+      const named = clips && typeof clips === 'object' ? clips : {start: clips, trail: clips, hit: clips};
       const dx = to[0] - from[0], dz = to[2] - from[2], left = dx < 0;
       const angle = left ? Math.PI - Math.atan2(dz, dx) : -Math.atan2(dz, dx);
       const frame = position => ({position, rotation: [0, Math.sin(angle / 2), 0, Math.cos(angle / 2)], scale: [left ? -1 : 1, 1, 1]});
       const hit = [to[0], to[1] + HIT_HEIGHT, to[2]], spawns = [];
-      const play = (kind, samples) => { for (const root of rootsFor(clip, kind))
+      const play = (kind, samples) => { for (const root of rootsFor(named[kind], kind))
         spawns.push(spawn(root, samples, now).catch(e => console.warn('Original effect unavailable', root, e))); };
       play('start', [{time: 0, ...frame(from)}]);
       play('trail', [{time: 0, ...frame([from[0], from[1] + HIT_HEIGHT, from[2]])}, {time: FLIGHT, ...frame(hit)}]);
       play('hit', [{time: 0, ...frame(hit)}]);
       return Promise.all(spawns);
+    },
+    // A skill's own start effect at the operator when it activates (nothing for a skill without one).
+    cast(clip, at, now) {
+      return Promise.all(rootsFor(clip, 'start', false).map(root => spawn(root,
+        [{time: 0, position: at, rotation: [0, 0, 0, 1], scale: [1, 1, 1]}], now).catch(e => console.warn('Original effect unavailable', root, e))));
     },
     update(now, camera) {
       for (const e of live) {
@@ -127,7 +140,12 @@ export async function loadOperatorStageEffects({ids, heightAt, above}) {
   const ground = unit => [unit.x, heightAt(Math.round(unit.y), Math.round(unit.x)), unit.y];
   return {
     update(battle) { clock = battle?.time ?? 0; },
-    attack(unit, target) { players.get(unit.defId)?.attack(null, ground(unit), ground(target), clock); },
+    // skill: the number of the operator's active skill, or 0. Its start plays once, at activation.
+    attack(unit, target, skill = 0) {
+      const clip = skill ? 'Skill_' + skill : null;
+      players.get(unit.defId)?.attack({start: null, trail: clip, hit: clip}, ground(unit), ground(target), clock);
+    },
+    cast(unit, skill) { players.get(unit.defId)?.cast('Skill_' + skill, ground(unit), clock); },
     render(three, stageCamera) {
       const busy = [...players.values()].some(player => player.size);
       if (!busy && !drawn) return;
