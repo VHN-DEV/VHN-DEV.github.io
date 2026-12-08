@@ -265,7 +265,7 @@ export function openOperatorPage(ctx) {
       const reach = op.position === 'MELEE' ? 1 : 2;
       const scale = Math.min(1.6, (width * 0.8) / bounds.width, (height * 0.85) / bounds.height, fx ? 0.62 * width / reach / 400 : Infinity);
       actor.scale.set(scale);
-      actor.position.set(fx ? width * 0.22 : width / 2 - (bounds.x + bounds.width / 2) * scale, height * 0.92 - (bounds.y + bounds.height) * scale);
+      actor.position.set(fx ? Math.max(width * 0.22, 8 - bounds.x * scale) : width / 2 - (bounds.x + bounds.width / 2) * scale, height * 0.92 - (bounds.y + bounds.height) * scale);
       if (fx) {
         fx.place(actor.x, actor.y, scale * 400);
         actor.state.addListener({ event: (_, event) => { if (/^onattack$/i.test(event.data.name)) fx.attack(view.clip, reach); } });

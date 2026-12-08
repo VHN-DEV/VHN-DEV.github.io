@@ -27,7 +27,7 @@ test('relaxed sub-emitters keep Birth links without inheritance and hide the chi
 
 test('a parent whose every link is dropped stops being a sub-emitter parent', () => {
   const p = pack();
-  p.records['ps-1'].data.SubModule.subEmitters.shift();
+  p.records['ps-1'].data.SubModule.subEmitters[0].emitter = ptr('0'); // an empty slot
   assert.equal(relaxSubEmitters(p).records['ps-1'].data.SubModule.enabled, false);
 });
 
