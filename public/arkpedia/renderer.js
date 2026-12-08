@@ -218,6 +218,17 @@ export class StageRenderer {
         const { loadAphrissaStageEffects } = await import('./aphrissa-assets.js');
         return loadAphrissaStageEffects({three: THREE, stage: this, descriptor: this.data.nativeEffects?.aphrissa});
       });
+      // Original effects recovered by tools/arkpedia/extract-operator-effects.mjs (local only).
+      // Missing or broken effects leave the battle as it is.
+      try {
+        const index = await fetch('/arkpedia-native-effects/index.json').then(r => r.ok ? r.json() : null, () => null);
+        const fxIds = ids.filter(id => index?.operators[id]), key = 'operators:' + fxIds.join();
+        for (const old of [...this.ownedNativeEffects.keys()]) if (old.startsWith('operators:') && old !== key) await this.ownNativeEffects(old, false);
+        await this.ownNativeEffects(key, fxIds.length > 0, async () => {
+          const { loadOperatorStageEffects } = await import('./operator-effects.js');
+          return loadOperatorStageEffects({ ids: fxIds, heightAt: (row, col) => this.heightAt(row, col), above: this.pixi.view });
+        });
+      } catch (error) { console.warn('Original operator effects unavailable', error); }
     }
     const tokenIds = regularTokenIdsFor(ids);
     // Only preload skeletons that exist in this SD snapshot. Records without a model get a labelled
@@ -774,6 +785,7 @@ export class StageRenderer {
         const u = battle.units.find((u) => u.id === ev[1]),
           target = battle.units.find((u) => u.id === ev[2]);
         v?.actor.attack?.(u?.s.interval || 1, false, ev[4]);
+        if (u && target) for (const [key, pass] of this.ownedNativeEffects) if (key.startsWith('operators:')) pass.attack(u, target);
         if (u && target && u.def.position === "RANGED" && !ev[4]?.projectile)
           this.effects.push({
             source: u,

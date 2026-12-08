@@ -1,18 +1,25 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Original battle effects in the operator page viewer. Recovered by
-// tools/arkpedia/extract-operator-effects.mjs and played by the native effect
-// player at the chibi's OnAttack events. Placement is local: the start effect at
-// the operator, the hit effect one tile (melee) or two (ranged) ahead, and a
-// projectile (trail) between them.
+// Operators' original battle effects, recovered by tools/arkpedia/extract-operator-effects.mjs
+// and played by the native effect player: in the operator page viewer at the chibi's
+// OnAttack events, and on the stage at each attack. Placement is local: the start
+// effect at the operator, the hit effect at the target, a projectile (trail) flying
+// between them, all turned towards the target (mirrored when it is to the left).
 import * as T from '/vendor/three.module.js';
 import {createNativeEffectLibrary} from './native-effect-player.js';
-import {createEffectTrajectory} from '/shared/arkpedia/native-effect-trail.js';
+import {createEffectPlacement} from '/shared/arkpedia/native-effect-placement.js';
 import {createNativeStageCamera} from './native-stage-camera.js';
 import {relaxSubEmitters} from '/shared/arkpedia/native-sub-emitter-relax.js';
 
 const BASE = '/arkpedia-native-effects/', TILT = 28 * Math.PI / 180, HIT_HEIGHT = 0.4, LIFE = 2.5, FLIGHT = 0.25;
 
-export async function createEffectsOverlay(stage, entry) {
+let index = null;
+export function effectIndex() {
+  index ??= fetch(BASE + 'index.json').then(r => r.ok ? r.json() : {operators: {}}).catch(() => ({operators: {}}));
+  return index;
+}
+
+// One operator's effects: the library, its live instances and their clock (seconds).
+async function createEffectPlayer(entry) {
   const dir = BASE + entry.key + '/';
   const get = async file => { const r = await fetch(dir + file); if (!r.ok) throw Error(`${r.status} ${dir + file}`); return r; };
   const pack = relaxSubEmitters(await new Response((await get('native-effects.bin')).body
@@ -20,44 +27,71 @@ export async function createEffectsOverlay(stage, entry) {
   const [animations, shaders] = await Promise.all(['native-animations.json', 'native-shaders.json'].map(f => get(f).then(r => r.json())));
   const library = createNativeEffectLibrary({three: T, pack, animations, shaders,
     loadTexture: e => new T.TextureLoader().loadAsync(dir + e.path)});
+  const scene = new T.Scene(), live = new Set();
+  let closed = false;
+  // Roots for an attack: skill N's in its skill clips (when it has them), attack 1's otherwise.
+  function rootsFor(clip, kind) {
+    const skill = /skill/i.test(clip ?? '') ? clip.match(/\d/)?.[0] ?? '1' : null;
+    const pick = base => entry.roots.filter(r => new RegExp(`^${entry.key}_${base}_${kind}(_\\w+)?$`).test(r));
+    return skill && pick(`skill_0${skill}`).length ? pick(`skill_0${skill}`) : pick('attack_01');
+  }
+  async function spawn(root, samples, born) {
+    const fx = await library.create(root, {allowBlocked: true});
+    if (closed) { fx.dispose(); return; }
+    scene.add(fx.group);
+    live.add({fx, born, clip: fx.pose.instances[0]?.clip ?? null, placement: createEffectPlacement(samples)});
+  }
+  const drop = e => { scene.remove(e.fx.group); e.fx.dispose(); live.delete(e); };
+  return {
+    scene,
+    get size() { return live.size; },
+    // from/to: source-space points [column, height, row]; now: the caller's clock. Settles once spawned.
+    attack(clip, from, to, now) {
+      const dx = to[0] - from[0], dz = to[2] - from[2], left = dx < 0;
+      const angle = left ? Math.PI - Math.atan2(dz, dx) : -Math.atan2(dz, dx);
+      const frame = position => ({position, rotation: [0, Math.sin(angle / 2), 0, Math.cos(angle / 2)], scale: [left ? -1 : 1, 1, 1]});
+      const hit = [to[0], to[1] + HIT_HEIGHT, to[2]], spawns = [];
+      const play = (kind, samples) => { for (const root of rootsFor(clip, kind))
+        spawns.push(spawn(root, samples, now).catch(e => console.warn('Original effect unavailable', root, e))); };
+      play('start', [{time: 0, ...frame(from)}]);
+      play('trail', [{time: 0, ...frame([from[0], from[1] + HIT_HEIGHT, from[2]])}, {time: FLIGHT, ...frame(hit)}]);
+      play('hit', [{time: 0, ...frame(hit)}]);
+      return Promise.all(spawns);
+    },
+    update(now, camera) {
+      for (const e of live) {
+        const t = Math.max(0, now - e.born); // a frame can start before a spawn it draws
+        if (t > Math.min(LIFE, e.fx.timeWindow)) { drop(e); continue; }
+        try { e.fx.update(t, {camera, clip: e.clip, placement: e.placement}); }
+        catch (error) { console.warn('Original effect stopped', e.fx.name, error); drop(e); }
+      }
+    },
+    clear() { for (const e of live) drop(e); },
+    dispose() { closed = true; this.clear(); library.dispose(); },
+  };
+}
+
+// The operator page viewer: its own canvas over the chibi, a battle-tilted orthographic camera.
+export async function createEffectsOverlay(stage, entry) {
+  const player = await createEffectPlayer(entry);
   const renderer = new T.WebGLRenderer({alpha: true, antialias: true});
   renderer.setPixelRatio(Math.min(2, globalThis.devicePixelRatio || 1));
   renderer.setClearColor(0, 0);
   renderer.domElement.style.pointerEvents = 'none';
   stage.append(renderer.domElement);
   // A board-space camera (x column, y row, z height) like the battle's, bridged to effect space.
-  const board = new T.OrthographicCamera(), bridge = createNativeStageCamera(T), scene = new T.Scene(), live = new Set();
+  const board = new T.OrthographicCamera(), bridge = createNativeStageCamera(T);
   board.up.set(0, Math.cos(TILT), Math.sin(TILT));
   board.position.set(0, -Math.sin(TILT) * 20, Math.cos(TILT) * 20);
   board.lookAt(0, 0, 0);
   board.near = 0.1; board.far = 60;
   let camera = null, raf = 0, closed = false;
-
   function frame(now) {
     raf = 0;
     if (closed || !camera) return;
-    for (const e of live) {
-      const t = Math.max(0, now - e.born) / 1000; // a frame can start before a spawn it draws
-      if (t > Math.min(LIFE, e.fx.timeWindow)) { scene.remove(e.fx.group); e.fx.dispose(); live.delete(e); continue; }
-      try { e.fx.update(t, {camera, clip: e.clip, trajectory: e.trajectory}); }
-      catch (error) { console.warn('Original effect stopped', e.fx.name, error); scene.remove(e.fx.group); e.fx.dispose(); live.delete(e); }
-    }
-    renderer.render(scene, camera);
-    if (live.size) raf = requestAnimationFrame(frame);
-  }
-  async function spawn(root, samples) {
-    const fx = await library.create(root, {allowBlocked: true});
-    if (closed) { fx.dispose(); return; }
-    scene.add(fx.group);
-    live.add({fx, clip: fx.pose.instances[0]?.clip ?? null, born: performance.now(),
-      trajectory: createEffectTrajectory(samples)});
-    raf ||= requestAnimationFrame(frame);
-  }
-  // Roots for the playing clip: skill N's start/hit effects in its skill clips, attack 1's otherwise.
-  function rootsFor(clip, kind) {
-    const skill = /skill/i.test(clip) ? clip.match(/\d/)?.[0] ?? '1' : null;
-    const pick = base => entry.roots.filter(r => new RegExp(`^${entry.key}_${base}_${kind}(_\\w+)?$`).test(r));
-    return (skill && pick(`skill_0${skill}`).length ? pick(`skill_0${skill}`) : pick('attack_01'));
+    player.update(now / 1000, camera);
+    renderer.render(player.scene, camera);
+    if (player.size) raf = requestAnimationFrame(frame);
   }
   return {
     // feet: the operator's ground point in stage pixels; unit: pixels per tile.
@@ -69,13 +103,42 @@ export async function createEffectsOverlay(stage, entry) {
       camera = bridge.sync(board);
     },
     attack(clip, reach) {
-      const play = (kind, samples) => { for (const root of rootsFor(clip, kind)) spawn(root, samples).catch(e => console.warn('Original effect unavailable', root, e)); };
-      play('start', [{time: 0, position: [0, 0, 0]}]);
-      // Projectiles (trail roots) fly from the operator to the target.
-      play('trail', [{time: 0, position: [0, HIT_HEIGHT, 0]}, {time: FLIGHT, position: [reach, HIT_HEIGHT, 0]}]);
-      play('hit', [{time: 0, position: [reach, HIT_HEIGHT, 0]}]);
+      player.attack(clip, [0, 0, 0], [reach, 0, 0], performance.now() / 1000)
+        .then(() => { if (!closed) raf ||= requestAnimationFrame(frame); });
     },
-    clear() { for (const e of live) { scene.remove(e.fx.group); e.fx.dispose(); } live.clear(); renderer.clear(); },
-    dispose() { closed = true; cancelAnimationFrame(raf); this.clear(); library.dispose(); renderer.dispose(); renderer.domElement.remove(); },
+    clear() { player.clear(); renderer.clear(); },
+    dispose() { closed = true; cancelAnimationFrame(raf); player.dispose(); renderer.dispose(); renderer.domElement.remove(); },
+  };
+}
+
+// The stage: a native effect pass with the stage camera, timed by the battle clock, on its
+// own transparent canvas right above `above` (the units' canvas), so effects cover the units
+// as in the game. ids: the squad's operators that have recovered effects.
+export async function loadOperatorStageEffects({ids, heightAt, above}) {
+  const {operators} = await effectIndex();
+  const players = new Map(await Promise.all(ids.map(async id => [id, await createEffectPlayer(operators[id])])));
+  const bridge = createNativeStageCamera(T), overlay = new T.WebGLRenderer({alpha: true, antialias: true}), size = new T.Vector2();
+  overlay.autoClear = false;
+  overlay.setClearColor(0, 0);
+  overlay.domElement.setAttribute('aria-hidden', 'true');
+  above.after(overlay.domElement);
+  let clock = 0, drawn = false;
+  const ground = unit => [unit.x, heightAt(Math.round(unit.y), Math.round(unit.x)), unit.y];
+  return {
+    update(battle) { clock = battle?.time ?? 0; },
+    attack(unit, target) { players.get(unit.defId)?.attack(null, ground(unit), ground(target), clock); },
+    render(three, stageCamera) {
+      const busy = [...players.values()].some(player => player.size);
+      if (!busy && !drawn) return;
+      if (overlay.getPixelRatio() !== three.getPixelRatio()) overlay.setPixelRatio(three.getPixelRatio());
+      three.getSize(size);
+      if (!overlay.getSize(new T.Vector2()).equals(size)) overlay.setSize(size.x, size.y, false);
+      const camera = bridge.sync(stageCamera);
+      overlay.clear();
+      for (const player of players.values()) if (player.size) { player.update(clock, camera); overlay.render(player.scene, camera); }
+      drawn = busy;
+    },
+    clear() { for (const player of players.values()) player.clear(); overlay.clear(); drawn = false; },
+    dispose() { for (const player of players.values()) player.dispose(); players.clear(); overlay.dispose(); overlay.domElement.remove(); },
   };
 }

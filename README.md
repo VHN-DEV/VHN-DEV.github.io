@@ -35,14 +35,14 @@ git clone --no-checkout --depth 1 https://github.com/isHarryh/Ark-Models.git   #
 
 Only the Git object stores are read, at the pinned revisions, so `--no-checkout` is enough. The folders look empty in a file manager: the data is in each hidden `.git`. `local-assets/` is ignored by Git: the artwork stays out of this repository. A pin missing from a clone of the image or skin repository redirects to GitHub; run `git fetch` in that clone to update it.
 
-The operator page plays an operator's original battle effects at each hit of its chibi once they are recovered into `local-assets/native-effects/`:
+Operators whose original battle effects are recovered into `local-assets/native-effects/` play them at each attack, in battle and in the operator page's chibi:
 
 ```sh
 python -m venv .cache/pyenv && .cache/pyenv/Scripts/python -m pip install UnityPy==1.25.4 lz4 Pillow   # bin/python outside Windows
-node tools/arkpedia/extract-operator-effects.mjs texas:char_102_texas surtr:char_350_surtr
+node tools/arkpedia/extract-operator-effects.mjs texas:char_102_texas nian:char_2014_nian   # key: the bundle battle/prefabs/effects/<key>.ab
 ```
 
-The tool downloads the operator's effect bundle and the shared effect bundles from the publisher's pinned manifest, checks each against its size and MD5, and exports them with the native-effect tools. An operator whose effects use source features those tools do not read yet is reported and skipped. Placement in the viewer is approximate: the start effect at the operator, the hit effect one tile ahead (two for ranged operators).
+The tool downloads the operator's effect bundle and the shared effect bundles from the publisher's pinned manifest, checks each against its size and MD5, and exports them with the native-effect tools. An operator whose effects use source features those tools do not read yet is reported and skipped. Placement is approximate: the start effect at the operator, the hit effect at the target (one tile ahead in the viewer, two for ranged operators) and projectiles flying between them, turned towards the target.
 
 ## Data
 
