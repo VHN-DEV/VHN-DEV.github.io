@@ -32,7 +32,8 @@ async function createEffectPlayer(entry) {
   // Roots for an attack: skill N's in its skill clips (when it has them), attack 1's otherwise.
   function rootsFor(clip, kind) {
     const skill = /skill/i.test(clip ?? '') ? clip.match(/\d/)?.[0] ?? '1' : null;
-    const pick = base => entry.roots.filter(r => new RegExp(`^${entry.key}_${base}_${kind}(_\\w+)?$`).test(r));
+    // Any prefix: some bundles name their roots after another key than the bundle's.
+    const pick = base => entry.roots.filter(r => new RegExp(`(^|_)${base}_${kind}(_\\w+)?$`).test(r));
     return skill && pick(`skill_0${skill}`).length ? pick(`skill_0${skill}`) : pick('attack_01');
   }
   async function spawn(root, samples, born) {

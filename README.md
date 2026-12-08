@@ -39,7 +39,8 @@ Operators whose original battle effects are recovered into `local-assets/native-
 
 ```sh
 python -m venv .cache/pyenv && .cache/pyenv/Scripts/python -m pip install UnityPy==1.25.4 lz4 Pillow   # bin/python outside Windows
-node tools/arkpedia/extract-operator-effects.mjs texas:char_102_texas nian:char_2014_nian   # key: the bundle battle/prefabs/effects/<key>.ab
+node tools/arkpedia/extract-operator-effects.mjs --roster                  # every roster operator with an own effect bundle
+node tools/arkpedia/extract-operator-effects.mjs texas:char_102_texas     # or key:id, the bundle battle/prefabs/effects/<key>.ab
 ```
 
 The tool downloads the operator's effect bundle and the shared effect bundles from the publisher's pinned manifest, checks each against its size and MD5, and exports them with the native-effect tools. An operator whose effects use source features those tools do not read yet is reported and skipped. Placement is approximate: the start effect at the operator, the hit effect at the target (one tile ahead in the viewer, two for ranged operators) and projectiles flying between them, turned towards the target.
