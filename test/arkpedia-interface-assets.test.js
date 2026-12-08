@@ -31,3 +31,10 @@ for(const change of['repo','revision','digest','bytes','missingPin'])test(`Chang
 for(const entry of[null,undefined,{},false,{bytes:1,sha256:'2'.repeat(64)},{commit:null,bytes:1,sha256:'2'.repeat(64)}])test(`A declared malformed override ${JSON.stringify(entry)} cannot silently fall back to a different revision`,()=>{
  const d={...normal,interfaceAssets:{[IMAGE]:{[file]:entry}}};assert.throws(()=>interfaceAssetUrl(d,IMAGE,file),/Missing immutable/);
 });
+test('A loopback server route replaces GitHub only for its own repository and keeps the pinned revision',()=>{
+ const d={...normal,interfaceLocal:{[IMAGE]:'/arkpedia-interface/arkpedia-image-assets/'}},path='five-star-icons/Aegis - Base.webp';
+ assert.equal(interfaceAssetUrl(d,IMAGE,path),`/arkpedia-interface/arkpedia-image-assets/${normal.interfaceAssets?.[IMAGE]?.[path]?.commit??normal.sources[IMAGE]}/five-star-icons/Aegis%20-%20Base.webp`);
+ assert.ok(interfaceAssetUrl(d,SKIN,'five-star-skins/Aegis - Base.webp').startsWith('https://raw.githubusercontent.com/'));
+ for(const base of['/elsewhere/','https://evil.example/','/arkpedia-interface/arkpedia-skin-assets/'])
+  assert.ok(interfaceAssetUrl({...normal,interfaceLocal:{[IMAGE]:base}},IMAGE,path).startsWith('https://raw.githubusercontent.com/'));
+});

@@ -36,6 +36,7 @@ at all, this project grants an additional permission under GPL-3.0 section 7 for
 | Bender (Jovanny Lemonad / Oleg Zhuravlev, Gladkikh Ivan) | the authors' free-font terms (not GPL) | downloaded by `tools/fetch-assets.mjs` from [TimWangZi/The-font-of-Arknights](https://github.com/TimWangZi/The-font-of-Arknights) into `public/fonts/` (included in the release bundle) |
 | Novecento Wide (Jan Tonellato / Synthview) | the authors' free-font terms (not GPL) | as above |
 | Noto Sans SC, Oxanium, Rajdhani | SIL Open Font License 1.1 | loaded by the browser from Google Fonts at runtime; not distributed |
+| Inter (The Inter Project Authors), Rajdhani (Indian Type Foundry) — Arkpedia simulator | SIL Open Font License 1.1 | **in the repository**: `public/arkpedia/fonts/` (WOFF2 subsets from Google Fonts, with `OFL-inter.txt` and `OFL-rajdhani.txt`), so the simulator renders the same offline |
 
 ## Game data, art and audio
 

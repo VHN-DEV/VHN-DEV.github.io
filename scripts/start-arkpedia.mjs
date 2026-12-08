@@ -5,7 +5,10 @@ import { fileURLToPath } from "node:url";
 import { createStaticHandler } from "../server/index.js";
 import { readFile, stat } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
 import { createLocalAssets, modelRevisions } from './arkpedia-local-assets.mjs';
+import { MIME } from '../server/index.js';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const serve = createStaticHandler({
   publicDir: path.join(root, "public"),
@@ -17,6 +20,34 @@ const host = process.env.HOST || "127.0.0.1",
 const localAssets = ['127.0.0.1', 'localhost', '::1'].includes(host)
   ? createLocalAssets(existsSync(path.join(root, 'local-assets/arkpedia-sd-assets'))
     ? path.join(root, 'local-assets/arkpedia-sd-assets') : path.resolve(root, '../arkpedia-sd-assets')) : null;
+// Interface art (portraits, icons) from local clones of the image/skin repos, read
+// as Git blobs at the requested pin. A pin missing locally redirects to GitHub.
+const interfaceRepos = localAssets ? ['arkpedia-image-assets', 'arkpedia-skin-assets']
+  .filter(name => existsSync(path.join(root, 'local-assets', name, '.git'))) : [];
+const interfaceLocal = Object.fromEntries(interfaceRepos.map(name => [`arkpedia/${name}`, `/arkpedia-interface/${name}/`]));
+const git = promisify(execFile);
+async function serveInterfaceAsset(req, res, url) {
+  const match = /^\/arkpedia-interface\/([a-z-]+)\/([a-f0-9]{40})\/(.+)$/.exec(url.pathname);
+  if (!match || !interfaceRepos.includes(match[1])) return false;
+  let file = '';
+  try { file = decodeURIComponent(match[3]); } catch { /* rejected below */ }
+  if (!['GET', 'HEAD'].includes(req.method) || !MIME[path.extname(file)]
+    || file.split('/').some(part => !part || part === '.' || part === '..' || /[\\\u0000-\u001f]/.test(part))) {
+    res.writeHead(404); res.end('Unknown interface asset'); return true;
+  }
+  let bytes;
+  try {
+    bytes = (await git('git', ['cat-file', 'blob', `${match[2]}:${file}`],
+      { cwd: path.join(root, 'local-assets', match[1]), encoding: 'buffer', maxBuffer: 64 * 1024 * 1024 })).stdout;
+  } catch {
+    res.writeHead(302, { Location: `https://raw.githubusercontent.com/arkpedia/${match[1]}/${match[2]}/${match[3]}` });
+    res.end(); return true;
+  }
+  res.writeHead(200, { 'Content-Type': MIME[path.extname(file)], 'Content-Length': bytes.length,
+    'Cache-Control': 'public, max-age=31536000, immutable' });
+  res.end(req.method === 'HEAD' ? undefined : bytes);
+  return true;
+}
 // The legacy snapshot holds the model pins. Cache the compact list, dropping
 // the full snapshot after each read and refreshing it after data regeneration.
 const snapshotFile = path.join(root, 'data/arkpedia-mvp.json');
@@ -52,6 +83,7 @@ const server = http.createServer(async (req, res) => {
       const source = JSON.parse(await readFile(path.join(root, 'data/arkpedia-mvp.json'), 'utf8'));
       let data = source;
       try { data = await localAssets.snapshot(source); } catch { /* No sibling checkout: retain published URLs. */ }
+      data.interfaceLocal = interfaceLocal;
       const bytes = JSON.stringify(data);
       res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
       res.end(req.method === 'HEAD' ? undefined : bytes);
@@ -64,11 +96,13 @@ const server = http.createServer(async (req, res) => {
         data = await localAssets.library(source, await readModelPins(),
           JSON.parse(await readFile(new URL('../data/arkpedia-stage-art.json', import.meta.url), 'utf8')).commit);
       } catch { /* No sibling checkout: retain published URLs. */ }
+      data = { ...data, common: { ...data.common, interfaceLocal } };
       res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
       res.end(req.method === 'HEAD' ? undefined : JSON.stringify(data));
       return;
     }
     if (localAssets && await localAssets.handle(req, res, url)) return;
+    if (await serveInterfaceAsset(req, res, url)) return;
   } catch (error) {
     console.error('Local asset unavailable', error.message);
     res.writeHead(500); res.end('Pinned local asset unavailable'); return;

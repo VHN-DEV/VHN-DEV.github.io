@@ -133,7 +133,7 @@ const summonIcon = id => {
   const avatar = data.tokens?.[id]?.avatar;
   if (typeof avatar === 'string' && (avatar.startsWith('https://') ||
     data.sd.localBase && avatar.startsWith(data.sd.localBase))) return avatar;
-  if (avatar?.path) return `https://raw.githubusercontent.com/${data.sd.repository}/${data.sd.commit}/${avatar.path}`;
+  if (avatar?.path) return `${data.sd.localBase ?? `https://raw.githubusercontent.com/${data.sd.repository}/${data.sd.commit}/`}${avatar.path}`;
   throw Error('Missing original summon avatar: ' + id);
 };
 function selectedEntry(id = selected) {
@@ -159,8 +159,7 @@ function placementError(id, row, col) {
   return id?.startsWith('summon:') ? summonPlacementError(battle, id, row, col)
     : battle.placementError(id, row, col);
 }
-const statIcon = (name) =>
-  `https://raw.githubusercontent.com/arkpedia/arkpedia-image-assets/${data.sources["arkpedia/arkpedia-image-assets"]}/stat-icons/${name}.webp`;
+const statIcon = (name) => interfaceAssetUrl(data,"arkpedia/arkpedia-image-assets",`stat-icons/${name}.webp`);
 const imageAsset = path => interfaceAssetUrl(data,"arkpedia/arkpedia-image-assets",path);
 const classIcon = record => classNames[record.profession] ? imageAsset(`class-icons/${classNames[record.profession]}.webp`) : null;
 const classImage = (record, css = '') => classIcon(record) ? `<img class="${css}" src="${classIcon(record)}" alt="">` : '';

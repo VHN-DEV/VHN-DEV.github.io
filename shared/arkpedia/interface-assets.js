@@ -8,5 +8,7 @@ export function interfaceAssetUrl(data,repository,path){
   commit=declared?override?.commit:data.sources?.[repository];
  if(!/^[a-f0-9]{40}$/.test(commit??'')||declared&&(!/^[a-f0-9]{64}$/.test(override?.sha256??'')||!Number.isSafeInteger(override?.bytes)||override.bytes<=0))
   throw Error('Missing immutable reviewed interface asset');
- return `https://raw.githubusercontent.com/${repository}/${commit}/${path.split('/').map(encodeURIComponent).join('/')}`;
+ // A loopback server with local clones announces its route; anything else keeps GitHub.
+ const local=data.interfaceLocal?.[repository],base=local===`/arkpedia-interface/${repository.split('/')[1]}/`?local:`https://raw.githubusercontent.com/${repository}/`;
+ return `${base}${commit}/${path.split('/').map(encodeURIComponent).join('/')}`;
 }
