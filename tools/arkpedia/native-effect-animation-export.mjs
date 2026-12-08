@@ -130,7 +130,7 @@ export async function decodeNativeEffectAnimations(spec) {
     for (const clipKey of clipKeys) {
       const clip = clips[clipKey];
       assert(clip, `Missing native clip ${clipKey}`);
-      assert(legacy === (clip.format === 'legacy-euler'), 'Mismatched native animation driver');
+      assert(legacy === /^legacy/.test(clip.format ?? ''), 'Mismatched native animation driver');
       const bindings = clip.bindings.map((binding, bindingIndex) => {
         const nodes = (legacy ? literalPaths : paths).get(binding.path);
         assert(!nodes || nodes.length === 1, `Ambiguous bound animation path ${binding.path} in ${key}`);
@@ -146,6 +146,7 @@ export async function decodeNativeEffectAnimations(spec) {
         assert(node, `Unresolved animation path ${binding.path} in ${key}`);
         const targets = binding.typeID === 1 ? [node.gameObject] :
           components(node.gameObject).filter(k => records[k]?.type === types[binding.typeID]);
+        if (!targets.length && spec.ignoreMissingPaths) return {ignored:{reason:'missing-component', typeID:binding.typeID}};
         assert(targets.length === 1, 'Missing/ambiguous animated component');
         const animated = property(targets[0], binding);
         if (animated === null) return {ignored:{reason:'missing-material-property', attribute:binding.attribute}};

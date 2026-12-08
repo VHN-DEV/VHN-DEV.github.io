@@ -42,7 +42,7 @@ python -m venv .cache/pyenv && .cache/pyenv/Scripts/python -m pip install UnityP
 node tools/arkpedia/extract-operator-effects.mjs texas:char_102_texas surtr:char_350_surtr
 ```
 
-The tool downloads the operator's effect bundle and the shared effect bundles from the publisher's pinned manifest, checks each against its size and MD5, and exports them with the native-effect tools. An operator whose effects use source features those tools do not read yet (legacy quaternion clips, for example) is reported and skipped. Placement in the viewer is approximate: the start effect at the operator, the hit effect one tile ahead (two for ranged operators).
+The tool downloads the operator's effect bundle and the shared effect bundles from the publisher's pinned manifest, checks each against its size and MD5, and exports them with the native-effect tools. An operator whose effects use source features those tools do not read yet is reported and skipped. Placement in the viewer is approximate: the start effect at the operator, the hit effect one tile ahead (two for ranged operators).
 
 ## Data
 

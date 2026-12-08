@@ -15,7 +15,10 @@ const count = (value, label) => {
 };
 
 export function decodeEffectClip(source) {
-  if (source.m_Legacy === true) return decodeLegacyEulerClip(source);
+  if (source.m_Legacy === true) {
+    const eulerOnly = ['m_RotationCurves', 'm_PositionCurves', 'm_ScaleCurves'].every(name => source[name]?.length === 0);
+    return eulerOnly ? decodeLegacyEulerClip(source) : decodeLegacyClip(source);
+  }
   for (const name of ['m_RotationCurves', 'm_CompressedRotationCurves', 'm_EulerCurves',
     'm_PositionCurves', 'm_ScaleCurves', 'm_FloatCurves', 'm_PPtrCurves']) {
     if (!Array.isArray(source[name]) || source[name].length) fail(`unsupported ${name}`);
@@ -51,6 +54,9 @@ export function decodeEffectClip(source) {
     return {...binding, offset, size};
   });
   if (channels.length !== streamedCount + constants.length) fail('binding/channel count mismatch');
+  // A clip without curves (an authored placeholder) animates nothing over its clock.
+  if (!channels.length && Array.isArray(stream.data) && !stream.data.length)
+    return {name:source.m_Name, start, stop, loop:muscle.m_LoopTime, bindings:[], channels:[], sourceFrames:0, streamedWords:0};
   if (!Array.isArray(stream.data)) fail('invalid streamed words');
   const bytes = new ArrayBuffer(stream.data.length * 4), view = new DataView(bytes);
   stream.data.forEach((word, index) => {
@@ -160,6 +166,51 @@ function decodeLegacyEulerClip(source) {
     }
   }
   return {name:source.m_Name, format:'legacy-euler', start:0, stop, loop:true,
+    bindings, channels, sourceFrames:0, streamedWords:0};
+}
+
+// Other legacy clips keep unweighted Hermite keys per transform curve: position (1),
+// quaternion rotation (2, normalised by the pose), scale (3), Euler (4, ZXY).
+// Infinite tangents are Unity's constant (stepped) keys. Loop (2) repeats; Default,
+// Once and ClampForever (0, 1, 8) hold the final pose. Curves may end early: a
+// channel holds its first value before its first key and its last after its last.
+const LEGACY_CURVES = [['m_PositionCurves', 1, 'xyz'], ['m_RotationCurves', 2, 'xyzw'], ['m_ScaleCurves', 3, 'xyz'], ['m_EulerCurves', 4, 'xyz']];
+function decodeLegacyClip(source) {
+  for (const name of ['m_CompressedRotationCurves', 'm_FloatCurves', 'm_PPtrCurves'])
+    if (!Array.isArray(source[name]) || source[name].length) fail(`unsupported legacy ${name}`);
+  if (source.m_Compressed !== false) fail('unsupported compressed legacy clip');
+  if (![0, 1, 2, 8].includes(source.m_WrapMode)) fail('unsupported legacy wrap mode');
+  const channels = [], bindings = [], seen = new Set();
+  let stop = 0;
+  for (const [name, attribute, axes] of LEGACY_CURVES) for (const {path, curve} of source[name] ?? []) {
+    if (typeof path !== 'string' || seen.has(path + ':' + attribute)) fail('invalid or duplicate legacy path');
+    seen.add(path + ':' + attribute);
+    if (attribute === 4 && curve?.m_RotationOrder !== 4) fail('unsupported legacy Euler order');
+    const keys = curve?.m_Curve;
+    if (!Array.isArray(keys) || !keys.length) fail('empty legacy curve');
+    let previous = -Infinity;
+    for (const key of keys) {
+      if (finite(key.time, 'legacy key time') <= previous || key.time < 0 || key.weightedMode !== 0) fail('invalid legacy key order or weighting');
+      previous = key.time;
+      for (const axis of axes) finite(key.value?.[axis], `legacy value.${axis}`);
+    }
+    stop = Math.max(stop, keys.at(-1).time);
+    const bindingIndex = bindings.length;
+    bindings.push({path, typeID:4, attribute, ...(attribute === 4 ? {rotationOrder:'ZXY'} : {}), offset:channels.length, size:axes.length});
+    for (const [component, axis] of [...axes].entries()) {
+      channels.push({bindingIndex, component, kind:'legacy', initialValue:keys[0].value[axis], keys:keys.map((key, index) => {
+        const d = key.value[axis], c = key.outSlope?.[axis], next = keys[index + 1];
+        const endSlope = next?.inSlope?.[axis];
+        if (!next || !Number.isFinite(c) || !Number.isFinite(endSlope)) return {time:key.time, coefficients:[0,0,0,d]};
+        const dt = next.time - key.time, delta = next.value[axis] - d;
+        const a = ((c + endSlope) * dt - 2 * delta) / (dt * dt * dt);
+        const b = (3 * delta - (2 * c + endSlope) * dt) / (dt * dt);
+        return {time:key.time, coefficients:[a,b,c,d].map(v => finite(v, 'legacy coefficient'))};
+      })});
+    }
+  }
+  if (!bindings.length) fail('missing legacy curves');
+  return {name:source.m_Name, format:'legacy', start:0, stop:stop > 0 ? stop : 1, loop:source.m_WrapMode === 2,
     bindings, channels, sourceFrames:0, streamedWords:0};
 }
 

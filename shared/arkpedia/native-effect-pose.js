@@ -61,7 +61,8 @@ export function createEffectPose(pack, animations, rootName) {
         if(!node)throw new Error('Animated node is outside the selected hierarchy');
         switch(target.property){
           case 'm_LocalPosition':node.position=v;break;
-          case 'm_LocalRotation':node.rotation=v;delete node.euler;break;
+          // Legacy quaternion curves are sampled per component; Unity normalises the result.
+          case 'm_LocalRotation':node.rotation=clip.format==='legacy'?v.map(x=>x/(Math.hypot(...v)||1)):v;delete node.euler;break;
           case 'm_LocalScale':node.scale=v;break;
           case 'localEulerAnglesRaw':node.euler=v;break;
           case 'm_IsActive':node.active=v[0]!==0;break;

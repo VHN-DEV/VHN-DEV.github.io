@@ -2,14 +2,15 @@
 // Original battle effects in the operator page viewer. Recovered by
 // tools/arkpedia/extract-operator-effects.mjs and played by the native effect
 // player at the chibi's OnAttack events. Placement is local: the start effect at
-// the operator, the hit effect one tile (melee) or two (ranged) ahead.
+// the operator, the hit effect one tile (melee) or two (ranged) ahead, and a
+// projectile (trail) between them.
 import * as T from '/vendor/three.module.js';
 import {createNativeEffectLibrary} from './native-effect-player.js';
 import {createEffectTrajectory} from '/shared/arkpedia/native-effect-trail.js';
 import {createNativeStageCamera} from './native-stage-camera.js';
 import {relaxSubEmitters} from '/shared/arkpedia/native-sub-emitter-relax.js';
 
-const BASE = '/arkpedia-native-effects/', TILT = 28 * Math.PI / 180, HIT_HEIGHT = 0.4, LIFE = 2.5;
+const BASE = '/arkpedia-native-effects/', TILT = 28 * Math.PI / 180, HIT_HEIGHT = 0.4, LIFE = 2.5, FLIGHT = 0.25;
 
 export async function createEffectsOverlay(stage, entry) {
   const dir = BASE + entry.key + '/';
@@ -44,12 +45,12 @@ export async function createEffectsOverlay(stage, entry) {
     renderer.render(scene, camera);
     if (live.size) raf = requestAnimationFrame(frame);
   }
-  async function spawn(root, position) {
+  async function spawn(root, samples) {
     const fx = await library.create(root, {allowBlocked: true});
     if (closed) { fx.dispose(); return; }
     scene.add(fx.group);
     live.add({fx, clip: fx.pose.instances[0]?.clip ?? null, born: performance.now(),
-      trajectory: createEffectTrajectory([{time: 0, position}])});
+      trajectory: createEffectTrajectory(samples)});
     raf ||= requestAnimationFrame(frame);
   }
   // Roots for the playing clip: skill N's start/hit effects in its skill clips, attack 1's otherwise.
@@ -68,8 +69,11 @@ export async function createEffectsOverlay(stage, entry) {
       camera = bridge.sync(board);
     },
     attack(clip, reach) {
-      for (const root of rootsFor(clip, 'start')) spawn(root, [0, 0, 0]).catch(e => console.warn('Original effect unavailable', root, e));
-      for (const root of rootsFor(clip, 'hit')) spawn(root, [reach, HIT_HEIGHT, 0]).catch(e => console.warn('Original effect unavailable', root, e));
+      const play = (kind, samples) => { for (const root of rootsFor(clip, kind)) spawn(root, samples).catch(e => console.warn('Original effect unavailable', root, e)); };
+      play('start', [{time: 0, position: [0, 0, 0]}]);
+      // Projectiles (trail roots) fly from the operator to the target.
+      play('trail', [{time: 0, position: [0, HIT_HEIGHT, 0]}, {time: FLIGHT, position: [reach, HIT_HEIGHT, 0]}]);
+      play('hit', [{time: 0, position: [reach, HIT_HEIGHT, 0]}]);
     },
     clear() { for (const e of live) { scene.remove(e.fx.group); e.fx.dispose(); } live.clear(); renderer.clear(); },
     dispose() { closed = true; cancelAnimationFrame(raf); this.clear(); library.dispose(); renderer.dispose(); renderer.domElement.remove(); },
