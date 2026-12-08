@@ -64,7 +64,10 @@ export function openOperatorPage(ctx) {
     skill: Math.max(0, op.skills.findIndex(skill => skill.id === build.skillId)), tab: 'skills',
     set: 'battle', facing: 'front', clip: null, clips: [] };
   view.rank = op.skills[view.skill] ? (build.skillRank ?? op.skills[view.skill].levels.length) : 1;
-  let battleOutfit = ctx.outfit ?? null, pixi = null, actor = null, chibiToken = 0, closed = false;
+  let battleOutfit = ctx.outfit ?? null, pixi = null, actor = null, chibiToken = 0, closed = false, effects = null;
+  // Original battle effects, where tools/arkpedia/extract-operator-effects.mjs recovered them.
+  const effectEntry = fetch('/arkpedia-native-effects/index.json').then(r => r.ok ? r.json() : null)
+    .then(index => index?.operators[op.id] ?? null, () => null);
   const dialog = document.createElement('dialog'), opener = document.activeElement;
   dialog.className = 'operator-page';
   dialog.setAttribute('aria-labelledby', 'op-title');
@@ -240,7 +243,12 @@ export function openOperatorPage(ctx) {
       }
       const loaded = await P.Assets.load(atlas ? { src: entry.skel, data: { spineAtlas: atlas } } : entry.skel);
       const spineData = loaded?.spineData ?? loaded;
+      const fxEntry = view.set === 'battle' ? await effectEntry : null;
+      if (fxEntry) effects ??= import('./operator-effects.js').then(m => m.createEffectsOverlay(stage, fxEntry))
+        .catch(error => { console.warn('Original effects unavailable', error); return null; });
+      const fx = fxEntry ? await effects : null;
       if (token !== chibiToken || closed) return;
+      (await effects)?.clear();
       pixi ??= new P.Application({ resizeTo: stage, backgroundAlpha: 0, antialias: true,
         resolution: Math.min(2, globalThis.devicePixelRatio || 1), autoDensity: true });
       if (!pixi.view.isConnected) stage.append(pixi.view);
@@ -253,9 +261,15 @@ export function openOperatorPage(ctx) {
       actor.update(0);
       // Fit the resting pose: feet on the floor line, the whole body visible.
       const bounds = actor.getLocalBounds(), width = pixi.screen.width, height = pixi.screen.height;
-      const scale = Math.min(1.6, (width * 0.8) / bounds.width, (height * 0.85) / bounds.height);
+      // With effects the operator stands left of its target, at the battle's 400 skeleton units per tile.
+      const reach = op.position === 'MELEE' ? 1 : 2;
+      const scale = Math.min(1.6, (width * 0.8) / bounds.width, (height * 0.85) / bounds.height, fx ? 0.62 * width / reach / 400 : Infinity);
       actor.scale.set(scale);
-      actor.position.set(width / 2 - (bounds.x + bounds.width / 2) * scale, height * 0.92 - (bounds.y + bounds.height) * scale);
+      actor.position.set(fx ? width * 0.22 : width / 2 - (bounds.x + bounds.width / 2) * scale, height * 0.92 - (bounds.y + bounds.height) * scale);
+      if (fx) {
+        fx.place(actor.x, actor.y, scale * 400);
+        actor.state.addListener({ event: (_, event) => { if (/^onattack$/i.test(event.data.name)) fx.attack(view.clip, reach); } });
+      }
       pixi.stage.addChild(actor);
       stage.dataset.state = 'ready';
     } catch (error) {
@@ -282,6 +296,7 @@ export function openOperatorPage(ctx) {
   dialog.onclick = event => { if (event.target === dialog) dialog.close(); }; // the backdrop
   dialog.onclose = () => {
     closed = true;
+    effects?.then(fx => fx?.dispose());
     pixi?.destroy(true, { children: true });
     dialog.remove();
     opener?.focus?.({ preventScroll: true });

@@ -144,7 +144,8 @@ def export(cache, out, spec, manifest_out=None):
             found.add(go.m_Name)
         if selected is not None and found != set(selected):
             raise ValueError('Missing selected original dependency effect root')
-    if len(roots) != spec["roots"] or not core <= roots.keys():
+    # A kit without a recorded root count (operator-effects discovery) accepts what the bundle holds.
+    if len(roots) != spec.get("roots", len(roots)) or not core <= roots.keys():
         raise ValueError('Incomplete original effect hierarchy')
     out.mkdir(parents=True, exist_ok=True)
     (out / 'textures').mkdir(exist_ok=True)

@@ -49,6 +49,23 @@ async function serveInterfaceAsset(req, res, url) {
   res.end(req.method === 'HEAD' ? undefined : bytes);
   return true;
 }
+// Original battle effects recovered by tools/arkpedia/extract-operator-effects.mjs.
+const NATIVE_EFFECT_TYPES = { '.json': 'application/json', '.webp': 'image/webp', '.bin': 'application/octet-stream' };
+async function serveNativeEffect(req, res, url) {
+  if (!url.pathname.startsWith('/arkpedia-native-effects/')) return false;
+  let file = '';
+  try { file = decodeURIComponent(url.pathname.slice('/arkpedia-native-effects/'.length)); } catch { /* rejected below */ }
+  if (!['GET', 'HEAD'].includes(req.method) || !NATIVE_EFFECT_TYPES[path.extname(file)]
+    || file.split('/').some(part => !part || part === '.' || part === '..' || /[\\\u0000-\u001f]/.test(part))) {
+    res.writeHead(404); res.end('Unknown native effect'); return true;
+  }
+  let bytes;
+  try { bytes = await readFile(path.join(root, 'local-assets/native-effects', file)); }
+  catch { res.writeHead(404); res.end('Unknown native effect'); return true; }
+  res.writeHead(200, { 'Content-Type': NATIVE_EFFECT_TYPES[path.extname(file)], 'Content-Length': bytes.length, 'Cache-Control': 'no-cache' });
+  res.end(req.method === 'HEAD' ? undefined : bytes);
+  return true;
+}
 // The legacy snapshot holds the model pins. Cache the compact list, dropping
 // the full snapshot after each read and refreshing it after data regeneration.
 const snapshotFile = path.join(root, 'data/arkpedia-mvp.json');
@@ -104,6 +121,7 @@ const server = http.createServer(async (req, res) => {
     }
     if (localAssets && await localAssets.handle(req, res, url)) return;
     if (await serveInterfaceAsset(req, res, url)) return;
+    if (localAssets && await serveNativeEffect(req, res, url)) return;
   } catch (error) {
     console.error('Local asset unavailable', error.message);
     res.writeHead(500); res.end('Pinned local asset unavailable'); return;

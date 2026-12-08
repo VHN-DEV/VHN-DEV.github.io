@@ -27,7 +27,7 @@ export function createEffectPose(pack, animations, rootName) {
       const r=records[component];
       renderers.set(component,{gameObject:go, transform:tr[0], enabled:r.data.m_Enabled,
         materials:refs(component,'m_Materials').map(id=>id?{id,properties:materialProperties(records[id].data)}:null),
-        ...(r.type==='LineRenderer'?{widthMultiplier:r.data.m_Parameters.widthMultiplier}:{})});
+        ...(['LineRenderer','TrailRenderer'].includes(r.type)?{widthMultiplier:r.data.m_Parameters.widthMultiplier}:{})});
     }
     for(const child of refs(tr[0],'m_Children'))walk(one(child,'m_GameObject'),tr[0]);
   }
@@ -43,6 +43,7 @@ export function createEffectPose(pack, animations, rootName) {
     // of one prefab. Compose only explicit, non-overlapping clip bindings.
     const written=new Map();
     if(selected.length>1)for(const id of selected)for(const instance of instances.filter(i=>i.clip===id))for(const target of instance.bindings){
+      if(target.ignored)continue;
       const property=target.property==='localEulerAnglesRaw'?'m_LocalRotation':target.property,
         key=(target.component??target.gameObject)+':'+property;
       if(written.has(key)&&written.get(key)!==id)throw Error('Overlapping original effect clips require native blending');
@@ -54,6 +55,7 @@ export function createEffectPose(pack, animations, rootName) {
         throw new Error('Selected clip has unresolved original animation bindings');
       const clip=animations.clips[clipId], values=sampleEffectClip(clip,time);
       for(const instance of instances.filter(i=>i.clip===clipId))for(const [index,target] of instance.bindings.entries()){
+        if(target.ignored)continue;
         const binding=clip.bindings[index], v=values.slice(binding.offset,binding.offset+binding.size);
         const node=[...currentNodes.values()].find(n=>n.gameObject===target.gameObject);
         if(!node)throw new Error('Animated node is outside the selected hierarchy');
@@ -65,7 +67,7 @@ export function createEffectPose(pack, animations, rootName) {
           case 'm_IsActive':node.active=v[0]!==0;break;
           case 'm_Parameters.widthMultiplier':{
             const renderer=currentRenderers.get(target.component);
-            if(records[target.component]?.type!=='LineRenderer'||!renderer||binding.size!==1||!Number.isFinite(v[0]))
+            if(!['LineRenderer','TrailRenderer'].includes(records[target.component]?.type)||!renderer||binding.size!==1||!Number.isFinite(v[0]))
               throw new Error('Invalid original animated line width');
             renderer.widthMultiplier=v[0];
             renderer.widthZeroTolerance=effectChannelZeroRoundoff(clip,clip.channels[binding.offset],time);break;

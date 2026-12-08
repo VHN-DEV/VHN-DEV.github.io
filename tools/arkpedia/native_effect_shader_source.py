@@ -137,7 +137,8 @@ def extract(spec):
         shaders[key] = {'name': parsed['m_Name'], 'sourceObjectSha256':record['serializedSha256'],
                         'glesBlobSha256':sha(blob), 'properties':parsed['m_PropInfo'],
                         'passes':passes, 'programs':programs}
-    if len(shaders) != spec['counts']['shaders'] or sum(len(s['programs']) for s in shaders.values()) != spec['counts']['programs']:
+    counts = {'shaders':len(shaders), 'programs':sum(len(s['programs']) for s in shaders.values())}
+    if counts != spec.get('counts', counts):
         raise ValueError('Incomplete original effect shader inventory')
     pack = {'schemaVersion':1, 'operator':original['operator'], 'version':original['version'],
             'sourceBundle':entry, 'shaders':shaders}
@@ -148,7 +149,7 @@ def extract(spec):
     metadata = {'schemaVersion':1, 'operator':original['operator'], 'version':original['version'],
         'scope':{'nativeSourceOnly':True, 'rendererVerified':False, 'compiledFrameParity':False, 'enabledOperators':[]},
         'sourceBundle':entry, 'artifact':{'path':'native-shaders.json', 'bytes':len(raw_pack), 'sha256':sha(raw_pack)},
-        'counts':{'shaders':spec['counts']['shaders'], 'programs':spec['counts']['programs']},
+        'counts':counts,
         'shaders':{k:{'name':s['name'], 'sourceObjectSha256':s['sourceObjectSha256'],
             'glesBlobSha256':s['glesBlobSha256'], 'programs':{i:{x:p[x] for x in
             ['blobIndex','entryOffset','entryBytes','entrySha256','gpuProgramType','keywords','sourceBytes','sourceSha256','trailer']}
@@ -156,5 +157,5 @@ def extract(spec):
     if spec.get('additional_shader_bundles'):
         metadata['sourceBundles'] = entries
     (ROOT / spec['manifest']).write_text(json.dumps(metadata, indent=2) + '\n')
-    print(json.dumps(dict(spec['counts'], bytes=len(raw_pack))))
+    print(json.dumps(dict(counts, bytes=len(raw_pack))))
     return metadata

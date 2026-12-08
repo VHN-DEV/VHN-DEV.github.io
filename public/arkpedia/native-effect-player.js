@@ -384,7 +384,7 @@ async function createNativeEffectInstance(library,name,{allowBlocked=false,lineP
           if(!birthStates.has(t))birthStates.set(t,samplePose(t,clip,trajectory,placement,timeline));
           const s=birthStates.get(t);return {time:t,position:particleFrame(transform,s).position.toArray(),emitting:s.nodes.get(transform).visible};
         }):[];
-        const data=trail.sample(clock,history,new T.Vector3().setFromMatrixPosition(camera.matrixWorld).toArray());entry.trailData=data;
+        const data=trail.sample(clock,history,new T.Vector3().setFromMatrixPosition(camera.matrixWorld).toArray(),state.renderers.get(component).widthMultiplier);entry.trailData=data;
         const g=mesh.geometry,inverse=new T.Matrix4().copy(mesh.parent.matrixWorld).invert();
         mesh.visible=data.indices.length>0&&mesh.parent.matrixWorld.determinant()!==0;
         mesh.matrixAutoUpdate=false;mesh.matrix.copy(inverse);mesh.matrixWorldNeedsUpdate=true;

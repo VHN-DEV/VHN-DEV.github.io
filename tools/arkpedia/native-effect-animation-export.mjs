@@ -44,13 +44,13 @@ export async function decodeNativeEffectAnimations(spec) {
   function property(component, binding) {
     if (binding.typeID === 4) return transforms[binding.attribute];
     if (binding.typeID === 1 && binding.customType === 0 && binding.attribute === crc32('m_IsActive')) return 'm_IsActive';
-    if (binding.typeID === 120 && binding.customType === 29
+    if ((binding.typeID === 120 && binding.customType === 29 || binding.typeID === 96 && binding.customType === 30)
       && binding.attribute === crc32('m_Parameters.widthMultiplier')) {
-      assert(records[component]?.type === 'LineRenderer'
+      assert(records[component]?.type === types[binding.typeID]
         && Number.isFinite(records[component].data.m_Parameters?.widthMultiplier), 'Missing original line width');
       return 'm_Parameters.widthMultiplier';
     }
-    assert(binding.customType === 22, 'Unsupported native property binding');
+    assert(binding.customType === 22, `Unsupported native property binding ${binding.typeID}/${binding.customType}/${binding.attribute}`);
     const names = new Set();
     for (const material of refs(component, 'm_Materials')) {
       assert(material && records[material]?.type === 'Material', 'Unresolved animated material');
@@ -61,6 +61,7 @@ export async function decodeNativeEffectAnimations(spec) {
       for (const [name] of saved.m_TexEnvs) names.add(name + '_ST');
     }
     const matches = [...names].filter(n => (crc32(n) & 0x0fffffff) === (binding.attribute & 0x0fffffff));
+    if (!matches.length && spec.ignoreMissingPaths) return null; // Unity skips a property its materials lack
     assert(matches.length === 1, `Unresolved/ambiguous animated property ${binding.attribute} on ${component}`);
     const suffix = binding.attribute & 0x80000000 ? '' : '.' +
       (binding.attribute & 0x40000000 ? 'rgba' : 'xyzw')[(binding.attribute >>> 28) & 3];
@@ -97,7 +98,8 @@ export async function decodeNativeEffectAnimations(spec) {
     clips[key] = {sourceSha256:record.serializedSha256,
       ...decodedClip, events:record.data.m_Events};
   }
-  assert(Object.keys(clips).length === spec.clips, 'Incomplete native clip inventory');
+  const clipCount = spec.clips ?? Object.keys(clips).length; // discovery kits record no count
+  assert(Object.keys(clips).length === clipCount, 'Incomplete native clip inventory');
   for (const [key, record] of Object.entries(records)) {
     if (!['Animator', 'Animation'].includes(record.type)) continue;
     const legacy = record.type === 'Animation', controllers = legacy ? [] : refs(key, 'm_Controller');
@@ -139,11 +141,15 @@ export async function decodeNativeEffectAnimations(spec) {
           unresolvedBindings.push({animator:key, controller, clip:clipKey, bindingIndex, ...unresolved});
           return {unresolved};
         }
+        // Unity animates nothing through a path its hierarchy lacks; discovery kits keep that as a no-op.
+        if (!node && spec.ignoreMissingPaths) return {ignored:{reason:'missing-original-path', pathHash:binding.path}};
         assert(node, `Unresolved animation path ${binding.path} in ${key}`);
         const targets = binding.typeID === 1 ? [node.gameObject] :
           components(node.gameObject).filter(k => records[k]?.type === types[binding.typeID]);
         assert(targets.length === 1, 'Missing/ambiguous animated component');
-        const resolved = {...node, component:targets[0], property:property(targets[0], binding)};
+        const animated = property(targets[0], binding);
+        if (animated === null) return {ignored:{reason:'missing-material-property', attribute:binding.attribute}};
+        const resolved = {...node, component:targets[0], property:animated};
         if (resolved.property.startsWith('material.')) {
           const slots = sourceMaterialSlots(resolved.component, resolved.property.split('.')[1]);
           if (slots.length !== 1 || slots[0] !== 0) {
@@ -159,8 +165,10 @@ export async function decodeNativeEffectAnimations(spec) {
         wrapMode:record.data.m_WrapMode, clip:clipKey, bindings} : {animator:key, controller, clip:clipKey, bindings});
     }
   }
-  assert(new Set(instances.map(i => i.clip)).size === spec.clips, 'Unbound native animation clip');
+  assert(new Set(instances.map(i => i.clip)).size === clipCount, 'Unbound native animation clip');
   assert(unresolvedBindings.length === (spec.unresolvedBindings ?? 0), 'Changed unresolved animation bindings');
+  // Discovery kits (ignoreMissingPaths) record these inventories instead of asserting reviewed counts.
+  if (spec.ignoreMissingPaths) spec = {materialSlotBindings:materialSlotBindings.length, unboundAmbiguousPaths:unboundAmbiguousPaths.length, ...spec};
   assert(materialSlotBindings.length === (spec.materialSlotBindings ?? 0),
     `Changed native material slot bindings: recovered ${materialSlotBindings.length}, expected ${spec.materialSlotBindings ?? 0}`);
   assert(unboundAmbiguousPaths.length === (spec.unboundAmbiguousPaths ?? 0),

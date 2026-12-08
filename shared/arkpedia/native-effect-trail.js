@@ -50,7 +50,7 @@ export function createEffectTrail(source){
   const gradient={minMaxState:1,maxGradient:p.colorGradient};
   for(const t of [0,.5,1]){if(sampleParticleCurve(width,t)<0)throw Error('Negative native trail width');sampleParticleGradient(gradient,t);}
   return {
-    sample(time,history,camera){
+    sample(time,history,camera,widthMultiplier=p.widthMultiplier){
       finite(time,'clock');vector(camera,'camera');
       if(!Array.isArray(history)||history.length>20001)throw Error('Invalid native trail history');
       const accepted=[];
@@ -70,6 +70,7 @@ export function createEffectTrail(source){
       const lengths=[0];for(let i=1;i<points.length;i++)lengths.push(lengths[i-1]+distance(points[i-1].position,points[i].position));
       const total=lengths.at(-1)||0,positions=[],colors=[],uvs=[],indices=[],widths=[];
       if(points.length<2||total<=1e-12)return {points,positions,colors,uvs,indices,widths};
+      const curve={...width,scalar:Math.max(0,finite(widthMultiplier,'animated width'))};
       for(let i=0;i<points.length;i++){
         const point=points[i].position,a=points[Math.max(0,i-1)].position,b=points[Math.min(points.length-1,i+1)].position;
         const tangent=norm(sub(b,a))??norm(sub(i?point:b,i?a:point));
@@ -77,7 +78,7 @@ export function createEffectTrail(source){
         // View-parallel segments use the least-parallel world axis to avoid NaN
         // vertices. This pole and the averaged-tangent joins are local mappings.
         if(!side){const axis=[0,1,2].sort((a,b)=>Math.abs(tangent[a])-Math.abs(tangent[b]))[0];const basis=[0,0,0];basis[axis]=1;side=norm(cross(tangent,basis));}
-        const u=lengths[i]/total,w=sampleParticleCurve(width,u),color=sampleParticleGradient(gradient,u);widths.push(w);
+        const u=lengths[i]/total,w=sampleParticleCurve(curve,u),color=sampleParticleGradient(gradient,u);widths.push(w);
         for(const sign of [-1,1]){positions.push(...point.map((v,k)=>v+sign*side[k]*w/2));colors.push(...color);uvs.push(u,sign===-1?0:1);}
         if(i){const j=i*2;indices.push(j-2,j-1,j,j-1,j+1,j);}
       }
